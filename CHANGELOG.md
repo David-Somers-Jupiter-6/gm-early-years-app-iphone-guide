@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.02 – 28 November 2026 (trial only; live stays 3.92)
+All six install clips and screenshots remade from David's 19:45 recording, which shows every screen: the App Store opens (on Apps), tap Search, tap the search box (keyboard appears), type, results, Get, download, Open, the two notification pop-ups, the sign-in screen.
+1. The recording showed the cloud (App had been installed before); Get patched in from the recording's own Open frame plus the Get button of the app below (`scripts/assets/install/v402/patch_get.py`), as for the first recording.
+2. Clips (`v402/build_clips.py`), box highlights with freeze-frame holds and the rest of the screen dimmed: step 1 App Store icon → opens → hold (8.6 s); step 2 Search button → search box → typing → "gm early years" → GM Early Years in the results (16.1 s); step 3 Get → download → Open (8.5 s); step 4 progress circle (5.5 s); step 5 Open → tap (4.5 s); step 6 pop-ups → Continue to NHS login (11.1 s). Each plays twice.
+3. Screenshots from the same recording (`v402/make_shots.py`), same boxes and crop positions. `scripts/make402.py`; clip address `?v=4.02`. All 16 iPhone sizes: unchanged.
+4. Not used yet: the 19:50 recording (the App closing to the Home Screen with the new Early Years icon) – asked David where he wants it.
+
 ## Guide 4.01 – 28 November 2026 (trial only; live stays 3.92)
 Step 1 "Open the App Store" clip from David's new recording (18:40): the App Store icon highlighted and held 2.2 s, tapped, the App Store opens on its Search page (no keyboard), then holds 2.2 s. 7.5 s; plays twice. Step 1 screenshot from the same recording. `scripts/assets/install/v401/build_clip_open.py`, `scripts/make401.py`; clip address `?v=4.01`. All 16 iPhone sizes: unchanged.
 

@@ -1,0 +1,1 @@
+Source recordings (not in the repo): ScreenRecording_11-28-2026_19-45-28 (48.5 s, full install) and 19-50-02 (5.1 s, App to Home Screen). rec_19-45-28_Get.mp4 = patch_get.py output (22.8-27.95 s patched).
