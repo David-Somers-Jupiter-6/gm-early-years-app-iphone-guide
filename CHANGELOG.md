@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.00 – 28 November 2026 (trial only; live stays 3.92)
+David: "remove the arrows from the highlights – the highlighted boxes are better"; the Download clip should go on to Open.
+1. Install highlights are boxes only, no arrows: screenshots for steps 2–5 redrawn (`scripts/assets/install/v400/shot*d.png`, `--eb` now the box bottom); clips for steps 3–5 rebuilt (step 1, 2 and 6 clips had no arrows).
+2. Step 3 "Download the App" clip (8.1 s): Get highlighted and held 2.4 s, tapped, the download plays, then Open highlighted and held 2.4 s. Plays twice like every clip.
+3. `scripts/make400.py`, `scripts/assets/install/v400/build_clips.py`; clip address `?v=4.00`. All 16 iPhone sizes: unchanged.
+
 ## Guide 3.99 – 28 November 2026 (trial only; live stays 3.92)
 1. Step 2 "Search for the App" clip from David's recording only – the modern App Store (David: the old Today screenshot is no longer wanted). Search box highlighted with a 1.8 s pause; typing at 1.5x; 1.5 s pause on "gm early years"; results with a 2.3 s pause on GM Early Years highlighted. 11.6 s. `scripts/assets/install/v399/build_clip_search.py`.
 2. Every install clip plays through twice before the screenshot shows; Play again also plays it twice.
