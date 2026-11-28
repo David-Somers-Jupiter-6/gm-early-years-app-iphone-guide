@@ -1,0 +1,118 @@
+{
+ "p1": {
+  "title": "Open the App Store",
+  "lines": [
+   "Find the App Store on your Home Screen.",
+   "Tap the App Store.",
+   "The App Store opens."
+  ],
+  "cues": [
+   [
+    0.0,
+    3.2,
+    0
+   ],
+   [
+    3.2,
+    5.4,
+    1
+   ],
+   [
+    5.4,
+    9.37,
+    2
+   ]
+  ],
+  "duration": 9.37
+ },
+ "p2": {
+  "title": "Search for the App",
+  "lines": [
+   "Tap Search at the bottom.",
+   "Tap the search box.",
+   "Type gm early years.",
+   "Tap search on the keyboard.",
+   "Look for GM Early Years."
+  ],
+  "cues": [
+   [
+    0.0,
+    2.87,
+    0
+   ],
+   [
+    2.87,
+    6.2,
+    1
+   ],
+   [
+    6.2,
+    12.6,
+    2
+   ],
+   [
+    12.6,
+    15.1,
+    3
+   ],
+   [
+    15.1,
+    18.7,
+    4
+   ]
+  ],
+  "duration": 18.7
+ },
+ "p3": {
+  "title": "Download the App",
+  "lines": [
+   "Next to GM Early Years, tap Get.",
+   "Wait while it downloads.",
+   "When the button says Open, the App is installed."
+  ],
+  "cues": [
+   [
+    0.0,
+    3.13,
+    0
+   ],
+   [
+    3.13,
+    7.6,
+    1
+   ],
+   [
+    7.6,
+    10.2,
+    2
+   ]
+  ],
+  "duration": 10.2
+ },
+ "p4": {
+  "title": "Open the App",
+  "lines": [
+   "Tap Open.",
+   "If you are asked about notifications, tap Allow.",
+   "The App opens on its sign-in screen."
+  ],
+  "cues": [
+   [
+    0.0,
+    4.6,
+    0
+   ],
+   [
+    4.6,
+    11.4,
+    1
+   ],
+   [
+    11.4,
+    14.93,
+    2
+   ]
+  ],
+  "duration": 14.93
+ }
+}
