@@ -40,12 +40,15 @@ html,body{margin:0;height:100%;background:var(--surface);color:var(--ink);font:1
 .ov.show{display:flex}
 .big{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;color:var(--accent2);border:0;border-radius:999px;padding:12px 20px;font:800 17px/1 var(--font);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;min-height:48px}
 .t-pause{position:relative;width:48px!important;height:48px!important;border:0!important;background:#fff!important}
+.t-pause .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.t-pause .ic svg{display:block}
 .t-pause .ring{position:absolute;inset:0;width:48px;height:48px;transform:rotate(-90deg);pointer-events:none}
 .t-pause .ring .tr{fill:none;stroke:var(--line);stroke-width:3}
 .t-pause .ring .pr{fill:none;stroke:var(--ok);stroke-width:3.5;stroke-linecap:round}
 .tool{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--accent2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 /* action dots: tap one to jump to it */
 .ctl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dhint{flex:none;margin:-4px 0 0;text-align:center;font-size:13px;line-height:1.2;color:var(--sub)}
 .dots{display:flex;justify-content:center;gap:6px;flex:1}
 .dot{height:30px;min-width:30px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--sub);font:700 14px/1 var(--font);cursor:pointer}
 .dot.d{background:var(--okSoft);border-color:var(--ok);color:var(--ok)}
@@ -69,11 +72,11 @@ html,body{margin:0;height:100%;background:var(--surface);color:var(--ink);font:1
 .note{font-size:13px;color:var(--sub);text-align:center;margin:0}
 /* whole screen view of the clip */
 .screen.full .tbox{display:none}
-.screen.full .ctl .dots{visibility:hidden}
+.screen.full .ctl .dots,.screen.full .dhint{visibility:hidden}
 .screen.full .main{background:#0d1b2b;padding:10px}
 .screen.full .phone{box-shadow:none}
 .screen.full .cap{border:0}
-@media (max-height:600px){.big{padding:10px 14px;font-size:15px}.dot{height:28px;min-width:28px}.tool{width:36px;height:36px}.tbox h1{font-size:20px}.cap{min-height:64px;padding:8px 10px}.cap .txt{font-size:17px}.main{gap:8px;padding-top:8px}}
+@media (max-height:600px){.dhint{font-size:12px}.big{width:56px;height:56px;padding:0;justify-content:center;min-height:0}.big span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.big svg{width:24px;height:24px}.big{padding:10px 14px;font-size:15px}.dot{height:28px;min-width:28px}.tool{width:36px;height:36px}.tbox h1{font-size:20px}.cap{min-height:64px;padding:8px 10px}.cap .txt{font-size:17px}.main{gap:8px;padding-top:8px}}
 .t-pause.hint{animation:glow 1.6s ease-in-out 3}
 .big.hint{animation:glowB 1.6s ease-in-out 3}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,132,61,0)}50%{box-shadow:0 0 0 8px rgba(0,132,61,.22)}}
@@ -115,23 +118,24 @@ var CUES = {"p1":{"title":"Open the App Store","lines":["Find the App Store on y
   // build the 4 step pages
   ORDER.forEach(function(id,k){
     var c=CUES[id], n=k+1, s=d.createElement('section'); s.className='screen'; s.id=id;
-    var dots=c.lines.map(function(_,i){ return '<button class="dot" type="button" data-i="'+i+'" aria-label="Show action '+(i+1)+': '+c.lines[i]+'">'+(i+1)+'</button>'; }).join('');
+    var dots=c.lines.map(function(_,i){ return '<button class="dot" type="button" data-i="'+i+'" aria-label="Play just part '+(i+1)+': '+c.lines[i]+'">'+(i+1)+'</button>'; }).join('');
     s.innerHTML='<div class="main"><div class="tbox">'+bar(n)+'<div class="kick">Installing the App · Step '+n+' of 4</div><h1>'+c.title+'</h1></div>'+
       '<div class="cap" aria-live="polite"><div class="n">1</div><div class="t"><div class="of">Action 1 of '+c.lines.length+'</div><div class="txt">'+c.lines[0]+'</div></div></div>'+
       '<div class="stagebox"><div class="phone" role="group" aria-label="Clip of step '+n+'">'+
         '<video muted playsinline preload="metadata" poster="'+id+'.jpg" aria-hidden="true"></video>'+
         '<div class="ov"><button class="big" type="button">'+PLAY+'<span>Play</span></button></div>'+
-        '</div></div><div class="ctl"><button class="tool t-pause" type="button" aria-label="Pause"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="21.5"/><circle class="pr" cx="24" cy="24" r="21.5" stroke-dasharray="135.1" stroke-dashoffset="135.1"/></svg><span class="ic">'+PAUSE+'</span></button><div class="dots">'+dots+'</div><button class="tool t-full" type="button" aria-label="Show the clip bigger">'+FULL+'</button></div></div>'+
+        '</div></div><div class="ctl"><button class="tool t-pause" type="button" aria-label="Pause"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="21.5"/><circle class="pr" cx="24" cy="24" r="21.5" stroke-dasharray="135.1" stroke-dashoffset="135.1"/></svg><span class="ic">'+PAUSE+'</span></button><div class="dots">'+dots+'</div><button class="tool t-full" type="button" aria-label="Show the clip bigger">'+FULL+'</button></div><p class="dhint">Tap a number to watch just that part.</p></div>'+
       '<nav class="bnav"><a class="btn" href="#'+(k?ORDER[k-1]:'intro')+'">Back</a><a class="btn pri" href="#'+(k<3?ORDER[k+1]:'done')+'">Next</a></nav>';
     d.body.insertBefore(s, d.getElementById('done'));
     var v=s.querySelector('video'), cap=s.querySelector('.cap'), num=cap.querySelector('.n'), of=cap.querySelector('.of'), txt=cap.querySelector('.txt'),
         ov=s.querySelector('.ov'), big=ov.querySelector('.big'), bp=s.querySelector('.t-pause'), dl=s.querySelectorAll('.dot'), runs=0, shown=-1;
     v.src=id+'.mp4';
-    var pr=bp.querySelector('.pr'), C=135.1, raf=0;
+    var pr=bp.querySelector('.pr'), C=135.1, raf=0, stopAt=0;
     function ring(){ var t=v.currentTime, f=0;
       if(cap.classList.contains('done')) f=1; else for(var q=0;q<c.cues.length;q++){ var a=c.cues[q][0], b=c.cues[q][1]; if(t>=a-0.01&&t<b){ f=(t-a)/Math.max(0.1,b-a); break; } }
       pr.setAttribute('stroke-dashoffset',(C*(1-Math.min(1,Math.max(0,f)))).toFixed(2)); }
-    function loop(){ ring(); if(!v.paused&&!v.ended) raf=requestAnimationFrame(loop); }
+    function loop(){ if(stopAt&&v.currentTime>=stopAt-0.06){ var e=stopAt; stopAt=0; v.pause(); try{ v.currentTime=e-0.05; }catch(x){} ring(); hint(); return; }
+      ring(); if(!v.paused&&!v.ended) raf=requestAnimationFrame(loop); }
     v.addEventListener('playing',function(){ cancelAnimationFrame(raf); loop(); });
     v.addEventListener('seeked',ring); v.addEventListener('pause',ring);
     function hint(){ bp.classList.remove('hint'); big.classList.remove('hint'); void bp.offsetWidth; bp.classList.add('hint'); big.classList.add('hint'); }
@@ -148,18 +152,19 @@ var CUES = {"p1":{"title":"Open the App Store","lines":["Find the App Store on y
     v.addEventListener('timeupdate',function(){ show(lineAt(v.currentTime)); });
     v.addEventListener('seeked',function(){ show(lineAt(v.currentTime)); });
     v.addEventListener('play',function(){ bp.classList.remove('hint'); big.classList.remove('hint'); bp.querySelector('.ic').innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
-    v.addEventListener('pause',function(){ bp.querySelector('.ic').innerHTML=PLAY; bp.setAttribute('aria-label','Play'); });
+    v.addEventListener('pause',function(){ bp.querySelector('.ic').innerHTML=PLAY; bp.setAttribute('aria-label','Play the whole step'); });
     v.addEventListener('ended',function(){
       runs=2;                                                      /* plays once, then stops on the last frame */
       show(c.lines.length-1,true); ring(); overlay('Watch again',AGAIN); hint(); });
     v.addEventListener('error',function(){ overlay('Clip not available',''); });
-    big.addEventListener('click',function(e){ e.stopPropagation(); if(v.ended||runs>=2){ runs=1; play(0); } else play(); });
-    bp.addEventListener('click',function(e){ e.stopPropagation(); if(v.paused){ if(v.ended){ runs=1; play(0);} else play(); } else v.pause(); });
+    big.addEventListener('click',function(e){ e.stopPropagation(); stopAt=0; if(v.ended||runs>=2){ runs=1; play(0); } else play(); });
+    bp.addEventListener('click',function(e){ e.stopPropagation(); stopAt=0; if(v.paused){ if(v.ended){ runs=1; play(0);} else play(); } else v.pause(); });
     s.querySelector('.t-full').addEventListener('click',function(e){ e.stopPropagation(); s.classList.toggle('full'); });
     s.querySelector('.phone').addEventListener('click',function(){ if(s.classList.contains('full')) s.classList.remove('full'); else if(v.paused&&!ov.classList.contains('show')) play(); else if(!v.paused) v.pause(); });
     Array.prototype.forEach.call(dl,function(b){ b.addEventListener('click',function(){ var i=+b.getAttribute('data-i');
-      for(var k2=0;k2<c.cues.length;k2++) if(c.cues[k2][2]===i){ runs=1; play(c.cues[k2][0]+0.01); break; } }); });
-    s._enter=function(){ runs=0; shown=-1; show(0); s.classList.remove('full');
+      for(var k2=0;k2<c.cues.length;k2++) if(c.cues[k2][2]===i){ runs=1; var last=k2<c.cues.length-1;
+        stopAt=last?c.cues[k2][1]:0; play(c.cues[k2][0]+0.01); break; } }); });
+    s._enter=function(){ stopAt=0; runs=0; shown=-1; show(0); s.classList.remove('full');
       try{ v.currentTime=0; }catch(e){} if(still) overlay('Play',PLAY); else play(); };
     s._leave=function(){ try{ v.pause(); }catch(e){} };
   });
