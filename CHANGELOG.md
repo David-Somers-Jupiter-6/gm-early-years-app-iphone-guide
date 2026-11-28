@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.01 – 28 November 2026 (trial only; live stays 3.92)
+Step 1 "Open the App Store" clip from David's new recording (18:40): the App Store icon highlighted and held 2.2 s, tapped, the App Store opens on its Search page (no keyboard), then holds 2.2 s. 7.5 s; plays twice. Step 1 screenshot from the same recording. `scripts/assets/install/v401/build_clip_open.py`, `scripts/make401.py`; clip address `?v=4.01`. All 16 iPhone sizes: unchanged.
+
 ## Guide 4.00 – 28 November 2026 (trial only; live stays 3.92)
 David: "remove the arrows from the highlights – the highlighted boxes are better"; the Download clip should go on to Open.
 1. Install highlights are boxes only, no arrows: screenshots for steps 2–5 redrawn (`scripts/assets/install/v400/shot*d.png`, `--eb` now the box bottom); clips for steps 3–5 rebuilt (step 1, 2 and 6 clips had no arrows).
