@@ -39,6 +39,10 @@ html,body{margin:0;height:100%;background:var(--surface);color:var(--ink);font:1
 .ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,27,43,.35)}
 .ov.show{display:flex}
 .big{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;color:var(--accent2);border:0;border-radius:999px;padding:12px 20px;font:800 17px/1 var(--font);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;min-height:48px}
+.t-pause{position:relative;width:48px!important;height:48px!important;border:0!important;background:#fff!important}
+.t-pause .ring{position:absolute;inset:0;width:48px;height:48px;transform:rotate(-90deg);pointer-events:none}
+.t-pause .ring .tr{fill:none;stroke:var(--line);stroke-width:3}
+.t-pause .ring .pr{fill:none;stroke:var(--ok);stroke-width:3.5;stroke-linecap:round}
 .tool{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--accent2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 /* action dots: tap one to jump to it */
 .ctl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -111,12 +115,19 @@ var CUES = {"s5":{"title":"Enter your email and password","lines":["Tap the Emai
       '<div class="stagebox"><div class="phone" role="group" aria-label="Clip of step '+n+'">'+
         '<video muted playsinline preload="metadata" poster="'+id+'.jpg" aria-hidden="true"></video>'+
         '<div class="ov"><button class="big" type="button">'+PLAY+'<span>Play</span></button></div>'+
-        '</div></div><div class="ctl"><button class="tool t-pause" type="button" aria-label="Pause">'+PAUSE+'</button><div class="dots">'+dots+'</div><button class="tool t-full" type="button" aria-label="Show the clip bigger">'+FULL+'</button></div></div>'+
+        '</div></div><div class="ctl"><button class="tool t-pause" type="button" aria-label="Pause"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="21.5"/><circle class="pr" cx="24" cy="24" r="21.5" stroke-dasharray="135.1" stroke-dashoffset="135.1"/></svg><span class="ic">'+PAUSE+'</span></button><div class="dots">'+dots+'</div><button class="tool t-full" type="button" aria-label="Show the clip bigger">'+FULL+'</button></div></div>'+
       '<nav class="bnav"><a class="btn" href="#'+(k?ORDER[k-1]:'intro')+'">Back</a><a class="btn pri" href="#'+(k<ORDER.length-1?ORDER[k+1]:'done')+'">Next</a></nav>';
     d.body.insertBefore(s, d.getElementById('done'));
     var v=s.querySelector('video'), cap=s.querySelector('.cap'), num=cap.querySelector('.n'), of=cap.querySelector('.of'), txt=cap.querySelector('.txt'),
         ov=s.querySelector('.ov'), big=ov.querySelector('.big'), bp=s.querySelector('.t-pause'), dl=s.querySelectorAll('.dot'), runs=0, shown=-1;
     v.src=id+'.mp4';
+    var pr=bp.querySelector('.pr'), C=135.1, raf=0;
+    function ring(){ var t=v.currentTime, f=0;
+      if(cap.classList.contains('done')) f=1; else for(var q=0;q<c.cues.length;q++){ var a=c.cues[q][0], b=c.cues[q][1]; if(t>=a-0.01&&t<b){ f=(t-a)/Math.max(0.1,b-a); break; } }
+      pr.setAttribute('stroke-dashoffset',(C*(1-Math.min(1,Math.max(0,f)))).toFixed(2)); }
+    function loop(){ ring(); if(!v.paused&&!v.ended) raf=requestAnimationFrame(loop); }
+    v.addEventListener('playing',function(){ cancelAnimationFrame(raf); loop(); });
+    v.addEventListener('seeked',ring); v.addEventListener('pause',ring);
     function lineAt(t){ for(var i=c.cues.length-1;i>=0;i--) if(t>=c.cues[i][0]-0.01) return c.cues[i][2]; return 0; }
     function show(i,end){
       if(i!==shown){ shown=i; num.textContent=i+1; of.textContent='Action '+(i+1)+' of '+c.lines.length; txt.textContent=c.lines[i];
@@ -129,11 +140,11 @@ var CUES = {"s5":{"title":"Enter your email and password","lines":["Tap the Emai
       var p=v.play(); if(p&&p.catch) p.catch(function(){ overlay('Play',PLAY); }); }
     v.addEventListener('timeupdate',function(){ show(lineAt(v.currentTime)); });
     v.addEventListener('seeked',function(){ show(lineAt(v.currentTime)); });
-    v.addEventListener('play',function(){ bp.innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
-    v.addEventListener('pause',function(){ bp.innerHTML=PLAY; bp.setAttribute('aria-label','Play'); });
+    v.addEventListener('play',function(){ bp.querySelector('.ic').innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
+    v.addEventListener('pause',function(){ bp.querySelector('.ic').innerHTML=PLAY; bp.setAttribute('aria-label','Play'); });
     v.addEventListener('ended',function(){
       runs++; if(runs<2){ play(0); return; }                    /* plays through twice, then stops on the last frame */
-      show(c.lines.length-1,true); overlay('Watch again',AGAIN); });
+      show(c.lines.length-1,true); ring(); overlay('Watch again',AGAIN); });
     v.addEventListener('error',function(){ overlay('Clip not available',''); });
     big.addEventListener('click',function(e){ e.stopPropagation(); if(v.ended||runs>=2){ runs=1; play(0); } else play(); });
     bp.addEventListener('click',function(e){ e.stopPropagation(); if(v.paused){ if(v.ended){ runs=1; play(0);} else play(); } else v.pause(); });
