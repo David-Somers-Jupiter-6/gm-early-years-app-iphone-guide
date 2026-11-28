@@ -1,0 +1,88 @@
+"""Sample (28 Nov): NHS login "Enter your email and password" with dummy details typed in, from David's 21:18 recording.
+Frames used: 78.0 s (blank page) and 83.0 s (email box selected, keyboard). The keyboard's password-suggestion bar (David's real
+email) is removed; c.somers@example.com is typed one letter at a time; the password shows as dots. Nothing real is shown.
+usage: python3 sample_email.py rec_21-18-14.mp4 OUTDIR"""
+import sys, os, json, subprocess
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+W, H, FPS = 750, 1624, 30
+EMAIL = 'c.somers@example.com'; NDOTS = 10
+FONT = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/sourcesans3/SourceSans3[wght].ttf', 10)
+def fit_font():
+    for sz in range(26, 48):
+        f = ImageFont.truetype(FONT.path, sz)
+        try: f.set_variation_by_axes([400])
+        except Exception: pass
+        if f.getlength('david.somers@hotmail.co.uk') >= 499: return f
+FONT = fit_font()
+def grab(t):
+    p = os.path.join(OUT, f'_f{t}.png')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', SRC, '-frames:v', '1', p], check=True)
+    return Image.open(p).convert('RGB')
+A = grab(78.0); B = grab(83.0)
+BG = (237, 240, 242); BORDER = (66, 86, 104); YEL = (255, 231, 50); BLK = (30, 37, 44); CARET = (0, 125, 254)
+# clean the keyboard suggestion bar (real email) on B: blend each column between the rows above and below it
+b = np.asarray(B).astype(np.float32).copy(); y0, y1 = 1098, 1196
+for y in range(y0 + 1, y1):
+    w = (y - y0) / (y1 - y0); b[y, 8:742] = b[y0, 8:742] * (1 - w) + b[y1, 8:742] * w
+B = Image.fromarray(b.astype(np.uint8))
+def field(d, box, focus):
+    x0, y0, x1, y1 = box
+    if focus:
+        d.rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], fill=YEL); d.rectangle([x0, y0, x1, y1], fill=BLK); d.rectangle([x0 + 8, y0 + 8, x1 - 8, y1 - 8], fill=(255, 255, 255))
+    else:
+        d.rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], fill=BG); d.rectangle([x0, y0, x1, y1], fill=BORDER); d.rectangle([x0 + 4, y0 + 4, x1 - 4, y1 - 4], fill=(255, 255, 255))
+def text(d, box, s, caret):
+    x0, y0, x1, y1 = box; top = y0 + 33
+    asc = FONT.getbbox('d')[1]; d.text((47, top - asc), s, font=FONT, fill=(11, 12, 12))
+    if caret: cx = 47 + FONT.getlength(s) + 2; d.rectangle([cx, y0 + 20, cx + 2, y1 - 20], fill=CARET)
+def dots(d, box, n, caret):
+    x0, y0, x1, y1 = box; cy = (y0 + y1) / 2
+    for i in range(n): cx = 48 + 7.5 + i * 23; d.ellipse([cx - 7.5, cy - 7.5, cx + 7.5, cy + 7.5], fill=(11, 12, 12))
+    if caret: cx = 48 + n * 23 + 2; d.rectangle([cx, y0 + 20, cx + 2, y1 - 20], fill=CARET)
+EA, PA = (32, 501, 717, 595), (32, 780, 511, 874)        # boxes on the page without the keyboard
+EB, PB = (32, 449, 717, 543), (32, 728, 511, 822)        # with the keyboard (page moved up 52 px)
+CONT = (24, 987, 725, 1115)
+def page(kind, typed='', nd=0, caret=True):
+    if kind == 'A': im = A.copy(); d = ImageDraw.Draw(im); field(d, EA, False); field(d, PA, False); text(d, EA, typed, False); dots(d, PA, nd, False); return im
+    im = B.copy(); d = ImageDraw.Draw(im)
+    if kind == 'email': field(d, EB, True); field(d, PB, False); text(d, EB, typed, caret); dots(d, PB, nd, False)
+    else: field(d, EB, False); field(d, PB, True); text(d, EB, typed, False); dots(d, PB, nd, caret)
+    return im
+# highlight box + dim (same style as the install clips)
+G = (181, 229, 29)
+def lay(im, box, a):
+    if not box or a <= 0: return im
+    f = np.asarray(im).astype(np.float32); keep = np.zeros(f.shape[:2] + (1,), np.float32); x0, y0, x1, y1 = box; keep[y0:y1 + 1, x0:x1 + 1] = 1
+    f = f * (1 - 0.30 * a * (1 - keep)); out = Image.fromarray(np.clip(f, 0, 255).astype(np.uint8))
+    o = Image.new('RGBA', out.size, (0, 0, 0, 0)); ImageDraw.Draw(o).rectangle(list(box), outline=G + (int(255 * a),), width=7)
+    return Image.alpha_composite(out.convert('RGBA'), o).convert('RGB')
+lines = ['Tap the Email address box.', 'Type your NHS login email address.', 'Tap the Password box.', 'Type your password.', 'Tap Continue.']
+plan = []   # (image function, box, line)
+def hold(fn, sec, box=None, line=0):
+    for _ in range(round(sec * FPS)): plan.append((fn, box, line))
+blink = lambda k: (k // 15) % 2 == 0
+hold(lambda k: page('A'), 0.6, None, 0)
+hold(lambda k: page('A'), 2.0, (24, 493, 725, 603), 0)
+hold(lambda k: page('email', '', 0, blink(k)), 0.7, None, 1)
+for i in range(1, len(EMAIL) + 1): hold(lambda k, i=i: page('email', EMAIL[:i]), 0.13, None, 1)
+hold(lambda k: page('email', EMAIL, 0, blink(k)), 1.2, (24, 441, 725, 551), 1)
+hold(lambda k: page('email', EMAIL, 0, False), 1.8, (24, 720, 519, 830), 2)
+for n in range(1, NDOTS + 1): hold(lambda k, n=n: page('pw', EMAIL, n), 0.18, None, 3)
+hold(lambda k: page('pw', EMAIL, NDOTS, blink(k)), 1.2, (24, 720, 519, 830), 3)
+hold(lambda k: page('A', EMAIL, NDOTS), 2.4, CONT, 4)
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                        '-vf', 'scale=418:904:flags=lanczos,format=yuv420p', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+                        '-profile:v', 'high', '-level', '4.0', '-movflags', '+faststart', os.path.join(OUT, 'sample_email.mp4')], stdin=subprocess.PIPE)
+alpha, shown, cues = 0.0, None, []
+for k, (fn, box, ln) in enumerate(plan):
+    if box: alpha = 0.0 if box != shown else alpha; alpha = min(1, alpha + 1 / 9); shown = box
+    else: alpha = max(0, alpha - 1 / 5)
+    enc.stdin.write(np.asarray(lay(fn(k), shown, alpha)).tobytes())
+    if not cues or cues[-1][2] != ln: cues.append([round(k / FPS, 2), round((k + 1) / FPS, 2), ln])
+    else: cues[-1][1] = round((k + 1) / FPS, 2)
+enc.stdin.close(); enc.wait()
+json.dump({'title': 'Enter your email and password', 'lines': lines, 'cues': cues, 'duration': round(len(plan) / FPS, 2)}, open(os.path.join(OUT, 'sample_cues.json'), 'w'))
+for t in (78.0, 83.0): os.remove(os.path.join(OUT, f'_f{t}.png'))
+print('done', round(len(plan) / FPS, 1), 's; font size', FONT.size)

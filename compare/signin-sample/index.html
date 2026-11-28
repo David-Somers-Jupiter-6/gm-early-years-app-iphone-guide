@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0f4c8a"/>
+<meta name="robots" content="noindex"/>
+<title>Sample – Signing in: enter your email and password</title>
+<style>
+:root{--ink:#16314f;--sub:#54677d;--accent:#1d6fb8;--accent2:#0e4f86;--accentSoft:#eaf2fb;--surface:#f4f7fa;--line:#dce4ec;
+  --appA:#7a1747;--appB:#c0245c;--ok:#00843d;--okSoft:#e5f4ec;--hl:#b5e51d;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--surface);color:var(--ink);font:17px/1.4 var(--font);-webkit-text-size-adjust:100%}
+.screen{display:none;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto}
+.screen.on{display:flex}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 16px 8px;gap:10px}
+/* title box (install pages use the App colours) */
+.tbox{position:relative;border-radius:14px;padding:11px 16px 15px;color:#fff;background:linear-gradient(135deg,var(--appA),var(--appB));box-shadow:0 2px 8px rgba(122,23,71,.2);flex:none}
+.bar{display:flex;gap:4px;margin:0 0 9px}
+.bar span{height:5px;width:24px;border-radius:3px;background:rgba(255,255,255,.35)}
+.bar span.d{background:#8ee0a9}.bar span.c{background:#fff}
+.kick{font:700 12px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.tbox h1{margin:3px 0 0;font:800 23px/1.15 var(--font)}
+/* caption card: the action now shown in the clip */
+.cap{flex:none;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:76px;
+  box-shadow:0 1px 3px rgba(22,49,79,.06)}
+.cap .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:800 17px/1 var(--font);transition:background .25s}
+.cap.done .n{background:var(--ok)}
+.cap .t{flex:1;min-width:0}
+.cap .of{font:700 12px/1.2 var(--font);color:var(--sub);letter-spacing:.04em;text-transform:uppercase}
+.cap .txt{font:700 18px/1.3 var(--font);margin-top:2px}
+.cap .txt.swap{animation:capIn .3s ease-out}
+@keyframes capIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* the clip */
+.stagebox{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch;position:relative}
+.phone{position:relative;height:100%;aspect-ratio:418/904;max-width:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 5px #1c2430,0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.phone video,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,27,43,.35)}
+.ov.show{display:flex}
+.big{white-space:nowrap;display:flex;align-items:center;gap:8px;background:#fff;color:var(--accent2);border:0;border-radius:999px;padding:12px 20px;font:800 17px/1 var(--font);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;min-height:48px}
+.tool{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--accent2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* action dots: tap one to jump to it */
+.ctl{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dots{display:flex;justify-content:center;gap:6px;flex:1}
+.dot{height:30px;min-width:30px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--sub);font:700 14px/1 var(--font);cursor:pointer}
+.dot.d{background:var(--okSoft);border-color:var(--ok);color:var(--ok)}
+.dot.c{background:var(--accent);border-color:var(--accent);color:#fff}
+/* bottom navigation */
+.bnav{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.btn{flex:1;min-height:48px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent2);font:700 17px/1 var(--font);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--accent);color:#fff}
+/* text pages */
+.lead{margin:2px 0 0;font-size:17px}
+.need{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.need li{padding:12px 14px;border-top:1px solid var(--line)}.need li:first-child{border-top:0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--accentSoft);color:var(--accent2);font:800 15px/28px var(--font);text-align:center}
+.tip{background:#fff;border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:16px}
+.tip b{display:block;color:var(--accent2)}
+.okbox{background:var(--okSoft);border-left:4px solid var(--ok);border-radius:10px;padding:12px 14px}
+.okbox b{color:var(--ok)}
+.note{font-size:13px;color:var(--sub);text-align:center;margin:0}
+/* whole screen view of the clip */
+.screen.full .tbox{display:none}
+.screen.full .ctl .dots{visibility:hidden}
+.screen.full .main{background:#0d1b2b;padding:10px}
+.screen.full .phone{box-shadow:none}
+.screen.full .cap{border:0}
+@media (max-height:600px){.big{padding:10px 14px;font-size:15px}.dot{height:28px;min-width:28px}.tool{width:36px;height:36px}.tbox h1{font-size:20px}.cap{min-height:64px;padding:8px 10px}.cap .txt{font-size:17px}.main{gap:8px;padding-top:8px}}
+@media (prefers-reduced-motion:reduce){.cap .txt.swap{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="intro">
+ <div class="main" style="overflow:auto">
+  <div class="tbox"><div class="kick">Signing in</div><h1>Sample: email and password</h1></div>
+  <p class="lead">A sample of one Signing in step in the new format. The email address is typed in one letter at a time and the password shows as dots, using made-up details.</p>
+  <div class="tip"><b>How the clips work</b>The clip stops on each thing to tap, with a green box around it, and tells you what to do.</div>
+  <p class="note">Prototype for review – not part of the guide yet.</p>
+ </div>
+ <nav class="bnav"><a class="btn" href="../../preview/#s3">Back</a><a class="btn pri" href="#s5">Begin</a></nav>
+</section>
+
+<section class="screen" id="done">
+ <div class="main">
+  <div class="tbox"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div><div class="kick">Sample</div><h1>End of the sample</h1></div>
+  <div class="okbox"><b>That is the sample step</b><br/>The full Signing in section would work the same way.</div>
+ </div>
+ <nav class="bnav"><a class="btn" href="#s5">Back</a><a class="btn pri" href="#intro">Done</a></nav>
+</section>
+
+<script>
+var CUES = {"s5":{"title":"Enter your email and password","lines":["Tap the Email address box.","Type your NHS login email address.","Tap the Password box.","Type your password.","Tap Continue."],"cues":[[0.0,2.6,0],[2.6,7.17,1],[7.17,8.97,2],[8.97,11.83,3],[11.83,14.23,4]],"duration":14.23}};
+(function(){
+  var d=document, ORDER=['s5'], still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PLAY='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>';
+  var AGAIN='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.6 2.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PAUSE='<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z" fill="currentColor"/></svg>';
+  var FULL='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function bar(n){ var h=''; for(var i=1;i<=0;i++) h+='<span class="'+(i<n?'d':i===n?'c':'')+'"></span>'; return '<div class="bar" aria-hidden="true">'+h+'</div>'; }
+  // build the 4 step pages
+  ORDER.forEach(function(id,k){
+    var c=CUES[id], n=k+1, s=d.createElement('section'); s.className='screen'; s.id=id;
+    var dots=c.lines.map(function(_,i){ return '<button class="dot" type="button" data-i="'+i+'" aria-label="Show action '+(i+1)+': '+c.lines[i]+'">'+(i+1)+'</button>'; }).join('');
+    s.innerHTML='<div class="main"><div class="tbox">'+bar(n)+'<div class="kick">Signing in · Sample step</div><h1>'+c.title+'</h1></div>'+
+      '<div class="cap" aria-live="polite"><div class="n">1</div><div class="t"><div class="of">Action 1 of '+c.lines.length+'</div><div class="txt">'+c.lines[0]+'</div></div></div>'+
+      '<div class="stagebox"><div class="phone" role="group" aria-label="Clip of step '+n+'">'+
+        '<video muted playsinline preload="metadata" poster="'+id+'.jpg" aria-hidden="true"></video>'+
+        '<div class="ov"><button class="big" type="button">'+PLAY+'<span>Play</span></button></div>'+
+        '</div></div><div class="ctl"><button class="tool t-pause" type="button" aria-label="Pause">'+PAUSE+'</button><div class="dots">'+dots+'</div><button class="tool t-full" type="button" aria-label="Show the clip bigger">'+FULL+'</button></div></div>'+
+      '<nav class="bnav"><a class="btn" href="#'+(k?ORDER[k-1]:'intro')+'">Back</a><a class="btn pri" href="#'+(k<ORDER.length-1?ORDER[k+1]:'done')+'">Next</a></nav>';
+    d.body.insertBefore(s, d.getElementById('done'));
+    var v=s.querySelector('video'), cap=s.querySelector('.cap'), num=cap.querySelector('.n'), of=cap.querySelector('.of'), txt=cap.querySelector('.txt'),
+        ov=s.querySelector('.ov'), big=ov.querySelector('.big'), bp=s.querySelector('.t-pause'), dl=s.querySelectorAll('.dot'), runs=0, shown=-1;
+    v.src=id+'.mp4';
+    function lineAt(t){ for(var i=c.cues.length-1;i>=0;i--) if(t>=c.cues[i][0]-0.01) return c.cues[i][2]; return 0; }
+    function show(i,end){
+      if(i!==shown){ shown=i; num.textContent=i+1; of.textContent='Action '+(i+1)+' of '+c.lines.length; txt.textContent=c.lines[i];
+        txt.classList.remove('swap'); void txt.offsetWidth; txt.classList.add('swap'); }
+      cap.classList.toggle('done',!!end);
+      for(var j=0;j<dl.length;j++){ dl[j].className='dot'+(end||j<i?' d':j===i?' c':''); }
+    }
+    function overlay(label,icon){ big.innerHTML=icon+'<span>'+label+'</span>'; ov.classList.add('show'); }
+    function play(from){ ov.classList.remove('show'); if(from!=null){ try{ v.currentTime=from; }catch(e){} }
+      var p=v.play(); if(p&&p.catch) p.catch(function(){ overlay('Play',PLAY); }); }
+    v.addEventListener('timeupdate',function(){ show(lineAt(v.currentTime)); });
+    v.addEventListener('seeked',function(){ show(lineAt(v.currentTime)); });
+    v.addEventListener('play',function(){ bp.innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
+    v.addEventListener('pause',function(){ bp.innerHTML=PLAY; bp.setAttribute('aria-label','Play'); });
+    v.addEventListener('ended',function(){
+      runs++; if(runs<2){ play(0); return; }                    /* plays through twice, then stops on the last frame */
+      show(c.lines.length-1,true); overlay('Watch again',AGAIN); });
+    v.addEventListener('error',function(){ overlay('Clip not available',''); });
+    big.addEventListener('click',function(e){ e.stopPropagation(); if(v.ended||runs>=2){ runs=1; play(0); } else play(); });
+    bp.addEventListener('click',function(e){ e.stopPropagation(); if(v.paused){ if(v.ended){ runs=1; play(0);} else play(); } else v.pause(); });
+    s.querySelector('.t-full').addEventListener('click',function(e){ e.stopPropagation(); s.classList.toggle('full'); });
+    s.querySelector('.phone').addEventListener('click',function(){ if(s.classList.contains('full')) s.classList.remove('full'); else if(v.paused&&!ov.classList.contains('show')) play(); else if(!v.paused) v.pause(); });
+    Array.prototype.forEach.call(dl,function(b){ b.addEventListener('click',function(){ var i=+b.getAttribute('data-i');
+      for(var k2=0;k2<c.cues.length;k2++) if(c.cues[k2][2]===i){ runs=1; play(c.cues[k2][0]+0.01); break; } }); });
+    s._enter=function(){ runs=0; shown=-1; show(0); s.classList.remove('full');
+      try{ v.currentTime=0; }catch(e){} if(still) overlay('Play',PLAY); else play(); };
+    s._leave=function(){ try{ v.pause(); }catch(e){} };
+  });
+  var cur=d.getElementById('intro');
+  function go(){ var id=(location.hash||'#intro').slice(1), s=d.getElementById(id); if(!s||!s.classList.contains('screen')) s=d.getElementById('intro');
+    if(s===cur) { if(s._enter) s._enter(); return; }
+    if(cur){ cur.classList.remove('on'); if(cur._leave) cur._leave(); } s.classList.add('on'); cur=s; window.scrollTo(0,0); if(s._enter) s._enter(); }
+  window.addEventListener('hashchange',go); go();
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) cur.classList.remove('full'); });
+})();
+</script>
+</body>
+</html>
