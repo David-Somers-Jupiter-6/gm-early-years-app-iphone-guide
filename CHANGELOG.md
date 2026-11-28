@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.03 – 28 November 2026 (trial only; live stays 3.92)
+Open the App Store (step 1) text as numbered steps (David): "1. On your iPhone, find the App Store. 2. Tap the App Store." Same `abc-steps` list as Search for the App; the Tap App Store chip removed. `scripts/make403.py`. All 16 iPhone sizes: no page cut off or scrolling.
+
 ## Guide 4.02 – 28 November 2026 (trial only; live stays 3.92)
 All six install clips and screenshots remade from David's 19:45 recording, which shows every screen: the App Store opens (on Apps), tap Search, tap the search box (keyboard appears), type, results, Get, download, Open, the two notification pop-ups, the sign-in screen.
 1. The recording showed the cloud (App had been installed before); Get patched in from the recording's own Open frame plus the Get button of the app below (`scripts/assets/install/v402/patch_get.py`), as for the first recording.
