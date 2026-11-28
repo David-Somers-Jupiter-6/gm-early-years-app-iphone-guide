@@ -74,7 +74,11 @@ html,body{margin:0;height:100%;background:var(--surface);color:var(--ink);font:1
 .screen.full .phone{box-shadow:none}
 .screen.full .cap{border:0}
 @media (max-height:600px){.big{padding:10px 14px;font-size:15px}.dot{height:28px;min-width:28px}.tool{width:36px;height:36px}.tbox h1{font-size:20px}.cap{min-height:64px;padding:8px 10px}.cap .txt{font-size:17px}.main{gap:8px;padding-top:8px}}
-@media (prefers-reduced-motion:reduce){.cap .txt.swap{animation:none}}
+.t-pause.hint{animation:glow 1.6s ease-in-out 3}
+.big.hint{animation:glowB 1.6s ease-in-out 3}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,132,61,0)}50%{box-shadow:0 0 0 8px rgba(0,132,61,.22)}}
+@keyframes glowB{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 8px rgba(255,255,255,.45)}}
+@media (prefers-reduced-motion:reduce){.t-pause.hint,.big.hint{animation:none}.cap .txt.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -128,6 +132,7 @@ var CUES = {"s5":{"title":"Enter your email and password","lines":["Tap the Emai
     function loop(){ ring(); if(!v.paused&&!v.ended) raf=requestAnimationFrame(loop); }
     v.addEventListener('playing',function(){ cancelAnimationFrame(raf); loop(); });
     v.addEventListener('seeked',ring); v.addEventListener('pause',ring);
+    function hint(){ bp.classList.remove('hint'); big.classList.remove('hint'); void bp.offsetWidth; bp.classList.add('hint'); big.classList.add('hint'); }
     function lineAt(t){ for(var i=c.cues.length-1;i>=0;i--) if(t>=c.cues[i][0]-0.01) return c.cues[i][2]; return 0; }
     function show(i,end){
       if(i!==shown){ shown=i; num.textContent=i+1; of.textContent='Action '+(i+1)+' of '+c.lines.length; txt.textContent=c.lines[i];
@@ -140,11 +145,11 @@ var CUES = {"s5":{"title":"Enter your email and password","lines":["Tap the Emai
       var p=v.play(); if(p&&p.catch) p.catch(function(){ overlay('Play',PLAY); }); }
     v.addEventListener('timeupdate',function(){ show(lineAt(v.currentTime)); });
     v.addEventListener('seeked',function(){ show(lineAt(v.currentTime)); });
-    v.addEventListener('play',function(){ bp.querySelector('.ic').innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
+    v.addEventListener('play',function(){ bp.classList.remove('hint'); big.classList.remove('hint'); bp.querySelector('.ic').innerHTML=PAUSE; bp.setAttribute('aria-label','Pause'); });
     v.addEventListener('pause',function(){ bp.querySelector('.ic').innerHTML=PLAY; bp.setAttribute('aria-label','Play'); });
     v.addEventListener('ended',function(){
-      runs++; if(runs<2){ play(0); return; }                    /* plays through twice, then stops on the last frame */
-      show(c.lines.length-1,true); ring(); overlay('Watch again',AGAIN); });
+      runs=2;                                                      /* plays once, then stops on the last frame */
+      show(c.lines.length-1,true); ring(); overlay('Watch again',AGAIN); hint(); });
     v.addEventListener('error',function(){ overlay('Clip not available',''); });
     big.addEventListener('click',function(e){ e.stopPropagation(); if(v.ended||runs>=2){ runs=1; play(0); } else play(); });
     bp.addEventListener('click',function(e){ e.stopPropagation(); if(v.paused){ if(v.ended){ runs=1; play(0);} else play(); } else v.pause(); });
