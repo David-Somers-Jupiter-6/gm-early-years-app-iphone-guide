@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.06 – 29 November 2026 (trial only; live stays 3.92)
+Signing in step 1 "Open your Activation Link" (David: highlight the icon and its name; zoom in; "Tap Messages" beside it; the message box should take in the top of the message, the back arrow, GMCA and the date).
+1. Part 1: the box surrounds the Messages icon and its label; the camera zooms in (1.7x, eased) on it, a "Tap Messages" callout (white pill with pointer) appears beside it, then it zooms back out and a soft ripple shows the tap. Clip 13.6 → 16.6 s.
+2. Part 2: the box now runs from the back arrow, GMCA and the date down to the end of the message.
+3. Parts 1–4 checked against their captions. `scripts/assets/signin/build_signin.py` gains `cine` (zoom + callout) and `tap` (ripple) segments; `scripts/make406.py`; clip address `?v=4.06`. OCR check: only made-up details.
+
 ## Guide 4.05 – 29 November 2026 (trial only; live stays 3.92)
 David: "lose the information at the bottom"; the caption, numbers and play button should be one thing, at the bottom, so the clip is bigger.
 1. Help line and "Tap a number…" hint removed from every guided page.
