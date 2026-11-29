@@ -34,12 +34,12 @@ STEPS = {
         'The sign-in page opens in Safari.'],
    [('play', 3.6, 5.3, 1, None, 0, None), ('cine', 5.3, None, 'msg', 0, 1.7, 'Tap Messages'),
     ('tap', 5.3, None, 'msg', 0, 0.55), ('play', 5.42, 5.55, 1, 'msg', 0, None), ('open', 5.3, 8.0, 0, 0.45), ('hold', 8.0, 1.6, None, 0, 'sms'),
-    ('hold', 8.0, 1.3, None, 1, 'sms', ('Find the GM Early Years text', 375, 1476, True)),
-    ('hold', 8.0, 2.6, 'bubble', 1, 'sms', ('Find the GM Early Years text', 375, 1476, True)), ('hold', 8.0, 0.5, None, 1, 'sms'),
-    ('hold', 8.0, 1.2, None, 2, 'sms', ('Tap the link', 276, 1068, True)),
-    ('hold', 8.0, 2.2, 'link', 2, 'sms', ('Tap the link', 276, 1068, True)), ('hold', 8.0, 0.6, None, 2, 'sms'),
+    ('hold', 8.0, 1.6, 'dimall', 1, 'sms', ('Find the GM Early Years text', 375, 772, False)),
+    ('hold', 8.0, 2.4, 'bubble', 1, 'sms'), ('hold', 8.0, 0.6, None, 1, 'sms'),
+    ('hold', 8.0, 1.4, 'dimall', 2, 'sms', ('Tap the link', 375, 772, False)),
+    ('hold', 8.0, 2.0, 'link', 2, 'sms'), ('hold', 8.0, 0.6, None, 2, 'sms'),
     ('linktap', 2, 0.6), ('swipe', 3, 0.5), ('play', 10.75, 13.2, 1, None, 3, None),
-    ('hold', 13.2, 2.4, None, 3, None, ('The sign-in page opens', 375, 1352, False))]),
+    ('hold', 13.2, 2.8, None, 3, None, ('The sign-in page opens', 375, 1352, False, 'glow'))]),
  's2': ('Continue to NHS login', ['Tap Continue to NHS login.', 'If you see a message about cookies, tap Accept all cookies.', 'The NHS login page opens.'],
    [('hold', 13.2, 0.4, None, 0, None), ('hold', 13.2, 2.4, 'nhsbtn', 0, None), ('play', 16.0, 16.4, 1, 'nhsbtn', 0, None),
     ('play', 16.4, 17.45, 1, None, 0, None), ('xf', 0.35), ('still', 'cookie', 2.8, 'cookie', 1), ('xf', 0.35),
@@ -210,22 +210,26 @@ def swipe(sec):
             cc = c[y0 - Y:y1 - Y, x0 - X:x1 - X]; mm = m[y0 - Y:y1 - Y, x0 - X:x1 - X]
             out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - mm) + cc * mm
         yield np.clip(out, 0, 255).astype(np.uint8)
-def label(img, text, cx, top, a, up=True):
+def label(img, text, cx, top, a, up=True, glow=0.0):
     """centred white pill with a pointer up towards the box (same style as "Tap Messages")."""
     if a <= 0: return img
+    a = min(1.0, a)
     f = ImageFont.truetype(BOLD, 36); tw = f.getlength(text); pw, ph = int(tw + 92), 80
-    x0 = int(min(max(cx - pw / 2, 24), W - 24 - pw)); y0 = int(top + (22 if up else 0) + (1 - a) * 10)
+    x0 = int(min(max(cx - pw / 2, 24), W - 24 - pw)); y0 = int(top + (22 if up else 0) + (0 if glow >= 0 and not up else (1 - a) * 10))
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
-    d.rounded_rectangle((x0, y0 + 6, x0 + pw, y0 + ph + 6), radius=ph // 2, fill=(0, 0, 0, 60)); L = L.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(L)
-    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), radius=ph // 2, fill=(255, 255, 255, 255))
+    d.rounded_rectangle((x0, y0 + 6, x0 + pw, y0 + ph + 6), radius=ph // 2, fill=(0, 0, 0, int(80 * (1 - glow))))
+    if glow > 0: d.rounded_rectangle((x0 - 10, y0 - 10, x0 + pw + 10, y0 + ph + 10), radius=ph // 2 + 10, fill=(0, 122, 255, int(255 * glow)))
+    L = L.filter(ImageFilter.GaussianBlur(10 + 6 * glow)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), radius=ph // 2, fill=(255, 255, 255, 255), outline=(208, 218, 228, 255), width=2)
     if up:
         px = min(max(cx, x0 + 50), x0 + pw - 50); d.polygon([(px, y0 - 18), (px - 20, y0 + 2), (px + 20, y0 + 2)], fill=(255, 255, 255, 255))
     d.ellipse((x0 + 26, y0 + ph / 2 - 9, x0 + 44, y0 + ph / 2 + 9), fill=(0, 132, 61, 255))
     d.text((x0 + 58, y0 + ph / 2), text, font=f, fill=(22, 49, 79, 255), anchor='lm')
-    al = np.asarray(L).astype(np.float32); al[..., 3] *= a
-    im = Image.fromarray(img).convert('RGBA'); im.alpha_composite(Image.fromarray(al.astype(np.uint8))); return np.asarray(im.convert('RGB'))
+    al = np.asarray(L).astype(np.float32); al[..., 3] *= min(1.0, a)
+    im = Image.fromarray(img).convert('RGBA'); im.alpha_composite(Image.fromarray(np.clip(al, 0, 255).astype(np.uint8))); return np.asarray(im.convert('RGB'))
 def overlay(f, box, a):
     if not box or a <= 0: return f
+    if box == 'dimall': return np.clip(f.astype(np.float32) * (1 - DIM * a), 0, 255).astype(np.uint8)
     x0, y0, x1, y1 = B[box]; o = f.astype(np.float32)
     mask = np.ones(o.shape[:2], np.float32); mask[y0:y1 + 1, x0:x1 + 1] = 0
     o *= (1 - DIM * a * mask)[..., None]
@@ -275,11 +279,14 @@ for name, (title, lines, segs) in STEPS.items():
         nseg = round(seg[2] * FPS) if lab else 0; j = 0
         for f, box, ln in segframes(seg):
             if box:
-                if box != shown: alpha = 0.0
+                if box != shown and shown != 'dimall': alpha = 0.0   # from a dimmed screen the box just pops out
                 alpha = min(1.0, alpha + 1 / 9); shown = box
             else: alpha = max(0.0, alpha - 1 / 5)
             img = overlay(f, shown, alpha)
-            if lab: j += 1; img = label(img, lab[0], lab[1], lab[2], min(1 if cont else j / 9, 1 if keep_on else (nseg - j + 1) / 5), lab[3])
+            if lab:
+                j += 1; steady = len(lab) > 4 and lab[4] == 'glow'
+                gl = float(np.sin(np.pi * min(1, max(0, (j / FPS - 0.5) / 1.2))) ** 2) if steady else 0.0
+                img = label(img, lab[0], lab[1], lab[2], min(1 if cont else j / 9, 1 if (keep_on or steady) else (nseg - j + 1) / 5), lab[3], gl)
             emit(img, ln); last = f; lastln = ln
     enc.stdin.close(); enc.wait()
     cues[name] = {'title': title, 'lines': lines, 'cues': [[round(a, 2), round(b, 2), l] for a, b, l in cl], 'duration': round(k / FPS, 2)}
