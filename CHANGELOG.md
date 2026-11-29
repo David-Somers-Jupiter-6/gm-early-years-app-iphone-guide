@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.04 – 29 November 2026 (trial only; live stays 3.92)
+David ("Please publish"): the guided clip prototypes built into the guide.
+1. Installing the App: 4 guided steps (Open the App Store; Search for the App; Download the App; Open the App) on pages inst-1, inst-3, inst-4, inst-6; inst-5 and inst-7 removed.
+2. Signing in: 8 guided steps (Open your Activation Link; Continue to NHS login, with the cookies message; Enter your email and password; Enter the security code; Trust this device; Get your App code; Enter your App code; You are signed in) on pages step-2, 3, 5, 7, 8, 10, 12, 15. Restart your iPhone (step-1) and steps 4, 6, 9, 11, 13, 14 removed. Signing in introduction: 8 steps; parts 1–2, 3–5, 6–8. Made-up details throughout (see scripts/assets/signin/README.md).
+3. Each guided page keeps the guide's title box and navigation and adds: a caption card (fixed height, so nothing moves) synced to the clip; the clip in a phone frame sized to fill the screen; play/pause with a green progress ring per action; numbered parts (tap = play just that part); "Tap a number to watch just that part."; a bigger view; one help line carried over from the old step's tips (Not your number? in amber). Clips play once, then Watch again; gentle glow on Play; Reduce Motion respected; Dark Mode styles.
+4. Clips in clips/g-inst-1…4 and g-sign-1…8 (.mp4 + .jpg poster), loaded only on those pages (`?v=4.04`). Validator checks they exist. Guide file 2.76 MB → 1.56 MB (old step screenshots gone).
+5. Page counters renumbered (Contents 67 pages; Signing in 9; Support 32). Checked: all 16 iPhone sizes (1,600 page states) – no other page changed; no guided page cut off or scrolling, including while captions change. `scripts/make404.py`.
+
 ## Guide 4.03 – 28 November 2026 (trial only; live stays 3.92)
 Open the App Store (step 1) text as numbered steps (David): "1. On your iPhone, find the App Store. 2. Tap the App Store." Same `abc-steps` list as Search for the App; the Tap App Store chip removed. `scripts/make403.py`. All 16 iPhone sizes: no page cut off or scrolling.
 
