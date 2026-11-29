@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.08 – 29 November 2026 (trial only; live stays 3.92)
+Signing in steps 2 to 8 now match step 1 (David: "continuity … professional").
+1. Each action: the screen shows, dims, a white label says what to do ("Tap Continue to NHS login", "Tap Accept all cookies", …), the button pops out with a green box, a blue ripple shows the tap, then the real screen change. Each step ends on a steady label with one slow blue pulse ("The NHS login page opens", "NHS login checks your details", "Wait while the App opens", "You are signed in").
+2. Step 3 (email and password) redrawn in the same style. Step 4: the iPhone presses Continue itself once the code is filled in, so the clip shows the green Continue button as it was a moment before, then the tap.
+3. Labels placed in clear space (step 7 labels moved off page text). OCR of every frame (3 a second) in steps 2 to 8: made-up details only (Charlotte Somers, number ending 0123, Rochdale address).
+4. Tested: 88 numbered parts in order, random order and rapid taps – no problems. All 16 iPhone sizes: unchanged from 4.07. `scripts/make408.py`; clips `?v=4.08`.
+
 ## Guide 4.07 – 29 November 2026 (trial only; live stays 3.92)
 1. Signing in step 1 clip = version C (David): zoom with "Tap Messages", blue tap, Messages opens out of the icon; the message shows, the screen dims, "Find the GM Early Years text" in the middle, then the message pops out boxed; same for "Tap the link"; the link greys as tapped and Safari slides in; "The sign-in page opens" stays still with one slow blue pulse of its shadow. Built by `scripts/assets/signin/build_signin_C.py` (label alpha clamped – values over 1 wrapped round and made labels flicker). OCR: made-up details only.
 2. Numbered parts: tapping a number now stops, jumps to the start of that part, waits until that frame is showing, holds it 0.35 s, then plays just that part (no more parts that seem to have already happened). Interrupted play requests (fast taps) no longer put the Play button over the clip (looked like a lock-up).

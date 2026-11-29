@@ -19,11 +19,13 @@ def RED(key, a):
     if key == 'sms': return R.sms(a)
     if key == 'code': return R.nhs_code_page(a)
     if key == 'top': return R.nhs_top_band(a)
+    if key == 'topbtn':   # the iPhone presses Continue itself once the code is filled in: show the button as it was a moment before
+        a = R.nhs_top_band(a); g = R.grab(113.6); a[690:812] = g[1220:1342]; return a
     if key == 'app': return R.app_phone(a)[0]
     raise KeyError(key)
 STILL = {'cookie': lambda: COOKIE, 'det': lambda: DET, 'dlgA': lambda: R.dialog(R.grab(186.0), DET), 'dlgI': lambda: R.dialog(R.grab(170.0), DET)}
 
-B = dict(msg=(36, 292, 200, 486), bubble=(20, 82, 556, 1476), link=(52, 798, 500, 1068), nhsbtn=(42, 634, 707, 761),
+B = dict(banner2=(12, 50, 738, 212), msg=(36, 292, 200, 486), bubble=(20, 82, 556, 1476), link=(52, 798, 500, 1068), nhsbtn=(42, 634, 707, 761),
          cookie=(18, 584, 732, 722), banner=(14, 82, 736, 250), field=(24, 932, 726, 1040), filled=(24, 405, 726, 505),
          cont4=(24, 690, 726, 815), yes=(22, 688, 730, 880), cont5=(24, 1018, 726, 1140), phone=(270, 1004, 530, 1084),
          send=(52, 1096, 747, 1211), msban=(14, 78, 738, 255), field7=(60, 358, 748, 485), sugg=(170, 955, 580, 1055),
@@ -41,29 +43,53 @@ STEPS = {
     ('linktap', 2, 0.6), ('swipe', 3, 0.5), ('play', 10.75, 13.2, 1, None, 3, None),
     ('hold', 13.2, 2.8, None, 3, None, ('The sign-in page opens', 375, 1352, False, 'glow'))]),
  's2': ('Continue to NHS login', ['Tap Continue to NHS login.', 'If you see a message about cookies, tap Accept all cookies.', 'The NHS login page opens.'],
-   [('hold', 13.2, 0.4, None, 0, None), ('hold', 13.2, 2.4, 'nhsbtn', 0, None), ('play', 16.0, 16.4, 1, 'nhsbtn', 0, None),
-    ('play', 16.4, 17.45, 1, None, 0, None), ('xf', 0.35), ('still', 'cookie', 2.8, 'cookie', 1), ('xf', 0.35),
-    ('hold', 18.25, 2.2, None, 2, None)]),
+   [('hold', 13.2, 0.8, None, 0, None), ('hold', 13.2, 1.6, 'dimall', 0, None, ('Tap Continue to NHS login', 375, 880, False)),
+    ('hold', 13.2, 2.0, 'nhsbtn', 0, None), ('hold', 13.2, 0.5, None, 0, None), ('tapx', ('t', 13.2, None), 375, 697, 0, 0.6),
+    ('play', 16.25, 17.45, 1, None, 0, None), ('xf', 0.35),
+    ('still', 'cookie', 0.8, None, 1), ('still', 'cookie', 1.6, 'dimall', 1, ('Tap Accept all cookies', 375, 900, False)),
+    ('still', 'cookie', 2.0, 'cookie', 1), ('still', 'cookie', 0.5, None, 1), ('tapx', ('s', 'cookie'), 375, 653, 1, 0.6), ('xf', 0.35),
+    ('hold', 18.25, 3.0, None, 2, None, ('The NHS login page opens', 375, 1250, False, 'glow'))]),
  's4': ('Enter the security code', ['NHS login texts a 6-digit security code to your mobile.', 'Tap the Security code box.',
         'Add the code from the text message.', 'Tap Continue.'],
-   [('hold', 110.5, 1.2, None, 0, 'code'), ('play', 111.4, 113.6, 1, None, 0, 'code'), ('hold', 113.6, 2.4, 'banner', 0, 'code'),
-    ('hold', 113.6, 2.2, 'field', 1, 'code'), ('xf', 0.4), ('hold', 116.2, 0.8, None, 2, 'top'), ('xf', 0.3),
-    ('hold', 118.6, 2.0, 'filled', 2, 'top'), ('hold', 118.6, 2.0, 'cont4', 3, 'top')]),
+   [('hold', 110.5, 1.0, None, 0, 'code'), ('play', 111.4, 113.6, 1, None, 0, 'code'),
+    ('hold', 113.6, 1.5, 'dimall', 0, 'code', ('NHS login texts you a code', 375, 560, False)), ('hold', 113.6, 2.2, 'banner', 0, 'code'), ('hold', 113.6, 0.4, None, 0, 'code'),
+    ('hold', 113.6, 1.5, 'dimall', 1, 'code', ('Tap the Security code box', 375, 700, False)), ('hold', 113.6, 1.8, 'field', 1, 'code'), ('hold', 113.6, 0.4, None, 1, 'code'),
+    ('tapx', ('t', 113.6, 'code'), 375, 986, 1, 0.6), ('xf', 0.35),
+    ('hold', 116.2, 0.6, None, 2, 'top'), ('hold', 116.2, 1.5, 'dimall', 2, 'top', ('Add the code from the text', 375, 700, False)), ('hold', 116.2, 2.0, 'banner2', 2, 'top'),
+    ('xf', 0.35), ('hold', 118.6, 1.6, 'filled', 2, 'topbtn'), ('hold', 118.6, 0.4, None, 2, 'topbtn'),
+    ('hold', 118.6, 1.5, 'dimall', 3, 'topbtn', ('Tap Continue', 375, 1100, False)), ('hold', 118.6, 1.8, 'cont4', 3, 'topbtn'), ('hold', 118.6, 0.4, None, 3, 'topbtn'),
+    ('tapx', ('t', 118.6, 'topbtn'), 375, 752, 3, 0.6), ('hold', 118.6, 0.4, None, 3, 'topbtn')]),
  's5': ('Trust this device', ['If this is your own iPhone, tap Yes, trust this device.', 'Tap Continue.', 'Wait while NHS login checks your details.'],
-   [('hold', 125.0, 0.5, None, 0, None), ('hold', 125.0, 2.4, 'yes', 0, None), ('xf', 0.25), ('hold', 133.0, 1.0, 'yes', 0, None),
-    ('hold', 133.0, 2.2, 'cont5', 1, None), ('play', 134.3, 137.3, 1, None, 2, None), ('hold', 137.3, 1.2, None, 2, None)]),
+   [('hold', 125.0, 0.8, None, 0, None), ('hold', 125.0, 1.5, 'dimall', 0, None, ('Tap Yes, trust this device', 375, 1210, False)),
+    ('hold', 125.0, 2.0, 'yes', 0, None), ('hold', 125.0, 0.4, None, 0, None), ('tapx', ('t', 125.0, None), 376, 745, 0, 0.6), ('xf', 0.25),
+    ('hold', 133.0, 0.6, None, 1, None), ('hold', 133.0, 1.5, 'dimall', 1, None, ('Tap Continue', 375, 500, False)),
+    ('hold', 133.0, 1.8, 'cont5', 1, None), ('hold', 133.0, 0.4, None, 1, None), ('tapx', ('t', 133.0, None), 375, 1079, 1, 0.6),
+    ('play', 134.3, 137.3, 1, None, 2, None), ('hold', 137.3, 2.8, None, 2, None, ('NHS login checks your details', 375, 1150, False, 'glow'))]),
  's6': ('Get your App code', ['Check these are the last digits of your mobile number.', 'Tap Send Code.', 'The App texts you a code from msverify.'],
-   [('hold', 141.0, 0.5, None, 0, 'app'), ('hold', 141.0, 2.6, 'phone', 0, 'app'), ('hold', 141.0, 2.2, 'send', 1, 'app'),
-    ('play', 145.0, 145.2, 1, 'send', 1, 'app'), ('play', 145.2, 146.3, 1, None, 1, 'app'), ('xf', 0.4),
-    ('hold', 151.6, 2.8, 'msban', 2, 'app')]),
+   [('hold', 141.0, 0.8, None, 0, 'app'), ('hold', 141.0, 1.5, 'dimall', 0, 'app', ('Check the number is yours', 375, 760, False)),
+    ('hold', 141.0, 2.4, 'phone', 0, 'app'), ('hold', 141.0, 0.4, None, 0, 'app'),
+    ('hold', 141.0, 1.5, 'dimall', 1, 'app', ('Tap Send Code', 375, 760, False)), ('hold', 141.0, 1.8, 'send', 1, 'app'), ('hold', 141.0, 0.4, None, 1, 'app'),
+    ('tapx', ('t', 141.0, 'app'), 400, 1153, 1, 0.6), ('play', 145.2, 146.3, 1, None, 1, 'app'), ('xf', 0.4),
+    ('hold', 151.6, 0.6, None, 2, 'app'), ('hold', 151.6, 1.5, 'dimall', 2, 'app', ('msverify texts you a code', 375, 700, False)),
+    ('hold', 151.6, 2.6, 'msban', 2, 'app')]),
  's7': ('Enter your App code', ['Tap the code box.', 'Tap the code shown above the keyboard.', 'Tap Verify Code.', 'Wait while the App opens.'],
-   [('hold', 152.2, 0.4, None, 0, 'app'), ('hold', 152.2, 2.2, 'field7', 0, 'app'), ('hold', 152.2, 2.4, 'sugg', 1, 'app'), ('xf', 0.4),
-    ('hold', 155.6, 1.0, None, 1, 'app'), ('xf', 0.3), ('hold', 158.6, 2.2, 'verify', 2, 'app'), ('play', 159.0, 160.4, 1, None, 3, 'app'),
-    ('play', 160.4, 162.9, 3, None, 3, None)]),
+   [('hold', 152.2, 0.6, None, 0, 'app'), ('hold', 152.2, 1.5, 'dimall', 0, 'app', ('Tap the code box', 375, 640, False)),
+    ('hold', 152.2, 1.8, 'field7', 0, 'app'), ('hold', 152.2, 0.4, None, 0, 'app'), ('tapx', ('t', 152.2, 'app'), 404, 421, 0, 0.6),
+    ('hold', 152.2, 1.5, 'dimall', 1, 'app', ('Tap the code above the keyboard', 375, 640, False)), ('hold', 152.2, 1.8, 'sugg', 1, 'app'), ('hold', 152.2, 0.4, None, 1, 'app'),
+    ('tapx', ('t', 152.2, 'app'), 375, 1005, 1, 0.6), ('xf', 0.3), ('hold', 155.6, 0.8, None, 1, 'app'), ('xf', 0.3),
+    ('hold', 158.6, 0.6, None, 2, 'app'), ('hold', 158.6, 1.5, 'dimall', 2, 'app', ('Tap Verify Code', 375, 1310, False)),
+    ('hold', 158.6, 1.8, 'verify', 2, 'app'), ('hold', 158.6, 0.4, None, 2, 'app'), ('tapx', ('t', 158.6, 'app'), 404, 1214, 2, 0.6),
+    ('play', 159.0, 160.4, 1, None, 3, 'app'), ('play', 160.4, 162.9, 3, None, 3, None),
+    ('hold', 162.9, 2.6, None, 3, None, ('Wait while the App opens', 375, 760, False, 'glow'))]),
  's8': ('You are signed in', ['If you see Assessment Forms Status, tap Close.', 'If you see Information, tap OK.',
         'If Assessment Forms Status shows again, tap Close.', 'Your details show. You are signed in.'],
-   [('still', 'dlgA', 0.6, None, 0), ('still', 'dlgA', 2.4, 'close', 0), ('xf', 0.3), ('still', 'dlgI', 2.6, 'ok', 1), ('xf', 0.3),
-    ('still', 'dlgA', 2.2, 'close', 2), ('xf', 0.35), ('still', 'det', 3.0, None, 3)]),
+   [('still', 'dlgA', 0.8, None, 0), ('still', 'dlgA', 1.5, 'dimall', 0, ('Tap Close', 375, 1030, False)), ('still', 'dlgA', 1.8, 'close', 0),
+    ('still', 'dlgA', 0.4, None, 0), ('tapx', ('s', 'dlgA'), 186, 903, 0, 0.6), ('xf', 0.3),
+    ('still', 'dlgI', 0.6, None, 1), ('still', 'dlgI', 1.5, 'dimall', 1, ('Tap OK', 375, 1030, False)), ('still', 'dlgI', 1.8, 'ok', 1),
+    ('still', 'dlgI', 0.4, None, 1), ('tapx', ('s', 'dlgI'), 373, 843, 1, 0.6), ('xf', 0.3),
+    ('still', 'dlgA', 0.6, None, 2), ('still', 'dlgA', 1.5, 'dimall', 2, ('Tap Close again', 375, 1030, False)), ('still', 'dlgA', 1.8, 'close', 2),
+    ('still', 'dlgA', 0.4, None, 2), ('tapx', ('s', 'dlgA'), 186, 903, 2, 0.6), ('xf', 0.35),
+    ('still', 'det', 3.0, None, 3, ('You are signed in', 375, 1410, False, 'glow'))]),
 }
 
 class Src:
@@ -95,7 +121,7 @@ def segframes(seg):
         _, t, d, box, ln, key = seg[:6]; f = RED(key, R.grab(t))
         for _ in range(round(d * FPS)): yield f, box, ln
     else:
-        _, k, d, box, ln = seg; f = STILL[k]()
+        _, k, d, box, ln = seg[:5]; f = STILL[k]()
         for _ in range(round(d * FPS)): yield f, box, ln
 
 import cv2
@@ -227,6 +253,14 @@ def label(img, text, cx, top, a, up=True, glow=0.0):
     d.text((x0 + 58, y0 + ph / 2), text, font=f, fill=(22, 49, 79, 255), anchor='lm')
     al = np.asarray(L).astype(np.float32); al[..., 3] *= min(1.0, a)
     im = Image.fromarray(img).convert('RGBA'); im.alpha_composite(Image.fromarray(np.clip(al, 0, 255).astype(np.uint8))); return np.asarray(im.convert('RGB'))
+def tapx(src, cx, cy, sec):
+    img = RED(src[2], R.grab(src[1])) if src[0] == 't' else STILL[src[1]]()
+    n = round(sec * FPS)
+    for i in range(n):
+        u = (i + 1) / n; L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); r = 22 + 58 * ease(u)
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(29, 111, 184, int(40 * (1 - u))), outline=(29, 111, 184, int(190 * (1 - u))), width=6)
+        d.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(29, 111, 184, int(130 * (1 - u * 0.6))))
+        im = Image.fromarray(np.ascontiguousarray(img)).convert('RGBA'); im.alpha_composite(L); yield np.asarray(im.convert('RGB'))
 def overlay(f, box, a):
     if not box or a <= 0: return f
     if box == 'dimall': return np.clip(f.astype(np.float32) * (1 - DIM * a), 0, 255).astype(np.uint8)
@@ -260,6 +294,9 @@ for name, (title, lines, segs) in STEPS.items():
                 m = (j + 1) / (n + 1); alpha = max(0, alpha - 1 / 5)
                 emit(overlay((last.astype(np.float32) * (1 - m) + nxt.astype(np.float32) * m).astype(np.uint8), shown, alpha), lastln)
             continue
+        if seg[0] == 'tapx':
+            for img in tapx(seg[1], seg[2], seg[3], seg[5]): emit(img, seg[4]); last = img
+            shown = None; alpha = 0.0; lastln = seg[4]; continue
         if seg[0] in ('linktap', 'swipe'):
             gen = link_tap(seg[2]) if seg[0] == 'linktap' else swipe(seg[2])
             for img in gen: emit(img, seg[1]); last = img
@@ -272,9 +309,10 @@ for name, (title, lines, segs) in STEPS.items():
             for img in gen: emit(img, seg[4])
             last = RED(seg[2], R.grab(seg[1]))
             shown = seg[3]; alpha = 1.0; lastln = seg[4]; continue
-        lab = seg[6] if seg[0] == 'hold' and len(seg) > 6 else None
+        lab = seg[6] if seg[0] == 'hold' and len(seg) > 6 else (seg[5] if seg[0] == 'still' and len(seg) > 5 else None)
         nxt = segs[i + 1] if i + 1 < len(segs) else None
-        keep_on = bool(lab and nxt and nxt[0] == 'hold' and len(nxt) > 6 and nxt[6] == lab)
+        nlab = (nxt[6] if nxt[0] == 'hold' and len(nxt) > 6 else (nxt[5] if nxt[0] == 'still' and len(nxt) > 5 else None)) if nxt else None
+        keep_on = bool(lab and nlab == lab)
         cont = bool(lab and prevlab == lab); prevlab = lab
         nseg = round(seg[2] * FPS) if lab else 0; j = 0
         for f, box, ln in segframes(seg):
