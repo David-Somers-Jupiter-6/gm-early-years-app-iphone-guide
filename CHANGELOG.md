@@ -2,6 +2,11 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.07 – 29 November 2026 (trial only; live stays 3.92)
+1. Signing in step 1 clip = version C (David): zoom with "Tap Messages", blue tap, Messages opens out of the icon; the message shows, the screen dims, "Find the GM Early Years text" in the middle, then the message pops out boxed; same for "Tap the link"; the link greys as tapped and Safari slides in; "The sign-in page opens" stays still with one slow blue pulse of its shadow. Built by `scripts/assets/signin/build_signin_C.py` (label alpha clamped – values over 1 wrapped round and made labels flicker). OCR: made-up details only.
+2. Numbered parts: tapping a number now stops, jumps to the start of that part, waits until that frame is showing, holds it 0.35 s, then plays just that part (no more parts that seem to have already happened). Interrupted play requests (fast taps) no longer put the Play button over the clip (looked like a lock-up).
+3. Tested: every part on all 12 clip pages in order and in random order, plus rapid triple taps and Play afterwards – 88 parts, no problems (`scripts/tests/guided_parts.py`). All 16 iPhone sizes: unchanged. `scripts/make407.py`; clips `?v=4.07`.
+
 ## Guide 4.06 – 29 November 2026 (trial only; live stays 3.92)
 Signing in step 1 "Open your Activation Link" (David: highlight the icon and its name; zoom in; "Tap Messages" beside it; the message box should take in the top of the message, the back arrow, GMCA and the date).
 1. Part 1: the box surrounds the Messages icon and its label; the camera zooms in (1.7x, eased) on it, a "Tap Messages" callout (white pill with pointer) appears beside it, then it zooms back out and a soft ripple shows the tap. Clip 13.6 → 16.6 s.
