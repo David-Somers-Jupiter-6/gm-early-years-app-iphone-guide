@@ -34,8 +34,10 @@ STEPS = {
         'The sign-in page opens in Safari.'],
    [('play', 3.6, 5.3, 1, None, 0, None), ('cine', 5.3, None, 'msg', 0, 1.7, 'Tap Messages'),
     ('tap', 5.3, None, 'msg', 0, 0.55), ('play', 5.42, 5.55, 1, 'msg', 0, None), ('open', 5.3, 8.0, 0, 0.45), ('hold', 8.0, 1.6, None, 0, 'sms'),
-    ('hold', 8.0, 3.0, 'bubble', 1, 'sms', ('Find the GM Early Years text', 375, 1476, True)), ('hold', 8.0, 0.5, None, 1, 'sms'),
-    ('hold', 8.0, 2.6, 'link', 2, 'sms', ('Tap the link', 276, 1068, True)), ('hold', 8.0, 0.6, None, 2, 'sms'),
+    ('hold', 8.0, 1.3, None, 1, 'sms', ('Find the GM Early Years text', 375, 1476, True)),
+    ('hold', 8.0, 2.6, 'bubble', 1, 'sms', ('Find the GM Early Years text', 375, 1476, True)), ('hold', 8.0, 0.5, None, 1, 'sms'),
+    ('hold', 8.0, 1.2, None, 2, 'sms', ('Tap the link', 276, 1068, True)),
+    ('hold', 8.0, 2.2, 'link', 2, 'sms', ('Tap the link', 276, 1068, True)), ('hold', 8.0, 0.6, None, 2, 'sms'),
     ('linktap', 2, 0.6), ('swipe', 3, 0.5), ('play', 10.75, 13.2, 1, None, 3, None),
     ('hold', 13.2, 2.4, None, 3, None, ('The sign-in page opens', 375, 1352, False))]),
  's2': ('Continue to NHS login', ['Tap Continue to NHS login.', 'If you see a message about cookies, tap Accept all cookies.', 'The NHS login page opens.'],
@@ -246,6 +248,7 @@ for name, (title, lines, segs) in STEPS.items():
         if not cl or cl[-1][2] != ln: cl.append([k / FPS, (k + 1) / FPS, ln])
         else: cl[-1][1] = (k + 1) / FPS
         k += 1
+    prevlab = None
     for i, seg in enumerate(segs):
         if seg[0] == 'xf':
             nxt = first_raw(segs[i + 1]); n = round(seg[1] * FPS)
@@ -266,6 +269,9 @@ for name, (title, lines, segs) in STEPS.items():
             last = RED(seg[2], R.grab(seg[1]))
             shown = seg[3]; alpha = 1.0; lastln = seg[4]; continue
         lab = seg[6] if seg[0] == 'hold' and len(seg) > 6 else None
+        nxt = segs[i + 1] if i + 1 < len(segs) else None
+        keep_on = bool(lab and nxt and nxt[0] == 'hold' and len(nxt) > 6 and nxt[6] == lab)
+        cont = bool(lab and prevlab == lab); prevlab = lab
         nseg = round(seg[2] * FPS) if lab else 0; j = 0
         for f, box, ln in segframes(seg):
             if box:
@@ -273,7 +279,7 @@ for name, (title, lines, segs) in STEPS.items():
                 alpha = min(1.0, alpha + 1 / 9); shown = box
             else: alpha = max(0.0, alpha - 1 / 5)
             img = overlay(f, shown, alpha)
-            if lab: j += 1; img = label(img, lab[0], lab[1], lab[2], min(1, j / 9, (nseg - j + 1) / 5), lab[3])
+            if lab: j += 1; img = label(img, lab[0], lab[1], lab[2], min(1 if cont else j / 9, 1 if keep_on else (nseg - j + 1) / 5), lab[3])
             emit(img, ln); last = f; lastln = ln
     enc.stdin.close(); enc.wait()
     cues[name] = {'title': title, 'lines': lines, 'cues': [[round(a, 2), round(b, 2), l] for a, b, l in cl], 'duration': round(k / FPS, 2)}
