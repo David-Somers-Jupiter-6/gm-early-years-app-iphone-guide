@@ -6,14 +6,14 @@ A screen-by-screen guide for parents and primary carers who are having trouble s
 
 | | |
 |---|---|
-| Current version | 3.92 (iPhone edition) |
-| Pages | 77: Welcome (cover, introduction, contents), then six sections: How this guide works, Your Health Visiting team, Troubleshooter, Signing in, Support, Contacts; then About this guide |
+| Current version | 4.08 (iPhone edition) |
+| Pages | 68: Welcome (cover, introduction, contents), then six sections: How this guide works, Your Health Visiting team, Sign-in check, Signing in, Support, Contacts; then About this guide |
 | Owner | GMDP Support Team, GMCA |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
 ## How the site works
 
-The whole guide is one self-contained file, `index.html`. Fonts, images and scripts are embedded, so it loads nothing from other websites and collects no information about the reader. The only outside links go to NHS login's own help pages.
+The guide is one self-contained file, `index.html`, plus short video clips in `clips/` for Installing the App and Signing in. Fonts, images and scripts are embedded, so it loads nothing from other websites and collects no information about the reader. The only outside links go to NHS login's own help pages.
 
 ## What is in this repository
 
@@ -21,6 +21,7 @@ The whole guide is one self-contained file, `index.html`. Fonts, images and scri
 |---|---|
 | `index.html` | The published guide |
 | `preview/` (when present) | A trial version for review, published at `/preview/`. Not the live guide. |
+| `clips/` | Short guided clips (Installing the App, Signing in); made-up details only |
 | `404.html` | "Page not found" page that points back to the guide |
 | `releases/` | A named copy of each published version |
 | `scripts/validate_site.py` | Checks run before every deployment (structure, links, alt text, self-containment) |

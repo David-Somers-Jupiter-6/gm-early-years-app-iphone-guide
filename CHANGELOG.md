@@ -2,7 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
-## Guide 4.08 – 29 November 2026 (trial only; live stays 3.92)
+## Guide 4.08 – 29 November 2026 (live from 29 November 2026; was trial)
+Made live at David's request: `index.html` = `releases/…v4.08.html`; `sw.js` CACHE `ey-guide-v4.08`; README. Brings everything from 3.93 to 4.08 to the live site (guided clips for Installing the App and Signing in; 68 pages).
+
 Signing in steps 2 to 8 now match step 1 (David: "continuity … professional").
 1. Each action: the screen shows, dims, a white label says what to do ("Tap Continue to NHS login", "Tap Accept all cookies", …), the button pops out with a green box, a blue ripple shows the tap, then the real screen change. Each step ends on a steady label with one slow blue pulse ("The NHS login page opens", "NHS login checks your details", "Wait while the App opens", "You are signed in").
 2. Step 3 (email and password) redrawn in the same style. Step 4: the iPhone presses Continue itself once the code is filled in, so the clip shows the green Continue button as it was a moment before, then the tap.
