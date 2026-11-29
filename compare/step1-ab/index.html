@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/>
+<title>Compare – Open your Activation Link, versions A, B and C</title>
+<style>
+body{margin:0;background:#f4f7fa;color:#16314f;font:17px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+h1{font-size:21px;margin:16px 16px 4px}p.l{margin:0 16px 12px;color:#54677d;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;padding:0 10px 16px}
+.c{flex:1 1 150px;min-width:0;background:#fff;border:1px solid #dce4ec;border-radius:14px;padding:10px;text-align:center}
+.c h2{font-size:17px;margin:0 0 2px}.c small{display:block;color:#54677d;font-size:13px;margin-bottom:8px;min-height:4.8em}
+video{width:100%;aspect-ratio:418/904;border-radius:12px;background:#fff;box-shadow:0 0 0 4px #1c2430}
+button{margin-top:10px;min-height:44px;border-radius:999px;border:0;background:#1d6fb8;color:#fff;font:700 16px/1 inherit;padding:0 18px}
+</style></head><body>
+<h1>Open your Activation Link</h1>
+<p class="l">Three versions of the step 1 clip. Tap Play under each to compare.</p>
+<div class="row">
+ <div class="c"><h2>A · Zoom</h2><small>Zooms in on Messages with “Tap Messages”, zooms out, tap, then fades to the message.</small>
+  <video src="A.mp4" muted playsinline preload="auto"></video><button type="button">Play A</button></div>
+ <div class="c"><h2>B · App opens</h2><small>No zoom. “Tap Messages”, the icon is pressed, Messages opens out of the icon.</small>
+  <video src="B.mp4" muted playsinline preload="auto"></video><button type="button">Play B</button></div>
+ <div class="c"><h2>C · Both (newest)</h2><small>Zoom with “Tap Messages”, zoom out, tap, Messages opens with no box. Link: box, box goes, tap, link greys, Safari slides in.</small>
+  <video src="C.mp4" muted playsinline preload="auto"></video><button type="button">Play C</button></div>
+</div>
+<script>
+document.querySelectorAll('.c').forEach(function(c){var v=c.querySelector('video'),b=c.querySelector('button');
+ b.addEventListener('click',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause();});v.currentTime=0;v.play();});});
+</script>
+</body></html>

@@ -33,9 +33,9 @@ STEPS = {
  's1': ('Open your Activation Link', ['Open the Messages app.', 'Find the text about your GM Early Years App account.', 'Tap the link in the text.',
         'The sign-in page opens in Safari.'],
    [('play', 3.6, 5.3, 1, None, 0, None), ('cine', 5.3, None, 'msg', 0, 1.7, 'Tap Messages'),
-    ('play', 5.3, 5.55, 1, 'msg', 0, None), ('open', 5.3, 8.0, 0, 0.45), ('hold', 8.0, 1.6, None, 0, 'sms'),
-    ('hold', 8.0, 2.8, 'bubble', 1, 'sms'), ('hold', 8.0, 2.4, 'link', 2, 'sms'), ('xf', 0.4),
-    ('play', 11.1, 13.2, 1, None, 3, None), ('hold', 13.2, 1.6, None, 3, None)]),
+    ('tap', 5.3, None, 'msg', 0, 0.55), ('play', 5.42, 5.55, 1, 'msg', 0, None), ('open', 5.3, 8.0, 0, 0.45), ('hold', 8.0, 1.6, None, 0, 'sms'),
+    ('hold', 8.0, 2.8, 'bubble', 1, 'sms'), ('hold', 8.0, 2.4, 'link', 2, 'sms'), ('hold', 8.0, 0.7, None, 2, 'sms'),
+    ('linktap', 2, 0.6), ('swipe', 3, 0.5), ('play', 10.75, 13.2, 1, None, 3, None), ('hold', 13.2, 1.6, None, 3, None)]),
  's2': ('Continue to NHS login', ['Tap Continue to NHS login.', 'If you see a message about cookies, tap Accept all cookies.', 'The NHS login page opens.'],
    [('hold', 13.2, 0.4, None, 0, None), ('hold', 13.2, 2.4, 'nhsbtn', 0, None), ('play', 16.0, 16.4, 1, 'nhsbtn', 0, None),
     ('play', 16.4, 17.45, 1, None, 0, None), ('xf', 0.35), ('still', 'cookie', 2.8, 'cookie', 1), ('xf', 0.35),
@@ -147,8 +147,8 @@ def tap(t, key, bk, sec):
     for i in range(n):
         u = (i + 1) / n; img = overlay_r(raw, bx, 1)
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); r = 22 + 58 * ease(u)
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, int(90 * (1 - u))), outline=(255, 255, 255, int(230 * (1 - u))), width=6)
-        d.ellipse((cx - 20, cy - 20, cx + 20, cy + 20), fill=(255, 255, 255, int(160 * (1 - u * 0.6))))
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(29, 111, 184, int(40 * (1 - u))), outline=(29, 111, 184, int(190 * (1 - u))), width=6)
+        d.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(29, 111, 184, int(130 * (1 - u * 0.6))))
         im = Image.fromarray(img).convert('RGBA'); im.alpha_composite(L); yield np.asarray(im.convert('RGB'))
 def app_open(t_home, t_app, sec):
     """iOS-style app opening: the icon grows into the app window (re-created, so only the redacted message is ever shown)."""
@@ -169,6 +169,42 @@ def app_open(t_home, t_app, sec):
         m = (np.asarray(mask).astype(np.float32) / 255)[..., None]
         X, Y = int(round(x0)), int(round(y0)); X2, Y2 = min(W, X + w), min(H, Y + h)
         out = bg.copy(); out[Y:Y2, X:X2] = out[Y:Y2, X:X2] * (1 - m[:Y2 - Y, :X2 - X]) + win[:Y2 - Y, :X2 - X] * m[:Y2 - Y, :X2 - X]
+        yield np.clip(out, 0, 255).astype(np.uint8)
+def link_tap(sec):
+    """iOS grey press highlight on the link, re-created on the made-up message (shape taken from the real press at 10.15 s)."""
+    sms = R.sms(R.grab(8.0)).astype(np.float32); real = R.grab(10.15).astype(int)
+    m = (np.abs(real - [204, 203, 207]).sum(2) < 8); region = np.zeros(m.shape, bool)
+    for y in range(798, 1064):
+        xs = np.nonzero(m[y])[0]
+        if len(xs): region[y, xs.min():xs.max() + 1] = True
+    bub = np.array([230, 229, 231], np.float32); hl = np.array([204, 203, 207], np.float32)
+    w = np.clip(1 - np.abs(sms - bub).sum(2) / 150, 0, 1)[..., None] * region[..., None]
+    pressed = np.clip(sms - (bub - hl) * w, 0, 255).astype(np.uint8)
+    n = round(sec * FPS); cx, cy = 250, 930
+    for i in range(n):
+        u = (i + 1) / n; L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); r = 22 + 58 * ease(u)
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(29, 111, 184, int(40 * (1 - u))), outline=(29, 111, 184, int(170 * (1 - u))), width=6)
+        d.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(29, 111, 184, int(110 * (1 - u * 0.6))))
+        im = Image.fromarray(pressed).convert('RGBA'); im.alpha_composite(L); yield np.asarray(im.convert('RGB'))
+    global PRESSED; PRESSED = pressed
+PRESSED = None
+def swipe(sec):
+    """iOS hand-over from Messages to Safari: Messages shrinks and slides away left as Safari slides in from the right."""
+    a = PRESSED.astype(np.float32); b = R.grab(10.75).astype(np.float32); BG = np.full((H, W, 3), 96, np.float32)
+    n = round(sec * FPS)
+    def card(img, sc, x):
+        w, h = int(W * sc), int(H * sc); c = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+        mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, h - 1), radius=int(46 * sc), fill=255)
+        return c, (np.asarray(mask).astype(np.float32) / 255)[..., None], int(round(x + (W - w) / 2)), int(round((H - h) / 2))
+    for i in range(n):
+        u = (i + 1) / n; e = u * u * (3 - 2 * u); sc = 1 - 0.1 * np.sin(np.pi * u)
+        out = BG.copy()
+        for img, x in ((a, -e * (W * 1.04)), (b, (1 - e) * (W * 1.04))):
+            c, m, X, Y = card(img, sc, x)
+            x0, x1 = max(0, X), min(W, X + c.shape[1]); y0, y1 = max(0, Y), min(H, Y + c.shape[0])
+            if x1 <= x0: continue
+            cc = c[y0 - Y:y1 - Y, x0 - X:x1 - X]; mm = m[y0 - Y:y1 - Y, x0 - X:x1 - X]
+            out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - mm) + cc * mm
         yield np.clip(out, 0, 255).astype(np.uint8)
 def overlay(f, box, a):
     if not box or a <= 0: return f
@@ -201,6 +237,10 @@ for name, (title, lines, segs) in STEPS.items():
                 m = (j + 1) / (n + 1); alpha = max(0, alpha - 1 / 5)
                 emit(overlay((last.astype(np.float32) * (1 - m) + nxt.astype(np.float32) * m).astype(np.uint8), shown, alpha), lastln)
             continue
+        if seg[0] in ('linktap', 'swipe'):
+            gen = link_tap(seg[2]) if seg[0] == 'linktap' else swipe(seg[2])
+            for img in gen: emit(img, seg[1]); last = img
+            shown = None; alpha = 0.0; lastln = seg[1]; continue
         if seg[0] == 'open':
             for img in app_open(seg[1], seg[2], seg[4]): emit(img, seg[3])
             last = R.sms(R.grab(seg[2])); shown = None; alpha = 0.0; lastln = seg[3]; continue
