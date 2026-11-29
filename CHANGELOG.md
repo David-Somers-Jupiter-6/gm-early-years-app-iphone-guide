@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.05 – 29 November 2026 (trial only; live stays 3.92)
+David: "lose the information at the bottom"; the caption, numbers and play button should be one thing, at the bottom, so the clip is bigger.
+1. Help line and "Tap a number…" hint removed from every guided page.
+2. One control panel under the clip: the current action as a single line (with the same number badge as the active number), then play/pause with ring, numbered parts and bigger view. "Action N of M" removed (screen readers still hear "Part N of M").
+3. Captions shortened to one line (e.g. "Tap Accept all cookies.", "Check the number is yours."); text shrinks 18→15 px only if needed.
+4. Clip height: iPhone 11 Safari 258 → 369 px; iPhone SE Safari 134–182 → 222–248 px. All 16 sizes (1,600 states): nothing cut off or scrolling; no other page changed. `scripts/make405.py` (built from 4.03).
+5. The safety tip "Not your number? Do not tap Send Code…" went with the help lines – still covered in Support.
+
 ## Guide 4.04 – 29 November 2026 (trial only; live stays 3.92)
 David ("Please publish"): the guided clip prototypes built into the guide.
 1. Installing the App: 4 guided steps (Open the App Store; Search for the App; Download the App; Open the App) on pages inst-1, inst-3, inst-4, inst-6; inst-5 and inst-7 removed.
