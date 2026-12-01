@@ -2,6 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.12 – 1 December 2026 (trial only; live stays 4.08)
+David: the top of 4.11 is still faded (screenshot: Safari's bars collapsed). Cause: `.app{min-height:100vh}` – on iPhone 100vh is the height with Safari's bars hidden, so every page was a little taller than the screen; one swipe scrolled it and Safari collapsed its bars and faded the top edge (dark GMCA strip on the cover). Present since the early versions, not new. Now `min-height:100dvh` (visible height, 100vh kept as fallback): pages fit, Safari keeps its bars steady. Only Revision history scrolls the whole page (long by design). In Chromium (where vh = dvh) layouts are unchanged: 16 sizes the same as 4.11. Needs David's iPhone check. `scripts/make412.py`.
+Spacing history checked for David (Q5 at 375 px): ≤3.85 "Question" label + "Tap an answer, then tap Next" line above the answers; 3.86 (24 Nov) label and line removed, answers straight under the question; 3.90/3.91 (25–26 Nov) "Please tap an answer…" strip under the answers, question text beside the ? icon; 3.92 (26 Nov) example strip 76 → 56 px (name no longer shows), question box 18 px higher. 3.92 → 4.12 identical.
+
 ## Guide 4.11 – 1 December 2026 (trial only; live stays 4.08)
 David: "The top of the guide is now faded." The only change at the top since 4.08 was 4.09's slate page colour behind Safari's status bar on the cover; Safari draws that strip itself and appears to fade the top with it. Removed (CSS rule and the `on-cover` script); the cover top is as in 4.08. The big Start button and the 4.10 clips stay. 16 iPhone sizes the same as 4.10. `scripts/make411.py`.
 
