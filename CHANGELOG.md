@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.11 – 1 December 2026 (trial only; live stays 4.08)
+David: "The top of the guide is now faded." The only change at the top since 4.08 was 4.09's slate page colour behind Safari's status bar on the cover; Safari draws that strip itself and appears to fade the top with it. Removed (CSS rule and the `on-cover` script); the cover top is as in 4.08. The big Start button and the 4.10 clips stay. 16 iPhone sizes the same as 4.10. `scripts/make411.py`.
+
 ## Guide 4.10 – 1 December 2026 (trial only; live stays 4.08)
 David (1 Dec): make the clips "cinematic", "slick and annotated": say what the action is, give time to read it, fade it, then do it; zoom in; show taps; make a big deal of the code above the keyboard.
 1. Every action in all 12 clips (Installing the App 4, Signing in 8) is now an "act": the screen dims, a big caption card says the action (read time 1.6–2.8 s by length), it fades, the camera moves in on the item (never cropping it – wide items are not zoomed), a green box pops out and breathes once, the item presses in with a blue ripple, then the camera pulls back and the real screen change plays. Results end on the steady label with one blue pulse. Builders: `scripts/assets/signin/build_signin_D.py` (+ `newrec.py`), `scripts/assets/install/build_install_D.py`; step 3 `sample_email.py` uses the same caption card.
