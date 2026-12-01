@@ -2,6 +2,11 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.09 – 1 December 2026 (trial only; live stays 4.08)
+1. Cover bottom bar like the Simple guide (David): Contents (icon and word) on the left, one big Start button filling the rest (54 px tall; 48 px on screens under 600 px high, so nothing on the iPhone SE cover is squeezed). The "1 / 67" counter is hidden on the cover.
+2. Cover only: the page colour behind Safari's status bar is the GMCA slate (#2d5161), so the time, Wi-Fi and battery sit on the same colour as the header; every other page keeps the grey. Done by a class on the html element while the cover is showing. Needs checking on an iPhone (Safari picks this colour itself).
+3. All 16 iPhone sizes: the same as 4.08. `scripts/make409.py`.
+
 ## Guide 4.08 – 29 November 2026 (live from 29 November 2026; was trial)
 Made live at David's request: `index.html` = `releases/…v4.08.html`; `sw.js` CACHE `ey-guide-v4.08`; README. Brings everything from 3.93 to 4.08 to the live site (guided clips for Installing the App and Signing in; 68 pages).
 
