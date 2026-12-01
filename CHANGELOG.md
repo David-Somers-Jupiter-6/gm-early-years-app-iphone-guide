@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.10 – 1 December 2026 (trial only; live stays 4.08)
+David (1 Dec): make the clips "cinematic", "slick and annotated": say what the action is, give time to read it, fade it, then do it; zoom in; show taps; make a big deal of the code above the keyboard.
+1. Every action in all 12 clips (Installing the App 4, Signing in 8) is now an "act": the screen dims, a big caption card says the action (read time 1.6–2.8 s by length), it fades, the camera moves in on the item (never cropping it – wide items are not zoomed), a green box pops out and breathes once, the item presses in with a blue ripple, then the camera pulls back and the real screen change plays. Results end on the steady label with one blue pulse. Builders: `scripts/assets/signin/build_signin_D.py` (+ `newrec.py`), `scripts/assets/install/build_install_D.py`; step 3 `sample_email.py` uses the same caption card.
+2. Security code (Signing in step 4) rebuilt from David's 1 Dec recording: tap the box, the keyboard rises with the code above it ("From Messages 869496"), close-up on the code, tap, the code fills in, tap Continue. The iPhone leaves the keyboard out of screen recordings on this NHS login page, so it is the real keyboard from the msverify page of the same recording, with this page's code, moving with the bar above it.
+3. Steps 6 and 7 (App code) also from the 1 Dec recording, so the code is the same in both (821590) and step 7 shows the keyboard rising. Status-bar time made the same as the other clips; phone number shows as 0123 / XXX-XXX-00123.
+4. Privacy: OCR of every clip at 3 frames a second (steps 4, 6, 7 at 10): made-up details only; nothing from the new recording's real details (email, address, NHS number, mobile).
+5. Tested: numbered parts on all 12 clips in order, random order and rapid taps; 16 iPhone sizes the same as 4.09. `scripts/make410.py`; clips `?v=4.10`.
+
 ## Guide 4.09 – 1 December 2026 (trial only; live stays 4.08)
 1. Cover bottom bar like the Simple guide (David): Contents (icon and word) on the left, one big Start button filling the rest (54 px tall; 48 px on screens under 600 px high, so nothing on the iPhone SE cover is squeezed). The "1 / 67" counter is hidden on the cover.
 2. Cover only: the page colour behind Safari's status bar is the GMCA slate (#2d5161), so the time, Wi-Fi and battery sit on the same colour as the header; every other page keeps the grey. Done by a class on the html element while the cover is showing. Needs checking on an iPhone (Safari picks this colour itself).

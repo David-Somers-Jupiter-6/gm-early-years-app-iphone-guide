@@ -63,14 +63,15 @@ lines = ['Tap the Email address box.', 'Type your NHS login email address.', 'Ta
 BOLD = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 from PIL import ImageFilter
 def label(img, text, cy, a):
+    """1 Dec (version D): the same big caption card as the other Signing in clips, said before the action."""
     if a <= 0: return img
-    a = min(1.0, a); f = ImageFont.truetype(BOLD, 36); pw, ph = int(f.getlength(text) + 92), 80
-    x0 = int((W - pw) / 2); y0 = int(cy - ph / 2)
+    a = min(1.0, a); f = ImageFont.truetype(BOLD, 42); pw, ph = int(f.getlength(text) + 112), 90
+    x0 = int((W - pw) / 2); y0 = int(cy - ph / 2 + (1 - a) * 12)
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
-    d.rounded_rectangle((x0, y0 + 6, x0 + pw, y0 + ph + 6), radius=ph // 2, fill=(0, 0, 0, 80)); L = L.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(L)
-    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), radius=ph // 2, fill=(255, 255, 255, 255), outline=(208, 218, 228, 255), width=2)
-    d.ellipse((x0 + 26, y0 + ph / 2 - 9, x0 + 44, y0 + ph / 2 + 9), fill=(0, 132, 61, 255))
-    d.text((x0 + 58, y0 + ph / 2), text, font=f, fill=(22, 49, 79, 255), anchor='lm')
+    d.rounded_rectangle((x0, y0 + 8, x0 + pw, y0 + ph + 8), radius=30, fill=(0, 0, 0, 90)); L = L.filter(ImageFilter.GaussianBlur(14)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), radius=30, fill=(255, 255, 255, 255), outline=(208, 218, 228, 255), width=2)
+    d.ellipse((x0 + 30, y0 + ph / 2 - 11, x0 + 52, y0 + ph / 2 + 11), fill=(0, 132, 61, 255))
+    d.text((x0 + 70, y0 + ph / 2), text, font=f, fill=(22, 49, 79, 255), anchor='lm')
     al = np.asarray(L).astype(np.float32); al[..., 3] *= a
     im = img.convert('RGBA'); im.alpha_composite(Image.fromarray(np.clip(al, 0, 255).astype(np.uint8))); return im.convert('RGB')
 def ripple(img, cx, cy, u):
@@ -95,26 +96,26 @@ blink = lambda k: (k // 15) % 2 == 0
 EA_B, PA_B, EB_B, PB_B = (24, 493, 725, 603), (24, 772, 519, 882), (24, 441, 725, 551), (24, 720, 519, 830)
 # part 1: tap the Email address box
 hold(lambda k: page('A'), 0.8, None, 0)
-hold(lambda k: page('A'), 1.6, DIMALL, 0, ('Tap the Email address box', 688))
+hold(lambda k: page('A'), 2.1, DIMALL, 0, ('Tap the Email address box', 688))
 hold(lambda k: page('A'), 1.8, EA_B, 0); hold(lambda k: page('A'), 0.4, None, 0)
 hold(lambda k: page('A'), 0.6, None, 0, None, (375, 548))
 # part 2: type the email address (typed inside the popped-out box)
 hold(lambda k: page('email', '', 0, blink(k)), 0.6, None, 1)
-hold(lambda k: page('email', '', 0, blink(k)), 1.5, DIMALL, 1, ('Type your NHS login email', 636))
+hold(lambda k: page('email', '', 0, blink(k)), 2.1, DIMALL, 1, ('Type your NHS login email', 636))
 for i in range(1, len(EMAIL) + 1): hold(lambda k, i=i: page('email', EMAIL[:i]), 0.13, EB_B, 1)
 hold(lambda k: page('email', EMAIL, 0, blink(k)), 1.0, EB_B, 1); hold(lambda k: page('email', EMAIL, 0, False), 0.4, None, 1)
 # part 3: tap the Password box
-hold(lambda k: page('email', EMAIL, 0, False), 1.5, DIMALL, 2, ('Tap the Password box', 636))
+hold(lambda k: page('email', EMAIL, 0, False), 2.1, DIMALL, 2, ('Tap the Password box', 636))
 hold(lambda k: page('email', EMAIL, 0, False), 1.8, PB_B, 2); hold(lambda k: page('email', EMAIL, 0, False), 0.4, None, 2)
 hold(lambda k: page('email', EMAIL, 0, False), 0.6, None, 2, None, (160, 775))
 # part 4: type the password (dots)
 hold(lambda k: page('pw', EMAIL, 0, blink(k)), 0.5, None, 3)
-hold(lambda k: page('pw', EMAIL, 0, blink(k)), 1.5, DIMALL, 3, ('Type your password', 636))
+hold(lambda k: page('pw', EMAIL, 0, blink(k)), 2.1, DIMALL, 3, ('Type your password', 636))
 for n in range(1, NDOTS + 1): hold(lambda k, n=n: page('pw', EMAIL, n), 0.18, PB_B, 3)
 hold(lambda k: page('pw', EMAIL, NDOTS, blink(k)), 1.0, PB_B, 3); hold(lambda k: page('pw', EMAIL, NDOTS, False), 0.4, None, 3)
 # part 5: tap Continue
 hold(lambda k: page('A', EMAIL, NDOTS), 0.6, None, 4)
-hold(lambda k: page('A', EMAIL, NDOTS), 1.5, DIMALL, 4, ('Tap Continue', 688))
+hold(lambda k: page('A', EMAIL, NDOTS), 2.1, DIMALL, 4, ('Tap Continue', 688))
 hold(lambda k: page('A', EMAIL, NDOTS), 1.8, CONT, 4); hold(lambda k: page('A', EMAIL, NDOTS), 0.4, None, 4)
 hold(lambda k: page('A', EMAIL, NDOTS), 0.7, None, 4, None, (375, 1050))
 hold(lambda k: page('A', EMAIL, NDOTS), 0.5, None, 4)
