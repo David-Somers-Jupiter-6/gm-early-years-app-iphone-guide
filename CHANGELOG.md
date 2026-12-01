@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.13 – 1 December 2026 (trial only; live stays 4.08)
+David chose option A from the mock-ups: on the cover a 32 px grey band (page colour) above the GMCA strip, so the haze Safari puts under the time when its bars are hidden falls on grey and the logos stay clear. The photo gives up the space (on screens under 600 px high it is 174 px instead of 206 px, so the "For families in" row still shows on the iPhone SE in Safari). 16 iPhone sizes the same as 4.12. Note: David's "before" screenshot (4.08, 08:21) was opened from the Claude app's built-in browser, which does not add the haze; the later ones are in Safari. `scripts/make413.py`.
+
 ## Guide 4.12 – 1 December 2026 (trial only; live stays 4.08)
 David: the top of 4.11 is still faded (screenshot: Safari's bars collapsed). Cause: `.app{min-height:100vh}` – on iPhone 100vh is the height with Safari's bars hidden, so every page was a little taller than the screen; one swipe scrolled it and Safari collapsed its bars and faded the top edge (dark GMCA strip on the cover). Present since the early versions, not new. Now `min-height:100dvh` (visible height, 100vh kept as fallback): pages fit, Safari keeps its bars steady. Only Revision history scrolls the whole page (long by design). In Chromium (where vh = dvh) layouts are unchanged: 16 sizes the same as 4.11. Needs David's iPhone check. `scripts/make412.py`.
 Spacing history checked for David (Q5 at 375 px): ≤3.85 "Question" label + "Tap an answer, then tap Next" line above the answers; 3.86 (24 Nov) label and line removed, answers straight under the question; 3.90/3.91 (25–26 Nov) "Please tap an answer…" strip under the answers, question text beside the ? icon; 3.92 (26 Nov) example strip 76 → 56 px (name no longer shows), question box 18 px higher. 3.92 → 4.12 identical.
