@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.15 – 2 December 2026 (trial only; live is 4.14)
+David: fix the haze Safari puts under the time. Safari hides its bars (and adds the haze) only when the whole page scrolls. Found: 4.12's 100dvh change did nothing new (2.x already used 100dvh); the page still scrolled on long pages (Revision history), on small iPhones (questions, Contents, NHS login help pages) and when the 3.86 reply nudge ran. Now (with the navigation script on, as on every iPhone): `html`/`body` don't scroll, the app frame is fixed to the screen, and each screen's own panel scrolls instead. The reply nudge scrolls the panel. The sizing code that shrinks screenshots measured page overflow; it now uses `__docH()` (page plus the open panel's overflow), so screenshots and clips are exactly the sizes they were. Checked: all 68 screens – page never scrolls, bottom bar at the bottom; pages that scrolled in 4.14 now scroll inside their panel by the same amount; clip frames same size; 16 sizes: no content cut. Needs David's iPhone check in Safari. `scripts/make415.py`.
+
 ## Guide 4.14 – 2 December 2026 (live from 2 December 2026)
 Made live at David's request: `index.html` = `releases/…v4.14.html`; `sw.js` CACHE `ey-guide-v4.14`; README. Brings 4.09–4.14 live (big Start button, cinematic clips, visible-height frame, cover top as 4.08).
 
