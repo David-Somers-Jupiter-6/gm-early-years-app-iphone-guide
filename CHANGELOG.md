@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 4.14 – 2 December 2026 (trial only; live stays 4.08)
+David: the grey gap above the GMCA strip (4.13) is wrong – remove it. The cover top is back to 4.08 (slate strip right under the time; 3.12–4.12 look), checked pixel-for-pixel against 4.08. Kept: big Start button (4.09), visible-height frame (4.12), the 4.10 clips. 16 iPhone sizes the same as 4.12. Cover-top history for reference: blue App header up to 3.10; slate GMCA strip from 3.12. `scripts/make414.py`.
+
 ## Guide 4.13 – 1 December 2026 (trial only; live stays 4.08)
 David chose option A from the mock-ups: on the cover a 32 px grey band (page colour) above the GMCA strip, so the haze Safari puts under the time when its bars are hidden falls on grey and the logos stay clear. The photo gives up the space (on screens under 600 px high it is 174 px instead of 206 px, so the "For families in" row still shows on the iPhone SE in Safari). 16 iPhone sizes the same as 4.12. Note: David's "before" screenshot (4.08, 08:21) was opened from the Claude app's built-in browser, which does not add the haze; the later ones are in Safari. `scripts/make413.py`.
 
