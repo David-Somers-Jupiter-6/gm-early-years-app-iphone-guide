@@ -1,6 +1,6 @@
 """Every page on every iPhone size: cut off, scrolling, too-wide, truncated text, plus answered states.
 usage: multi.py file.html out.json [sizes-filter]"""
-import asyncio, sys, json, re
+import asyncio, sys, json, re, os, pathlib
 from playwright.async_api import async_playwright
 F = sys.argv[1]; OUT = sys.argv[2]
 SIZES = [  # name, W, H  (Safari = with toolbars; Home = added to Home Screen)
@@ -31,7 +31,7 @@ async def go(pg, id):
 async def size_run(b, name, W, H):
     ctx = await b.new_context(viewport={'width': W, 'height': H})
     pg = await ctx.new_page()
-    await pg.goto('file://' + F + '#cover'); await pg.wait_for_timeout(600)
+    await pg.goto(pathlib.Path(F).resolve().as_uri() + '#cover'); await pg.wait_for_timeout(600)
     res = []
     async def rec(id, state):
         r = await pg.evaluate(MEASURE, id)
@@ -63,12 +63,14 @@ async def size_run(b, name, W, H):
     await ctx.close(); return res
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        chrome = '/usr/bin/google-chrome'  # cloud workspace; on Windows/Mac Playwright's own Chromium is used
+        b = await (p.chromium.launch(executable_path=chrome) if os.path.exists(chrome) else p.chromium.launch())
         allr = []
         for i in range(0, len(SIZES), 4):
             rs = await asyncio.gather(*[size_run(b, *s) for s in SIZES[i:i+4]])
             for r in rs: allr += r
         await b.close()
+    os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
     json.dump(allr, open(OUT, 'w'), indent=0)
     bad = [r for r in allr if r['cut'] > 0 or r['scroll'] > 1 or r['wide'] or r['ell']]
     print(len(allr), 'checks;', len(bad), 'with problems')

@@ -1,0 +1,107 @@
+name: iPhone screenshots (real Safari)
+
+# Opens the published guide in real Safari on Apple's iPhone and iPad Simulator and screenshots every page.
+# Runs by itself after each successful deployment (trial guide), or by hand from the Actions tab.
+# Free: macOS runners cost nothing in public repositories.
+
+on:
+  workflow_run:
+    workflows: ["Deploy GM Early Years App iPhone Guide to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Which guide to photograph"
+        type: choice
+        options: [trial, live, simple-trial, simple-live]
+        default: trial
+      pages:
+        description: "Pages: all, or page ids separated by commas (e.g. cover,ts1,tsum)"
+        type: string
+        default: all
+      appearance:
+        description: "Light or Dark Mode"
+        type: choice
+        options: [light, dark]
+        default: light
+      version:
+        description: "Optional: wait until the site shows this version first (e.g. 4.15)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-screenshots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    name: ${{ matrix.label }}
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Each line lists devices in order of preference; the first one the Simulator can make is used.
+          - label: 1 iPhone SE (smallest)
+            devices: "iPhone SE (3rd generation)|iPhone SE (2nd generation)"
+          - label: 2 iPhone 11 (David's phone)
+            devices: "iPhone 11|iPhone XR|iPhone 11 Pro Max"
+          - label: 3 iPhone standard size
+            devices: "iPhone 17|iPhone 16|iPhone 15"
+          - label: 4 iPhone Pro Max (largest)
+            devices: "iPhone 17 Pro Max|iPhone 16 Pro Max|iPhone 15 Pro Max"
+          - label: 5 iPad
+            devices: "iPad (A16)|iPad (10th generation)|iPad Air 11-inch (M3)|iPad Air 11-inch (M2)"
+    steps:
+      - name: Get the screenshot script (only this folder, not the whole repository)
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/iphone_sim
+
+      - name: Choose the web address
+        id: site
+        env:
+          SITE: ${{ github.event.inputs.site || 'trial' }}
+        run: |
+          base="https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/"
+          case "$SITE" in
+            trial)        url="${base}preview/" ;;
+            live)         url="${base}" ;;
+            simple-trial) url="${base}simple/preview/" ;;
+            simple-live)  url="${base}simple/" ;;
+          esac
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "name=$SITE" >> "$GITHUB_OUTPUT"
+          echo "Photographing $url"
+
+      - name: Take the screenshots in Safari
+        env:
+          URL: ${{ steps.site.outputs.url }}
+          DEVICES: ${{ matrix.devices }}
+          PAGES: ${{ github.event.inputs.pages || 'all' }}
+          APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
+          VERSION: ${{ github.event.inputs.version || '' }}
+        run: |
+          python3 scripts/iphone_sim/shoot.py "$URL" shots "$DEVICES" \
+            --pages "$PAGES" --appearance "$APPEARANCE" --expect-version "$VERSION"
+          cat shots/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Make a safe file name for this device
+        id: label
+        env:
+          LABEL: ${{ matrix.label }}
+        run: echo "slug=$(echo "$LABEL" | tr -cs 'A-Za-z0-9' '-' | sed 's/-$//')" >> "$GITHUB_OUTPUT"
+
+      - name: Save the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ steps.site.outputs.name }}-${{ steps.label.outputs.slug }}
+          path: shots/
+          retention-days: 14
+          if-no-files-found: warn

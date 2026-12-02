@@ -1,0 +1,93 @@
+# CLAUDE.md – GM Early Years App iPhone guide
+
+Read this first, every session. It tells you how David works and how to check changes on a real iPhone screen.
+
+## What this is
+
+A screen-by-screen website that helps parents and carers who cannot sign in to their GM Early Years App account on an iPhone. Many of them are frustrated and rarely use the internet, so the guide must feel calm, clear and steady.
+
+| | Address |
+|---|---|
+| Live guide | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/ |
+| Trial guide | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/preview/ |
+| Simple guide (live / trial) | `.../simple/` and `.../simple/preview/` |
+| Repository | https://github.com/David-Somers-Jupiter-6/gm-early-years-app-iphone-guide |
+
+David tests on an **iPhone 11** in Safari. The guide must also work on the smallest iPhones (iPhone SE) and the largest.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `index.html` | The live guide. Only change it when David says to make a version live. |
+| `preview/index.html` | The trial guide. New versions go here first. |
+| `releases/GM_Early_Years_App_iPhone_vX.XX.html` | A saved copy of every version |
+| `scripts/makeNNN.py` | Each version is built by a script that edits the previous release (see `make414.py` for the pattern: `rep()` asserts exact counts, `sec()` slices one page by its id) |
+| `scripts/validate_site.py`, `scripts/check_javascript.py` | Checks that run before every deployment |
+| `scripts/check_iphone_sizes.py` | Measures every page at 16 iPhone sizes in Chromium (quick, but not Safari) |
+| `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
+| `CHANGELOG.md` | One entry per version |
+| `notes/` | Working notes, e.g. `overflow-to-fix.md` |
+| `README.md`, `DEPLOYMENT.md` | How publishing works |
+
+## David's rules
+
+1. **Start every session with `git pull`.** Other Claude sessions also push to this repository.
+2. **Bump the version number with every delivered change**, even small ones. Never reuse a version number.
+3. **Trial first.** New versions go to `preview/index.html` (and `releases/`). Change `index.html` only when David says "make it live" / "publish".
+4. **Do not move things between pages.** Title boxes, titles, question boxes and buttons stay in exactly the same place on every page.
+5. **Every page fits one screen** on every iPhone, without scrolling, in every answer state.
+6. Text sizes follow Apple's recommendations (main reading text 17 px); tap targets at least 44 px.
+7. When David says "page N", say the page's title back to confirm before changing it.
+8. Edit pages by slicing each `<section class="screen" id="...">` by its id. Never use a regular expression that can run across pages.
+9. Make one change at a time. If you need to change something David did not ask for, ask first.
+10. Write to David simply and clearly. No jargon.
+
+## Safari is not Chromium
+
+Things that only show up in real iPhone Safari (and have caused problems before):
+- Safari's toolbars and the faded "haze" under the status bar.
+- `100vh` is taller than the visible screen in Safari. Use `100dvh` / `svh` for anything that must fit.
+- Line breaks and text widths differ slightly.
+
+So `check_iphone_sizes.py` is a quick first check only. **The real-Safari screenshots decide whether a change worked.**
+
+## How to check a change (do this before telling David a version is ready)
+
+1. Run the quick checks:
+   ```
+   py scripts/validate_site.py
+   py scripts/check_javascript.py
+   py scripts/check_iphone_sizes.py preview/index.html shots/check.json
+   ```
+   (On Windows use `py`; in the cloud use `python3`.)
+2. Commit and push. The deploy workflow publishes the site in about 2 minutes.
+3. The **iPhone screenshots** workflow then runs by itself on the trial guide. To run it by hand (e.g. for chosen pages, Dark Mode, or the live guide):
+   ```
+   gh workflow run iphone-screenshots.yml -f site=trial -f pages=all -f version=X.XX
+   ```
+   `site` = trial, live, simple-trial or simple-live. `pages` = all, or ids like `cover,ts1,tsum`. `version` makes it wait until the site shows that version.
+4. Wait for it, then download the screenshots:
+   ```
+   gh run list --workflow iphone-screenshots.yml --limit 3
+   gh run watch RUN_ID
+   gh run download RUN_ID --dir shots/X.XX
+   ```
+   Each device has a folder with `NN-pageid.png` files and a `summary.md`. **Check the summary shows the right version.**
+5. Look at the changed pages on **every** device, at least the iPhone SE and the iPhone 11. Look for: anything cut off at the bottom, anything hidden under Safari's bars, text that wraps differently, and anything that moved compared with the page before.
+6. If something is wrong, fix it as the next version and check again. Do not hand over a version that fails.
+
+The screenshots show each page as it first opens. Answer states (Yes/No replies) are not shown yet; check those with `check_iphone_sizes.py`.
+
+If the screenshots workflow itself fails, read the log with `gh run view RUN_ID --log-failed` and fix the workflow.
+
+## When you hand over a version
+
+Tell David, in plain words:
+- the version number and what changed;
+- what you checked (which devices, which pages) and anything you are unsure of;
+- the **trial link** and the **live link**, every time.
+
+## How David reports a problem
+
+He will give you a screenshot, the page title, the phone, and whether it was Safari, the Home Screen app or the Claude app. Reproduce it in the simulator screenshots before fixing it.
