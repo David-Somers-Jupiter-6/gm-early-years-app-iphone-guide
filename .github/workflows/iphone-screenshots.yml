@@ -99,9 +99,50 @@ jobs:
 
       - name: Save the screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shots-${{ steps.site.outputs.name }}-${{ steps.label.outputs.slug }}
           path: shots/
           retention-days: 14
           if-no-files-found: warn
+
+  publish:
+    # Small copies of the screenshots on the "iphone-shots" branch, so every Claude session
+    # (and David on GitHub, even from the iPhone) can look at them without downloading zips.
+    name: Put the screenshots on the iphone-shots branch
+    needs: shots
+    if: always() && needs.shots.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the publish script
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/iphone_sim
+          path: repo
+
+      - name: Collect the screenshots from every device
+        uses: actions/download-artifact@v7
+        with:
+          path: raw
+
+      - name: Update the iphone-shots branch
+        env:
+          SITE: ${{ github.event.inputs.site || 'trial' }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git clone --quiet --depth 1 --branch iphone-shots "$url" pub || { mkdir pub && git -C pub init --quiet -b iphone-shots; }
+          bash repo/scripts/iphone_sim/publish.sh "$SITE" raw pub
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
+          # one commit only, so old pictures don't pile up in the repository
+          git checkout --quiet --orphan fresh
+          git add -A
+          git commit --quiet -m "iPhone screenshots: $SITE ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+          git push --quiet --force "$url" fresh:iphone-shots
+          echo "Screenshots: https://github.com/${REPO}/tree/iphone-shots" >> "$GITHUB_STEP_SUMMARY"

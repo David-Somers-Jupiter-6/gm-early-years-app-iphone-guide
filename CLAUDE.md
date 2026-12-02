@@ -74,6 +74,12 @@ So `check_iphone_sizes.py` is a quick first check only. **The real-Safari screen
    gh run download RUN_ID --dir shots/X.XX
    ```
    Each device has a folder with `NN-pageid.png` files and a `summary.md`. **Check the summary shows the right version.**
+
+   Smaller copies of the newest screenshots are also on the **`iphone-shots` branch** (one folder per guide and device, `_all-pages.jpg` shows every page together). Use this when the zip download is blocked, e.g. in a cloud session:
+   ```
+   git clone --depth 1 --branch iphone-shots https://github.com/David-Somers-Jupiter-6/gm-early-years-app-iphone-guide shots/branch
+   ```
+   David can see them at https://github.com/David-Somers-Jupiter-6/gm-early-years-app-iphone-guide/tree/iphone-shots
 5. Look at the changed pages on **every** device, at least the iPhone SE and the iPhone 11. Look for: anything cut off at the bottom, anything hidden under Safari's bars, text that wraps differently, and anything that moved compared with the page before.
 6. If something is wrong, fix it as the next version and check again. Do not hand over a version that fails.
 
