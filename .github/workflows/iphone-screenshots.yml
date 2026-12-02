@@ -5,6 +5,7 @@ name: iPhone screenshots (real Safari)
 # Free: macOS runners cost nothing in public repositories.
 # All devices are photographed one after another on ONE Mac: GitHub's free Macs are often busy, and
 # asking for five at once left some devices without a machine ("The job was not acquired by Runner").
+# If no Apple-chip Mac takes the job, it runs again on GitHub's Intel Mac (macos-15-intel).
 
 on:
   workflow_run:
@@ -48,7 +49,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 120
     steps:
-      - name: Get the screenshot script (only this folder, not the whole repository)
+      - name: Get the screenshot scripts (only this folder, not the whole repository)
         uses: actions/checkout@v6
         with:
           sparse-checkout: scripts/iphone_sim
@@ -58,55 +59,54 @@ jobs:
           PAGES: ${{ github.event.inputs.pages || 'all' }}
           APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
           VERSION: ${{ github.event.inputs.version || '' }}
-        run: |
-          base="https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/"
-          case "$SITE" in
-            trial)        url="${base}preview/" ;;
-            live)         url="${base}" ;;
-            simple-trial) url="${base}simple/preview/" ;;
-            simple-live)  url="${base}simple/" ;;
-          esac
-          echo "Photographing $url"
-          # folder name | devices in order of preference (the first one the Simulator can make is used)
-          devices='1-iPhone-SE-smallest|iPhone SE (3rd generation)|iPhone SE (2nd generation)
-          2-iPhone-11-Davids-phone|iPhone 11|iPhone XR|iPhone 11 Pro Max
-          3-iPhone-standard-size|iPhone 17|iPhone 16|iPhone 15
-          4-iPhone-Pro-Max-largest|iPhone 17 Pro Max|iPhone 16 Pro Max|iPhone 15 Pro Max
-          5-iPad|iPad (A16)|iPad (10th generation)|iPad Air 11-inch (M3)|iPad Air 11-inch (M2)'
-          failed=""
-          while IFS= read -r line; do
-            line="${line#"${line%%[![:space:]]*}"}"   # trim leading spaces
-            slug="${line%%|*}"; list="${line#*|}"
-            out="shots/shots-$SITE-$slug"
-            echo "::group::$slug"
-            if python3 scripts/iphone_sim/shoot.py "$url" "$out" "$list" \
-                 --pages "$PAGES" --appearance "$APPEARANCE" --expect-version "$VERSION"; then
-              cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
-            else
-              failed="$failed $slug"
-              echo "### $slug: screenshots failed – see the log" >> "$GITHUB_STEP_SUMMARY"
-            fi
-            echo "::endgroup::"
-            VERSION=""   # only the first device needs to wait for the new version
-          done <<< "$devices"
-          if [ -n "$failed" ]; then echo "::error::Screenshots failed for:$failed"; exit 1; fi
+        run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: shots-${{ env.SITE }}
           path: shots/
           retention-days: 14
           if-no-files-found: warn
+          overwrite: true
+
+  shots-intel:
+    # Backup: only when the first job did not get done (usually: no free Apple-chip Mac).
+    needs: shots
+    if: ${{ !cancelled() && needs.shots.result != 'success' && needs.shots.result != 'skipped' }}
+    name: Try again on an Intel Mac
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    steps:
+      - name: Get the screenshot scripts (only this folder, not the whole repository)
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/iphone_sim
+
+      - name: Take the screenshots in Safari
+        env:
+          PAGES: ${{ github.event.inputs.pages || 'all' }}
+          APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
+          VERSION: ${{ github.event.inputs.version || '' }}
+        run: bash scripts/iphone_sim/run_all.sh
+
+      - name: Save the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: shots-${{ env.SITE }}
+          path: shots/
+          retention-days: 14
+          if-no-files-found: warn
+          overwrite: true
 
   publish:
     # Small copies of the screenshots on the "iphone-shots" branch, so every Claude session
     # (and David on GitHub, even from the iPhone) can look at them without downloading zips.
     name: Put the screenshots on the iphone-shots branch
-    needs: shots
-    # also when a device failed: publish what we have
-    if: always() && needs.shots.result != 'skipped'
+    needs: [shots, shots-intel]
+    if: ${{ !cancelled() && (needs.shots.result == 'success' || needs.shots.result == 'failure' || needs.shots-intel.result == 'success' || needs.shots-intel.result == 'failure') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -118,12 +118,15 @@ jobs:
           path: repo
 
       - name: Collect the screenshots
+        id: get
+        continue-on-error: true
         uses: actions/download-artifact@v7
         with:
           name: shots-${{ env.SITE }}
           path: raw
 
       - name: Update the iphone-shots branch
+        if: steps.get.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
