@@ -33,6 +33,18 @@ def fetch(url):
     return run(['curl', '-fsSL', '--retry', '3', url + sep + 'nocache=' + str(int(time.time()))], quiet=True)
 
 
+def open_url(udid, url, tries=4):
+    """Open a web address in the simulated iPhone's Safari. A newly started Simulator can be slow,
+    so try a few times, waiting longer each time. Returns True if it opened."""
+    for t in range(tries):
+        p = subprocess.run(['xcrun', 'simctl', 'openurl', udid, url], capture_output=True, text=True)
+        if p.returncode == 0:
+            return True
+        print(f'  Safari did not open {url} (try {t + 1} of {tries}): {p.stderr.strip().splitlines()[-1:]}', flush=True)
+        time.sleep(15 * (t + 1))
+    return False
+
+
 def page_ids(html):
     return re.findall(r'<section class="screen[^"]*" id="([^"]+)"', html)
 
@@ -116,20 +128,23 @@ def main():
          '--batteryLevel', '100', '--wifiBars', '3', '--cellularBars', '4'], check=False)
 
     # 3. Open the guide in Safari, then each page in turn, and take a screenshot
-    time.sleep(10)  # let the newly started iPhone settle before opening Safari
+    time.sleep(10)  # let the newly started iPhone settle
+    run(['xcrun', 'simctl', 'launch', udid, 'com.apple.mobilesafari'], check=False)
+    time.sleep(15)  # Safari's first start on a new iPhone is slow
     # Warm-up: Safari shows a one-time tip on its first page, which goes once you move on.
     # So open a different page first, then the first page we photograph.
     warm = a.url + '#' + (ids[1] if len(ids) > 1 else ids[0])
-    if subprocess.run(['xcrun', 'simctl', 'openurl', udid, warm]).returncode != 0:
-        time.sleep(15); run(['xcrun', 'simctl', 'openurl', udid, warm])
+    if not open_url(udid, warm):
+        raise SystemExit('Safari would not open the guide on this device.')
     time.sleep(a.first_wait)
-    run(['xcrun', 'simctl', 'openurl', udid, a.url + '#' + ids[0]])
+    open_url(udid, a.url + '#' + ids[0])
     time.sleep(a.wait + 2)
-    rows = []
+    rows = []; missed = []
     for n, pid in enumerate(ids, 1):
         fname = f'{n:02d}-{pid}.png'
         if n > 1:
-            run(['xcrun', 'simctl', 'openurl', udid, a.url + '#' + pid], quiet=True)
+            if not open_url(udid, a.url + '#' + pid, tries=3):
+                missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (Safari did not open it) |'); continue
             time.sleep(a.wait)
         run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', os.path.join(a.out, fname)], quiet=True)
         print(f'  {fname}', flush=True)
@@ -142,6 +157,8 @@ def main():
     with open(os.path.join(a.out, 'summary.md'), 'w', encoding='utf-8') as f:
         f.write(f'### {device} – iOS {runtime["version"]} – Safari – {a.appearance}\n\n')
         f.write(f'Site: {a.url}  \nGuide version on the site: **{version}**  \nPages: {len(ids)}\n\n')
+        if missed:
+            f.write(f'**Not taken:** {", ".join(missed)}\n\n')
         f.write('| # | Page id | Screenshot |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
     print('Done.', flush=True)
 
