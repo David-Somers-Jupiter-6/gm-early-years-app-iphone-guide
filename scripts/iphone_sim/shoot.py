@@ -117,10 +117,14 @@ def main():
 
     # 3. Open the guide in Safari, then each page in turn, and take a screenshot
     time.sleep(10)  # let the newly started iPhone settle before opening Safari
-    first = a.url + '#' + ids[0]
-    if subprocess.run(['xcrun', 'simctl', 'openurl', udid, first]).returncode != 0:
-        time.sleep(15); run(['xcrun', 'simctl', 'openurl', udid, first])
+    # Warm-up: Safari shows a one-time tip on its first page, which goes once you move on.
+    # So open a different page first, then the first page we photograph.
+    warm = a.url + '#' + (ids[1] if len(ids) > 1 else ids[0])
+    if subprocess.run(['xcrun', 'simctl', 'openurl', udid, warm]).returncode != 0:
+        time.sleep(15); run(['xcrun', 'simctl', 'openurl', udid, warm])
     time.sleep(a.first_wait)
+    run(['xcrun', 'simctl', 'openurl', udid, a.url + '#' + ids[0]])
+    time.sleep(a.wait + 2)
     rows = []
     for n, pid in enumerate(ids, 1):
         fname = f'{n:02d}-{pid}.png'

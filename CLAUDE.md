@@ -83,6 +83,8 @@ So `check_iphone_sizes.py` is a quick first check only. **The real-Safari screen
 5. Look at the changed pages on **every** device, at least the iPhone SE and the iPhone 11. Look for: anything cut off at the bottom, anything hidden under Safari's bars, text that wraps differently, and anything that moved compared with the page before.
 6. If something is wrong, fix it as the next version and check again. Do not hand over a version that fails.
 
+Now and then the Simulator shows its own iPhone notices (for example "Ready for Apple Intelligence") at the top of a screenshot. They are not part of the guide; ignore them, or run those pages again.
+
 The screenshots show each page as it first opens. Answer states (Yes/No replies) are not shown yet; check those with `check_iphone_sizes.py`.
 
 If the screenshots workflow itself fails, read the log with `gh run view RUN_ID --log-failed` and fix the workflow.

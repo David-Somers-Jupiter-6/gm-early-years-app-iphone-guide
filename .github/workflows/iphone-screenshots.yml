@@ -44,6 +44,9 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
+      # GitHub has a limited number of free Macs; ask for 3 at a time so the others wait their turn
+      # instead of timing out ("The job was not acquired by Runner").
+      max-parallel: 3
       matrix:
         include:
           # Each line lists devices in order of preference; the first one the Simulator can make is used.
@@ -111,7 +114,8 @@ jobs:
     # (and David on GitHub, even from the iPhone) can look at them without downloading zips.
     name: Put the screenshots on the iphone-shots branch
     needs: shots
-    if: always() && needs.shots.result != 'cancelled'
+    # also when a device failed or GitHub had no Mac for it: publish what we have
+    if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: write
