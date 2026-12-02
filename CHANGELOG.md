@@ -2,7 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
-## Guide 4.14 – 2 December 2026 (trial only; live stays 4.08)
+## Guide 4.14 – 2 December 2026 (live from 2 December 2026)
+Made live at David's request: `index.html` = `releases/…v4.14.html`; `sw.js` CACHE `ey-guide-v4.14`; README. Brings 4.09–4.14 live (big Start button, cinematic clips, visible-height frame, cover top as 4.08).
+
 David: the grey gap above the GMCA strip (4.13) is wrong – remove it. The cover top is back to 4.08 (slate strip right under the time; 3.12–4.12 look), checked pixel-for-pixel against 4.08. Kept: big Start button (4.09), visible-height frame (4.12), the 4.10 clips. 16 iPhone sizes the same as 4.12. Cover-top history for reference: blue App header up to 3.10; slate GMCA strip from 3.12. `scripts/make414.py`.
 
 ## Guide 4.13 – 1 December 2026 (trial only; live stays 4.08)
