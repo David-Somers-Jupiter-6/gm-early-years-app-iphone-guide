@@ -50,6 +50,8 @@ jobs:
           if [ -d compare ]; then cp -r compare _site/; fi
           if [ -d simple ]; then cp -r simple _site/; fi
           if [ -d clips ]; then cp -r clips _site/; fi
+          # Archive of the version 4 design (4.16), kept so it can still be opened after the new design: /v4/
+          if [ -d v4 ]; then cp -r v4 _site/; fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
       - name: Upload GitHub Pages artifact

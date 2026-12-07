@@ -11,6 +11,7 @@ A screen-by-screen website that helps parents and carers who cannot sign in to t
 | Live guide | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/ |
 | Trial guide | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/preview/ |
 | Simple guide (live / trial) | `.../simple/` and `.../simple/preview/` |
+| Version 4 design archive (4.16) | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v4/ (folder `v4/`, git tag `design-v4`; never change it) |
 | Repository | https://github.com/David-Somers-Jupiter-6/gm-early-years-app-iphone-guide |
 
 David tests on an **iPhone 11** in Safari. The guide must also work on the smallest iPhones (iPhone SE) and the largest.

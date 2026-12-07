@@ -21,6 +21,7 @@ The guide is one self-contained file, `index.html`, plus short video clips in `c
 |---|---|
 | `index.html` | The published guide |
 | `preview/` (when present) | A trial version for review, published at `/preview/`. Not the live guide. |
+| `v4/` | Archive of the version 4 design (4.16, the last version before the new design), with its own copy of the clips and icons, published at `/v4/`. Do not change it. Git tag `design-v4`. |
 | `clips/` | Short guided clips (Installing the App, Signing in); made-up details only |
 | `404.html` | "Page not found" page that points back to the guide |
 | `releases/` | A named copy of each published version |
