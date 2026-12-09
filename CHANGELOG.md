@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.10 – 9 December 2026 (trial only; live is 5.03)
+David’s notes on 5.09:
+- **“Both should say How to sign in”:** the Contents row, the stage line on How to sign in and Did you get in?, and How this guide works now all say How to sign in.
+- **Wrong design after Back then Next:** the video player switched itself off when you left a step page and only switched on again for a *different* step page, so How to sign in › Begin › Back › Begin showed the old version 4 player. It now switches on whenever a step page opens (checked: first, second and third visits, and coming back from step 2).
+- **Contents separators:** each group has its own card with its heading above it (Start here · The guide in 3 stages · About) and space between groups, like the iPhone’s Settings. On every list in the guide, the line between two rows now starts where the words start, not at the edge of the card.
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling. `scripts/make510.py` (from 5.09).
+
 ## Guide 5.09 – 9 December 2026 (trial only; live is 5.03)
 Third design review (David: “make titles more polished and professional”).
 - **Titles follow one system:** sentence case, short enough to fit on one line on every iPhone (checked at 5 sizes: no title wraps any more; 9 used to), and the same kind of words for the same kind of page – sections are names (How to sign in, Troubleshooting, NHS login problems, App problems), steps start with what you do (Enter email and password, Enter your App code, Check your NHS login, Find the security code, Wait for the check), help pages name the problem plainly (No NHS login yet, Forgotten password, No security code, Cannot open your email, Mobile number changed, Name has changed, Wrong account holder, Someone else signing in, No Activation Link, While you wait, App installed, If your details differ), and the Sign-in check pages are Your App account · Your NHS login · Your details · Your Activation Link · Your results.
