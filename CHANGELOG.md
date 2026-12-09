@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.12 – 9 December 2026 (trial only; live is 5.03)
+David: “The Contents page should say Support and contacts, like the page.”
+- Stage 3 is called **Support and contacts** everywhere: the Contents row (3 · Support and contacts), the label above the title on its five pages, and How this guide works. The cover and the page title already said it.
+- David: “Is the Contents button in the middle of the screen?” It was on most pages, but on the question pages (Sign-in check, Did you get in?) it sat 2 px right of the middle, because the Next button there sits inside a wrapper that came out 2 px narrower than Back. Back and Next now always have exactly the same width, so the Contents button is in the exact middle of the screen on every page, in every answer state, at every size (measured: 0 px off at 7 sizes).
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling; the longer label fits in full at every size, including 320 px. `scripts/make512.py` (from 5.11).
+
 ## Guide 5.11 – 9 December 2026 (trial only; live is 5.03)
 David: “The titles still lack impact.”
 - **Large titles:** the page icon moves up beside the place line as a small tile; the place line becomes a small spaced capital-letter label (STAGE 2 · TROUBLESHOOTING); the title starts on the 28 px line and is much larger and bolder (iPhone 11 about 24–25 px, was 20 px; Pro Max 26 px; iPhone SE 21 px, was 17.5 px), with slightly tighter letters. The size also follows the screen width, so the longest title (“Open your Activation Link”) stays on one line on every iPhone.
