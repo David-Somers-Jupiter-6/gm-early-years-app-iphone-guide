@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.11 – 9 December 2026 (trial only; live is 5.03)
+David: “The titles still lack impact.”
+- **Large titles:** the page icon moves up beside the place line as a small tile; the place line becomes a small spaced capital-letter label (STAGE 2 · TROUBLESHOOTING); the title starts on the 28 px line and is much larger and bolder (iPhone 11 about 24–25 px, was 20 px; Pro Max 26 px; iPhone SE 21 px, was 17.5 px), with slightly tighter letters. The size also follows the screen width, so the longest title (“Open your Activation Link”) stays on one line on every iPhone.
+- The title box keeps its size and place, so nothing below it moves.
+- On the narrowest screens (320 px wide, Display Zoom), pages with a step counter drop “Stage N ·” from the label so it never cuts off.
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling; every title on one line and every label in full at 11 sizes including 320 px; question frame identical on all six questions at 12 sizes. `scripts/make511.py` (from 5.10).
+
 ## Guide 5.10 – 9 December 2026 (trial only; live is 5.03)
 David’s notes on 5.09:
 - **“Both should say How to sign in”:** the Contents row, the stage line on How to sign in and Did you get in?, and How this guide works now all say How to sign in.
