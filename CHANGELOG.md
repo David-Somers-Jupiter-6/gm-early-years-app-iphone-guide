@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.01 – 9 December 2026 (trial only; live is 4.14)
+New design (Claude Design handover 17) on every page, in one version. David: "Create version 5.01 using the latest designs and use the latest videos for the how to sign in … use high definition images and icons … save this as the trial version." 5.00's title box and button panel are kept; every page body is rebuilt from the handover's reference pages.
+- **Every page body** is the reference page's content (template A–R), in light and Dark Mode, with a hint line above the buttons where the design has one (the panel grows upwards; the buttons never move). Every 4.16 link keeps its target (matched by its words and checked by the make script); every input, name, id and class the scripts use is kept.
+- **Old styles stop at the new bodies:** every 4.16/5.00 rule gets `:not(:is(.v5,.vpx) *)`, so nothing old (many rules are `!important`) reaches inside a rebuilt page; the new rules are the handover's `components.css`, scoped to `.v5`.
+- **Questions:** 4.16's radio inputs in the new answer cards; Yes and No replies and the error state as drawn (the error state takes the `.tighter` squeeze so it fits). "See an example" is the overlay drawn in the handover. The 3.27 equal-height script is switched off (the new pages are drawn each on its own).
+- **Results:** 4.16's CSS logic (rows r1–r7) in the new rows: number tiles, ticks, "!" with Get help, "–" with Answer; three status messages; the hint changes to "Tap Next to go to Signing in" when all six are Yes.
+- **Signing in is now six video steps** with the new player (reference/prototype, PLAYER.md) and the new clips `clips/g-sign2-1…6` (made-up details only). `step-8` and `step-12` are retired: `#step-8` opens Step 4 (`step-7`) and `#step-12` opens Step 5 (`step-10`), also without scripts. Installing the App uses the same player with its four clips. One `<video>`, moved into the open page; its clip loads only when the page opens; leaving the page pauses it. The 4.04 player script is removed. 66 pages.
+- **Stage 2 start page** (design 68), **team finder**, **Search** and **Add to Home Screen** restyled on their working markup; picture pages show 4.16's 520 px pictures whole with the new "see it bigger" view.
+- **Pictures:** cover photo 1412 px wide (sharp on @3x iPhones); 4.16's 151 px App icon (the handover's is 123 px; still TEMPORARY, decision 12); NHS mark 256 px.
+Checked in Chromium: all 66 pages light and Dark Mode at 414 × 715, the main states against the handover screenshots, no script errors, `validate_site.py` and `check_javascript.py` pass, `check_iphone_sizes.py` (see the report). Needs the real-Safari screenshots. `scripts/make501.py`; clips `?v=5.01`.
+
 ## Guide 5.00 – 8 December 2026 (trial only; live is 4.14)
 New design (Claude Design handover 17), step 1 of 7: Foundation. David chose: numbering 5.00 onwards, one step at a time, player text as drawn, open decisions on their defaults. The 4.16 design stays at `/v4/`.
 - Every page except the cover has the new title box (`header.eyt`: stage line, page pill, icon tile, Montserrat title, progress bars) in place of the old `.pbox` / `.tp-card` and strip. The words and icons come from the handover's reference pages; the video pages keep 4.16's 8 steps until their own version.
