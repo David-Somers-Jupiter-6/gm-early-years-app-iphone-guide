@@ -6,7 +6,7 @@ A screen-by-screen guide for parents and primary carers who are having trouble s
 
 | | |
 |---|---|
-| Current version | 4.14 (iPhone edition) |
+| Current version | 5.02 (iPhone edition) |
 | Pages | 68: Welcome (cover, introduction, contents), then six sections: How this guide works, Your Health Visiting team, Sign-in check, Signing in, Support, Contacts; then About this guide |
 | Owner | GMDP Support Team, GMCA |
 | Hosting | GitHub Pages, deployed by GitHub Actions |

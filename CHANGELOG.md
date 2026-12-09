@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.02 – 9 December 2026 (LIVE and trial)
+New cover, made live at David's request ("I meant the live version, not the trial"). This makes the whole version 5 design (5.00–5.02) live; version 4 stays at `/v4/`.
+- **Cover = cover mock-up v5:** the Simple guide cover's layout in clear glass. Same GMCA header and photo (1412 px); the bottom panel is the Simple cover's area (336 px, 314 px under 600 px high) in clear glass and runs to the bottom of the screen behind the Contents / Start the guide buttons.
+- In the panel: "For parents and carers" with the version, the title, "A guide to signing in on your iPhone", one card with three points (What you need, How to sign in, Support and contacts; no "three stages" heading or descriptions), and Bury / Rochdale / Stockport as soft labels. App icon at the Simple guide's size (76 px; 64 px on small iPhones). Dark Mode styled.
+- **Top of the cover:** 12 px of the glass background above the header (the same gap as above every page's title box), so the top of the cover matches the other pages. `theme-color` is now the glass background (#e6f3fa light, #0b1a24 Dark Mode) instead of NHS blue.
+- `index.html`, `preview/index.html` and `releases/…v5.02.html` are the same file; `sw.js` CACHE `ey-guide-v5.02`. Built by `scripts/make502.py` (from 5.01).
+Checked in Chromium at iPhone SE (Safari and Home Screen), iPhone 11 and Pro Max, light and Dark Mode: the cover fits without scrolling. Needs the real-Safari screenshots.
+
 ## Guide 5.01 – 9 December 2026 (trial only; live is 4.14)
 New design (Claude Design handover 17) on every page, in one version. David: "Create version 5.01 using the latest designs and use the latest videos for the how to sign in … use high definition images and icons … save this as the trial version." 5.00's title box and button panel are kept; every page body is rebuilt from the handover's reference pages.
 - **Every page body** is the reference page's content (template A–R), in light and Dark Mode, with a hint line above the buttons where the design has one (the panel grows upwards; the buttons never move). Every 4.16 link keeps its target (matched by its words and checked by the make script); every input, name, id and class the scripts use is kept.
