@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.05 – 9 December 2026 (trial only; live is 5.03)
+From the design review of 5.04 (David agreed every fix). This version does fixes 1–7.
+- **Sign-in check questions rebuilt on a fixed frame.** Each page reads: topic (title box), **What you need to know** (two short statements), the question, the answers, then a reply space. Every part has a set place and size, so on any one iPhone the info box, question, answers and reply start at exactly the same height on all six pages and in every state (opening, Next tapped too early, Yes, No). Measured at 12 iPhone sizes: no difference at all between pages or states.
+- **New wording:** 1 Are you the child’s mother or primary carer? · 2 Will you sign in to the App yourself? · 3 Do you have your own NHS login? · 4 Can you sign in to your NHS login? · 5 Are your details the same in both? · 6 Has your Activation Link arrived? Answers are full statements (“No, I am a partner, relative or friend”). Page 5 is now **Matching details** (NHS login and GM Early Years App named on their own lines, with their logos; See an example on the label line); page 6 is **Your Activation Link**. One icon per title box.
+- **“Choose an answer” message** now appears in the reply space under the answers (red outline), not as a box at the top that pushed everything down.
+- **Same bottom panel on every page:** every page now has a hint line (taller iPhones); answering a question changes its words (“Tap Next to continue”) instead of removing it, so the panel no longer drops 27 px. Smaller iPhones still hide the hint line on every page, as before.
+- **Two places where words start:** 28 px and 80 px from the left; icons in cards, lists, answers and replies are centred on one line (48 px).
+- Results page: when everything is answered and something needs sorting, the hint says “Tap Get help on each one” (it used to disappear).
+Checked in Chromium: question frame at 12 sizes × 6 pages × 4 states; `check_iphone_sizes.py` at all 16 sizes – two new small overflows (Activation Link page on the iPhone SE, Your Health Visiting team with a Rochdale team on the iPhone 11), fixed in 5.07. `scripts/make505.py` (from 5.04).
+
 ## Guide 5.04 – 9 December 2026 (trial only; live is 5.03)
 David (screenshots from his iPhone 11): the buttons on "Signing in to the GM Early Years App" were in the wrong style, and page titles "jiggle" between one-line and two-line titles.
 - **Signing in start page (`s3`) buttons:** one `</div>` was missing on that page, so its button panel sat inside the page's scrolling area and missed the glass panel style (white bar, bright blue outline). Added; the panel is now the same as on every other page. The page's scrolling area now uses the video pages' frame (`.vph`: no extra 16 px above), so the three cards sit 16 px higher and the page no longer scrolls on the iPhone mini / Display Zoom (it scrolled 3 px in 5.03). A check in the make script now fails if any page's `<div>`s are unbalanced before its button panel.
