@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.04 – 9 December 2026 (trial only; live is 5.03)
+David (screenshots from his iPhone 11): the buttons on "Signing in to the GM Early Years App" were in the wrong style, and page titles "jiggle" between one-line and two-line titles.
+- **Signing in start page (`s3`) buttons:** one `</div>` was missing on that page, so its button panel sat inside the page's scrolling area and missed the glass panel style (white bar, bright blue outline). Added; the panel is now the same as on every other page. The page's scrolling area now uses the video pages' frame (`.vph`: no extra 16 px above), so the three cards sit 16 px higher and the page no longer scrolls on the iPhone mini / Display Zoom (it scrolled 3 px in 5.03). A check in the make script now fails if any page's `<div>`s are unbalanced before its button panel.
+- **Titles stay still:** a one-line title used to be centred in the title row while a two-line title filled it, so the first line jumped between pages. Every title now starts at the top of the title row, level with the icon tile; a second line simply appears below. Two-line titles are balanced (`text-wrap: balance`: "Open your / Activation Link", not "Open your Activation / Link"). The title box itself was already the same height on every page.
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – identical to 5.03 except `s3` (now fits on every size). `scripts/make504.py` (from 5.03).
+
 ## Guide 5.03 – 9 December 2026 (LIVE and trial)
 Fixes to 5.02's cover after David's check on his iPhone ("remove the gap at the top"; "For parents and carers" was clipped).
 - **Gap above the header removed:** the cover's top is as in 5.01 again (no glass strip above the GMCA header). The theme colour stays the glass background.
