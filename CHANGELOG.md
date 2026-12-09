@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.09 – 9 December 2026 (trial only; live is 5.03)
+Third design review (David: “make titles more polished and professional”).
+- **Titles follow one system:** sentence case, short enough to fit on one line on every iPhone (checked at 5 sizes: no title wraps any more; 9 used to), and the same kind of words for the same kind of page – sections are names (How to sign in, Troubleshooting, NHS login problems, App problems), steps start with what you do (Enter email and password, Enter your App code, Check your NHS login, Find the security code, Wait for the check), help pages name the problem plainly (No NHS login yet, Forgotten password, No security code, Cannot open your email, Mobile number changed, Name has changed, Wrong account holder, Someone else signing in, No Activation Link, While you wait, App installed, If your details differ), and the Sign-in check pages are Your App account · Your NHS login · Your details · Your Activation Link · Your results.
+- Menu rows, search titles, buttons and links use the same words as the page they open (e.g. “Start signing in”, “Back to the Sign-in check”).
+- **Place lines follow one pattern:** Before you start · Stage 1 · Sign in · Stage 2 · Troubleshooting / Sign-in check / NHS login problems / App problems / Installing the App · Stage 3 · Support · About this guide.
+- **One style for opening lines** (the Troubleshooting and Support menus had a larger, bolder line).
+- The Sign-in check start page and results use the same short question names, so no row wraps on the results page.
+- Every App problem page ends with the same “Still stuck? Get help” bar (three had none); their wording is shorter so it fits on the iPhone SE.
+Checked in Chromium: titles at 5 sizes; `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling on any page; question frame identical on all six questions at 12 sizes. `scripts/make509.py` (from 5.08).
+
 ## Guide 5.08 – 9 December 2026 (trial only; live is 5.03)
 Second design review (David: “review again to implement further polished and professional improvements”).
 - **NHS logo tiles match the other icons:** every NHS tile (title boxes, menus, help pages, Matching details) is now a solid NHS blue tile with the white NHS logo. The white tile with a small blue logo looked smaller than the solid pink tiles beside it.
