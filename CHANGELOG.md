@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.08 – 9 December 2026 (trial only; live is 5.03)
+Second design review (David: “review again to implement further polished and professional improvements”).
+- **NHS logo tiles match the other icons:** every NHS tile (title boxes, menus, help pages, Matching details) is now a solid NHS blue tile with the white NHS logo. The white tile with a small blue logo looked smaller than the solid pink tiles beside it.
+- **Title boxes say where you are in the new structure:** NHS login problems and GM Early Years App problems on their help pages (Stage 2 · Troubleshooting on the menus themselves and on Still need help?); NHS login Support team is Stage 3 · Support.
+- **Words lined up on every page:** the help pages’ opening line, How this guide works, the results message, the GMDP row on Support and contacts, the NHS login links, the Health Visiting team card, Search, Add to Home Screen, the good-news boxes and the small print now start at 28 px or 80 px like everything else; icons centred on one line.
+- iPhone SE: the results page fits again.
+Checked in Chromium: question frame at 12 sizes × 6 pages × 4 states (identical positions); `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling on any page. `scripts/make508.py` (from 5.07).
+
 ## Guide 5.07 – 9 December 2026 (trial only; live is 5.03)
 Design review fix 10 and the page-by-page list.
 - **Cover:** the three lines (How to sign in, Troubleshooting, Support and contacts) are plain lines, no white box, so they no longer look tappable; Bury · Rochdale · Stockport are bold words, not grey buttons.
