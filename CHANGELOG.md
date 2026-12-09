@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.03 – 9 December 2026 (LIVE and trial)
+Fixes to 5.02's cover after David's check on his iPhone ("remove the gap at the top"; "For parents and carers" was clipped).
+- **Gap above the header removed:** the cover's top is as in 5.01 again (no glass strip above the GMCA header). The theme colour stays the glass background.
+- **Clipped text fixed:** the cover text was a fixed height above the buttons, but the button area is taller on taller screens (72 / 82 / 94 / 102 px), so on the iPhone 11 in Safari the text started 8 px above the top of the glass panel and "For parents and carers" sat on its edge. The panel now starts exactly where the text starts at every height (a small script measures the button area: `--cvx-nav`), with at least 7 px spare below the area labels. The cover can no longer be scrolled by accident (`overflow: clip`).
+- Narrow iPhones (320 px wide, Display Zoom): smaller kicker, title and labels so nothing wraps.
+Checked in Chromium at widths 320–440 and heights 540–930 (light and Dark Mode, plus a wider-text stress test): panel and text aligned at every size, nothing cut or wrapped. `scripts/make503.py` (from 5.01).
+
 ## Guide 5.02 – 9 December 2026 (LIVE and trial)
 New cover, made live at David's request ("I meant the live version, not the trial"). This makes the whole version 5 design (5.00–5.02) live; version 4 stays at `/v4/`.
 - **Cover = cover mock-up v5:** the Simple guide cover's layout in clear glass. Same GMCA header and photo (1412 px); the bottom panel is the Simple cover's area (336 px, 314 px under 600 px high) in clear glass and runs to the bottom of the screen behind the Contents / Start the guide buttons.
