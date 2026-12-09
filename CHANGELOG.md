@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.06 – 9 December 2026 (trial only; live is 5.03)
+Design review fixes 8–9: sign in first, then Troubleshooting, then Support.
+- **Contents in one list style:** Start here (Cover page, Before you start) · The guide in 3 stages (1 Sign in, 2 Troubleshooting, 3 Support) · About (Accessibility, About this guide). The tiles and the dotted line of links are gone (the dots sat 10 px above the middle of the words), and so is the line about Bury, Rochdale and Stockport (it is on the cover).
+- **Stages:** Find your Health Visiting team is now part of Before you start; Signing in is Stage 1; Troubleshooting (the Sign-in check and the help menus) is Stage 2; Support is Stage 3. Title boxes, the cover’s three lines and How this guide works all follow the new stages. How this guide works also has a short cut: “Already tried? Go to Troubleshooting”.
+- **Troubleshooting menu** (was Support): Sign-in check first (“Not sure what is wrong? Start here”), then NHS login problems, GM Early Years App problems, Still need help? The help menus are renamed to match.
+- **New page “Did you get in?”** after the last signing-in step, on the 5.05 question frame: Yes → Finish (back to the cover); No → Troubleshooting.
+- The Sign-in check pages now come after the Troubleshooting menu; its results page sends people back to Signing in (“Tap Next to try signing in again”). Contacts is now “Support and contacts”. Page numbers recounted (66 pages).
+Checked in Chromium: Next from the cover runs cover › Introduction › Contents › How this guide works › Health Visiting team › Signing in › 6 steps › Did you get in?; `check_iphone_sizes.py` at all 16 sizes – no new problems. `scripts/make506.py` (from 5.05).
+
 ## Guide 5.05 – 9 December 2026 (trial only; live is 5.03)
 From the design review of 5.04 (David agreed every fix). This version does fixes 1–7.
 - **Sign-in check questions rebuilt on a fixed frame.** Each page reads: topic (title box), **What you need to know** (two short statements), the question, the answers, then a reply space. Every part has a set place and size, so on any one iPhone the info box, question, answers and reply start at exactly the same height on all six pages and in every state (opening, Next tapped too early, Yes, No). Measured at 12 iPhone sizes: no difference at all between pages or states.
