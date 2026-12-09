@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.13 – 9 December 2026 (trial only; live is 5.03)
+From the Apple guidelines review (doc: “GM Early Years App guide – Apple guidelines and UI/UX review, before and after”). Quick fixes only; the look of the pages does not change.
+- **Search box types again.** Tapping anywhere in the search box started voice search, because the microphone button’s invisible tap area had come loose and covered the whole box. It now covers only the microphone. (This fault is also on the live site, 5.03.)
+- **Dark Mode cover:** Bury, Rochdale and Stockport were dark text on the dark panel and could not be seen (since 5.07). They are now light text in Dark Mode.
+- **Easier to tap (Apple: at least 44 points):** the Tasks / Video switch on the video pages (was 34 high), See an example on question 5 (was 36), and the Contents rows on iPhone SE (were 42). The switch and the link look the same; only their tap area is bigger.
+- **Back, Contents and Next are 12 apart** (were 8), as Apple suggests for buttons with an edge. Contents is still exactly in the middle.
+- **Version label on the cover** is a little darker so it is easier to read (contrast 5.8 to 1, was 4.34; Apple asks for 4.5).
+- **One typeface for labels:** POPULAR TOPICS on Search now uses the same font as every other label.
+- **Reduce Transparency:** the cover’s frosted panel now turns solid with this iPhone setting, like the title boxes and bottom bars already did.
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling (same results as 5.12); text contrast on every page in light and Dark Mode – no failures; tap areas re-measured on every page at iPhone 11 and iPhone SE size. `scripts/make513.py` (from 5.12).
+
 ## Guide 5.12 – 9 December 2026 (trial only; live is 5.03)
 David: “The Contents page should say Support and contacts, like the page.”
 - Stage 3 is called **Support and contacts** everywhere: the Contents row (3 · Support and contacts), the label above the title on its five pages, and How this guide works. The cover and the page title already said it.
