@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.07 – 9 December 2026 (trial only; live is 5.03)
+Design review fix 10 and the page-by-page list.
+- **Cover:** the three lines (How to sign in, Troubleshooting, Support and contacts) are plain lines, no white box, so they no longer look tappable; Bury · Rochdale · Stockport are bold words, not grey buttons.
+- **Introduction:** the “read this guide on another screen” tip reads as information (regular words, no dividers), not as a menu.
+- **Your Health Visiting team:** one title and one layout on both pages (the extra line on the Support page is gone, which also stops it scrolling on the iPhone 11 with a Rochdale team). The drop-downs stay side by side: the chosen team’s full name shows in large type straight underneath.
+- **Sign-in check start and results:** question numbers in one colour; the start page’s question rows are information (no question-mark buttons).
+- **Signing in start page:** “How each step works” is now one line (Watch each short video, then do the same on your phone).
+- **GM Early Years App problems:** PROBLEMS and HOW TO headings; “The account is in someone else’s name” and “Someone else is trying to sign in” (page titles match).
+- **Add to Home Screen:** the steps now sit inside their card (the list had its own box sticking out of the card, and the note was squeezed against the bottom edge); no longer scrolls on the iPhone SE.
+- **NHS login Support team:** “Opens the NHS login website” instead of long web addresses. **Accessibility:** “Text too small?” in its own card. **Document control:** issue date December 2026, next review December 2027.
+- Help pages open with the blue information icon (a green tick now only means success). Install page hint says “Tap Begin to start step 1”. Contents: an open book for About this guide. Opening lines and leads start 28 px from the edge, like the question pages.
+- iPhone SE: the Introduction and Activation Link pages fit again.
+Checked in Chromium: `check_iphone_sizes.py` at all 16 sizes – nothing cut off or scrolling on any page; the only notes left are long team names shortened inside the team drop-down (the full name shows underneath). `scripts/make507.py` (from 5.06).
+
 ## Guide 5.06 – 9 December 2026 (trial only; live is 5.03)
 Design review fixes 8–9: sign in first, then Troubleshooting, then Support.
 - **Contents in one list style:** Start here (Cover page, Before you start) · The guide in 3 stages (1 Sign in, 2 Troubleshooting, 3 Support) · About (Accessibility, About this guide). The tiles and the dotted line of links are gone (the dots sat 10 px above the middle of the words), and so is the line about Bury, Rochdale and Stockport (it is on the cover).
