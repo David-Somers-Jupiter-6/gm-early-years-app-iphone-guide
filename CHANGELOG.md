@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.19 and 5.20 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
+David: “For view all, add the light glass box. Can you highlight the current action text, or show it with more impact? The display you’ve created looks better. How could we implement it in the step displays?”
+- **5.19** (`preview/mockup-5.19.html`), the whole sign-in player from mock-up D, with two changes:
+  - **Title box:** the pages’ light glass title box. Like every page, it turns to dark glass in Dark Mode.
+  - **Now card:** the current action sits in a highlighted card under the title box, in the same yellow as the boxes in the videos. It has a pulsing dot and NOW · TASK 2 OF 3, the action in larger text (19 points), and any extra note on the right (for example “Shared phone? Tap Not now.”). The card glows briefly each time the action changes. It stays the same size, so nothing moves.
+- **5.20** (`preview/mockup-5.20.html`), 5.19 plus the same player on every step page: the 6 sign-in steps and the 4 install steps. The step pages look the same as now.
+  - **Opening it:** tapping Play or the picture opens the player for that step, and tapping a task opens it at that task.
+  - **In the player:** the bar shows that step’s tasks, and Previous and Next move between tasks.
+  - **At the end:** Now do it on your phone, then Up next (for example Step 5 of 6 · Enter your App code), Next step (opens the next page) and Watch again.
+- Checked in Chromium at all 16 sizes in light and Dark Mode: the whole film, a 4-task step with a note and a 5-task install step. Nothing is cut off, every button is at least 44 points and the Now card never changes size. Every control was tested. `scripts/make519.py` (from 5.18).
+
 ## Mock-up 5.18 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
 David: “Create a mock-up using mock-up A, with the dark background of A, the current design of other pages’ title box and progress bar, text status details at the top, and the new transport (play, pause, back, forward) and times display at the bottom.”
 - **5.18 · D** (`preview/mockup-5.18.html`): A’s dark background, with the pages’ own title box at the top. It shows as it does in Dark Mode: the step’s icon, STEP 3 OF 6 · NHS LOGIN, the step title, and the 6-dash progress bar (done dashes blue, the current one pink and filling; tap a dash to jump to that step). Close is in the title box.
