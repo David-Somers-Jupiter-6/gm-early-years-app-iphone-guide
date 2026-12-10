@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.22 and 5.23 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
+David: “Below the X, the exit button, could you have the maximize button? … could you display [the text] in amber? One with amber, one without … Can you make it look even better?”
+- **Full screen keeps both corner buttons in the same places.** Close (X) stays where the title box’s X was. Exit full screen sits exactly where the Full screen button was, just below it. Nothing jumps when you go in or out. Checked on iPhone 11, iPhone SE and 16 Pro Max: the same centres to the pixel.
+- **Steps bar in full screen:** a slim bar of the steps (or tasks, on a step page) sits just above the controls. Done parts are white and the current part is amber and filling. Tap it to jump.
+- **Smooth full screen:** where the iPhone supports it (iOS 18 and later), the video zooms smoothly in and out of full screen. On older versions it switches at once, and Reduce Motion turns the zoom off.
+- **New actions:** each new action fades up gently instead of flashing.
+- **Finishing touches:** the time so far is brighter than the total time, and the buttons press in slightly when tapped.
+- **5.22:** the action text is amber, with the NOW · TASK label above it in soft white.
+- **5.23:** the action text is white, with the label in amber, as in 5.21.
+- Checked in Chromium: 768 moments across both mock-ups, all 16 sizes, normal and full screen, the whole film, a 4-task step with a tip and a 5-task install step. Nothing is cut off, the bar never touches the controls and nothing changes size. `scripts/make522.py` (from 5.21).
+
 ## Mock-up 5.21 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
 David: “I like the black version, but the highlighted box takes up too much screen space. Keep the text, but remove the box. The box again needs to be the clear glass version. In the top right corner below there, put a full screen icon; full screen shows the display with the transport bar.”
 - **Action text:** the box around the current action has gone, which gives the video 22 points more height. The text stays as before: the yellow dot, NOW · TASK 2 OF 3 and the action in 19-point text. The hand and dot sit under the title box’s icon, and the words line up with its label. When the action changes, the words light up yellow for a moment.
