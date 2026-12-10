@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.15, 5.16 and 5.17 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
+David: three versions of the “watch the whole sign-in” player to choose from: the 5.14 one improved (“more polished and professional … an awful lot of space … should the text be at the top near the title, so the information is all together … maybe the step 1 of 6 is actually a bar”), one in the skin of the step pages, and one that is “cool, airy … relaxing, modern, fresh”. Only the full-screen player differs; the How to sign in page is the same as 5.14 in all three.
+- **5.15 · A · Cinema** (`preview/mockup-5.15.html`): dark. The 6-step bar runs across the top (it fills as the video plays; tap a step to jump to it) with Close beside it. Under it, one block says everything about the moment: STEP 3 OF 6 · NHS LOGIN, the step title, and what to tap. Then the biggest video of the three, then the controls. The end screen adds an Up next card (Step 1 · Open your Activation Link).
+- **5.16 · B · Guide skin** (`preview/mockup-5.16.html`): looks like a step page. The glass title box has the step’s icon, STEP 3 OF 6 · NHS LOGIN, the step title and the 6-dash bar. The video card sits on the left with the step’s task cards beside it (the current task highlighted and filling; tap one to jump to it) and Up next under them. The bottom bar has Previous / Pause / Next step in the places of Back / Contents / Next. At the end: All 6 steps watched, a list of the 6 steps ticked, and Watch again / Begin.
+- **5.17 · C · Calm** (`preview/mockup-5.17.html`): light and soft. A numbered 1–6 step line (ticks when done), a centred title, the video floating on a soft card, what to tap in a card under it, and soft round controls. The end screen is a calm card: You’ve seen the whole sign-in.
+- All three: Dark Mode, at least 44-point buttons, VoiceOver and keyboard, Reduce Motion and Reduce Transparency, and every size from iPhone SE to 16 Pro Max (checked at all 16 sizes, playing and at the end).
+`scripts/make515.py` (from 5.14).
+
 ## Guide 5.14 – 10 December 2026 (trial only; live is 5.03)
 David, on How to sign in: “watch the video of the full process, and then below it, watch each short video to take you through the process step by step … when you finish watching, prompt watch it again, or let’s go through it step by step … really cool, easy to follow, professional and polished.” Also: “the information icon doesn’t line up with the 3 icons in the You will need section.”
 - The tip card (“Watch each short video, then do the same on your phone”) is replaced by a two-row card in the same style as You will need. Every icon on the page is now the same size and in the same column, and the text lines up too.
