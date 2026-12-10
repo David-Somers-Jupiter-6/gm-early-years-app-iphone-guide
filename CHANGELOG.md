@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.21 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
+David: “I like the black version, but the highlighted box takes up too much screen space. Keep the text, but remove the box. The box again needs to be the clear glass version. In the top right corner below there, put a full screen icon; full screen shows the display with the transport bar.”
+- **Action text:** the box around the current action has gone, which gives the video 22 points more height. The text stays as before: the yellow dot, NOW · TASK 2 OF 3 and the action in 19-point text. The hand and dot sit under the title box’s icon, and the words line up with its label. When the action changes, the words light up yellow for a moment.
+- **Title box:** always the clear (light) glass box, also when the iPhone is in Dark Mode.
+- **Full screen button:** at the right, under the title box’s Close button. It hides the title box and the text, so the video fills the screen (on an iPhone 11, 287 × 621 instead of 192 × 416). The controls and times stay at the bottom.
+  - To leave full screen: the button in the top right corner, Escape, or the video reaching the end.
+- **Tips:** the extra tips (“Shared phone? Tap Not now.”, “Or choose your own cookies.”) now show in a small yellow label at the top of the video while that task plays, in full screen too. The text never gets squeezed.
+- Same player on How to sign in and on every step page, as in 5.20.
+- Checked in Chromium at all 16 sizes, normal and full screen, at every task of the whole film, a 4-task step with a tip, a 2-task step with a tip and a 5-task install step. Nothing is cut off and nothing changes size during a film. `scripts/make521.py` (from 5.20).
+
 ## Mock-ups 5.19 and 5.20 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
 David: “For view all, add the light glass box. Can you highlight the current action text, or show it with more impact? The display you’ve created looks better. How could we implement it in the step displays?”
 - **5.19** (`preview/mockup-5.19.html`), the whole sign-in player from mock-up D, with two changes:
