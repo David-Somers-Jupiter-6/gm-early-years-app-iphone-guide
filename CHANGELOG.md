@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.24 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
+David: “I prefer the full screen that’s in the trial, 5.14, but with the text amber and maybe a little closer to the bottom. The progress bar as it was. The box at the top removed, as in the trial.”
+- The whole sign-in player exactly as on the trial (5.14): no title box, the step and title at the top, and the 6-step bar in the part colours. One change: the instruction under the video (for example “Tap the Password box, then type your password.”) is amber, the same amber as the boxes in the videos.
+- The instruction sits a little lower, just above the step bar. A one-line instruction now sits on the lower line of its space instead of in the middle, and the space below it is smaller. The video gets 6 points more height on an iPhone 11.
+- Checked in Chromium at all 16 sizes and through the whole film: nothing is cut off, no instruction runs past two lines and nothing changes size. `scripts/make524.py` (from 5.14).
+
 ## Mock-ups 5.22 and 5.23 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
 David: “Below the X, the exit button, could you have the maximize button? … could you display [the text] in amber? One with amber, one without … Can you make it look even better?”
 - **Full screen keeps both corner buttons in the same places.** Close (X) stays where the title box’s X was. Exit full screen sits exactly where the Full screen button was, just below it. Nothing jumps when you go in or out. Checked on iPhone 11, iPhone SE and 16 Pro Max: the same centres to the pixel.
