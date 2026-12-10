@@ -2,6 +2,19 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.14 – 10 December 2026 (trial only; live is 5.03)
+David, on How to sign in: “watch the video of the full process, and then below it, watch each short video to take you through the process step by step … when you finish watching, prompt watch it again, or let’s go through it step by step … really cool, easy to follow, professional and polished.” Also: “the information icon doesn’t line up with the 3 icons in the You will need section.”
+- The tip card (“Watch each short video, then do the same on your phone”) is replaced by a two-row card in the same style as You will need. Every icon on the page is now the same size and in the same column, and the text lines up too.
+  - **First, watch the whole sign-in** – Play · 1 min 44 s, with a picture of the sign-in screen.
+  - **Then, go step by step** – Watch a short video, then do it on your phone. Tapping it opens step 1, like Begin.
+- **Play** opens a full-screen player (dark, like the iPhone’s own video player) with the whole sign-in: all 6 steps in one video. It shows which step is playing and its title, says what to tap in large text under the video, and has a bar split into the 6 steps (coloured by part; tap a step to jump to it), Previous step, Play/Pause, Next step and Close.
+- At the end: **That’s the whole sign-in** with **Go step by step** (opens step 1) and **Watch again**.
+- Close part-way and the card says **Resume from 0:42**; once watched to the end it says **Watch again**.
+- The hint above the buttons now says “Watch the video first, then tap Begin”.
+- New file `clips/g-sign2-all.mp4`: the six step clips joined end to end (nothing re-recorded, 7 MB). It only downloads when Play is tapped.
+- Built for everyone: every button is at least 44 points; the player can be used with VoiceOver (it is announced as a dialog, the step title is read when it opens, and the instruction under the video is read as it changes) and with a keyboard (Escape closes, arrows skip steps). Reduce Motion turns the fades off, and Reduce Transparency makes the end screen solid.
+Checked in Chromium: the page fits one screen at all 16 sizes; the player fits at all 16 sizes; text contrast passes on every page in light and Dark Mode; play, pause, jump to a step, next, previous, the end screen, Watch again, Close, Resume and Go step by step all tested at iPhone 11 and iPhone SE size. `scripts/make514.py` (from 5.13).
+
 ## Guide 5.13 – 9 December 2026 (trial only; live is 5.03)
 From the Apple guidelines review (doc: “GM Early Years App guide – Apple guidelines and UI/UX review, before and after”). Quick fixes only; the look of the pages does not change.
 - **Search box types again.** Tapping anywhere in the search box started voice search, because the microphone button’s invisible tap area had come loose and covered the whole box. It now covers only the microphone. (This fault is also on the live site, 5.03.)
