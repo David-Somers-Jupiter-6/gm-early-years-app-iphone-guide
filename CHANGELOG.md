@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.18 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
+David: “Create a mock-up using mock-up A, with the dark background of A, the current design of other pages’ title box and progress bar, text status details at the top, and the new transport (play, pause, back, forward) and times display at the bottom.”
+- **5.18 · D** (`preview/mockup-5.18.html`): A’s dark background, with the pages’ own title box at the top. It shows as it does in Dark Mode: the step’s icon, STEP 3 OF 6 · NHS LOGIN, the step title, and the 6-dash progress bar (done dashes blue, the current one pink and filling; tap a dash to jump to that step). Close is in the title box.
+- What to tap sits straight under the title box. Its hand icon lines up under the title box icon, and its text lines up with the label above.
+- The video sits in the middle. A’s controls are at the bottom: the time so far, Previous step, Play/Pause, Next step and the total time.
+- At the end, the title box stays and turns green (“ALL 6 STEPS WATCHED · Now go step by step”, all dashes filled). Underneath: That’s the whole sign-in, Up next (Step 1 · Open your Activation Link), Go step by step and Watch again.
+- Checked in Chromium at all 16 sizes, light and Dark Mode, playing and at the end: nothing cut off, every button at least 44 points, and every control tested on iPhone 11 and iPhone SE. `scripts/make515.py … 5.18`.
+
 ## Mock-ups 5.15, 5.16 and 5.17 – 10 December 2026 (mock-ups only; trial stays 5.14, live is 5.03)
 David: three versions of the “watch the whole sign-in” player to choose from: the 5.14 one improved (“more polished and professional … an awful lot of space … should the text be at the top near the title, so the information is all together … maybe the step 1 of 6 is actually a bar”), one in the skin of the step pages, and one that is “cool, airy … relaxing, modern, fresh”. Only the full-screen player differs; the How to sign in page is the same as 5.14 in all three.
 - **5.15 · A · Cinema** (`preview/mockup-5.15.html`): dark. The 6-step bar runs across the top (it fills as the video plays; tap a step to jump to it) with Close beside it. Under it, one block says everything about the moment: STEP 3 OF 6 · NHS LOGIN, the step title, and what to tap. Then the biggest video of the three, then the controls. The end screen adds an Up next card (Step 1 · Open your Activation Link).
