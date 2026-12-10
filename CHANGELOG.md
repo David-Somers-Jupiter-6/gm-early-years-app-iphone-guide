@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.25 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
+David: “It needs to be the cinema for the whole thing, and for the step-by-step I want it to look like C … keep the box at the top, then instead of the progress bar those 1, 2, 3, 4, 5 … the smaller iPhone image … a box at the bottom with the information … and a maximize button that puts it into the dark cinema mode.”
+- **The 10 step pages** (sign in steps 1–6, install steps 1–4) have a new calm, light layout. The page’s title box stays exactly as it is.
+- **Task dots 1, 2, 3 …** under the title box: one numbered dot for each task in the video, joined by a line that fills as the video plays. A finished task shows a tick, the task playing now has a pink ring. Tap a dot to watch that task.
+- **A smaller video** in a soft white frame, with a big Play button in the middle and a Full screen button in the top right corner.
+- **The box at the bottom** has Play/Pause, “Task 2 of 4”, the time, and what to do, in the same words as the video. A tip for a task (“Shared phone? Tap Not now.”, “Or choose your own cookies.”) shows as a small yellow label just above the box. At the end the box says “All 4 tasks done. Now do the same on your phone, then tap Next.” and Play becomes Watch again.
+- **Full screen** opens the dark cinema from 5.24 for that step: its tasks in the bar, the instruction in amber, Previous and Next task, and at the end “Now do it on your phone” with Next step and Watch again. Closing it keeps your place in the small video.
+- The whole sign-in on the How to sign in page is the same cinema as 5.24.
+- Checked in Chromium at all 16 sizes, in light and Dark Mode, on every task of every step page and in full screen: nothing is cut off or hidden under the buttons, no instruction runs past two lines, the video stays the same size the whole time, and every button is at least 44 points. `scripts/make525.py` (from 5.24).
+
 ## Mock-up 5.24 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
 David: “I prefer the full screen that’s in the trial, 5.14, but with the text amber and maybe a little closer to the bottom. The progress bar as it was. The box at the top removed, as in the trial.”
 - The whole sign-in player exactly as on the trial (5.14): no title box, the step and title at the top, and the 6-step bar in the part colours. One change: the instruction under the video (for example “Tap the Password box, then type your password.”) is amber, the same amber as the boxes in the videos.
