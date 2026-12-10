@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.30 and 5.31 – 10 December 2026 (mock-ups only; trial stays 5.29, live is 5.03)
+David: “The text needs to be on the left-hand side and the video on the right … the play button and the time below the video … the full screen beside the play transport key … the video as close to the text as it can be … the shared phone bit … none of our business … How to sign in needs to be as simple as possible … the 6 short steps, it's just too much information … watch the whole sign in … needs to be the big focus … maybe the you will need text needs to be part of the video … What do you think?”
+- **Step pages (both):** every task on the left, numbered 1, 2, 3 going down; the video on the right, as big as the screen allows and 10 points from the words (iPhone 11 Safari: 197 × 426 points; 5.29: 179 × 388). Under the video, one row: Play, the time and a round Full screen button. On narrow iPhones (SE, and 375-point-wide screens) the row shows just the time so far.
+- **“Shared phone? Tap Not now.” is gone**, from the page, full screen and the no-script list. The cookies tip on step 2 (“Or choose your own cookies.”) is still there.
+- **How to sign in (both):** the “6 short steps, in 3 parts” box is gone. The page is two numbered cards: **1 Watch the whole sign-in**, a big card (about half the screen) with three screens from the film, a big Play button and the length; **2 Then, go step by step**, which says what happens next and goes to step 1.
+- **5.30, “You’ll need” in the film:** a new 7-second card at the start of the whole sign-in film (now 1 min 51 s). It shows the three things one at a time, each in the yellow box the film uses, and the amber line in full screen reads each one. The step bar stays empty until step 1; Previous from the start of step 1 goes back to the card. The page starts with one sentence: “First, watch the whole sign-in. Then we’ll go through it with you, one step at a time.” New files: `clips/g-sign2-all-intro.mp4`, `clips/g-sign2-all-intro.jpg` (how they were made: `scripts/intro/README.txt`).
+- **5.31, “You’ll need” on the page:** three small tiles at the top of How to sign in; the film is as before (1 min 44 s).
+- Checked in Chromium: every page fits at all 16 sizes in both mock-ups (the only notes are the long place names in the Health Visiting finder’s list, as before). Step pages at all 16 sizes: every task, the end and full screen, no words cut off, buttons at least 44 points, the time never touches Full screen, the video never changes size. `scripts/make530.py` (from 5.29).
+
 ## 5.29 – 10 December 2026 (trial; live is 5.03)
 David: “Implement 27 in the trial.”
 - The trial now has the step pages from mock-up 5.27, exactly as they were: the video on the left with Play and the time just above it, and every task on the right, numbered 1, 2, 3 going down, with all its words and any tip. The Full screen button stays in the right-hand corner just below the title box, off the video.
