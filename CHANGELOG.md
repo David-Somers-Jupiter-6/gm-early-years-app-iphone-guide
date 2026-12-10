@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.26 – 10 December 2026 (trial; live is 5.03)
+David: “Please add the mock-up to the trial … the maximize [button] below the title box in the right hand corner instead … [so it is not] talking about the video … the numbers and the ticks … and the information box is just taking up too much room … those pages should have each of the steps and then a small video to the right … it doesn't display the information … a maximize button in the main page where it does all of them … a comprehensive review … make it even more professional … some of the icons are a little on the small side.”
+- **Step pages (sign in steps 1–6, install steps 1–4): checklist and video.** Every task is listed on the left, numbered 1, 2, 3 going down, with all its words and any tip (for example “Shared phone? Tap Not now.”). A small video sits on the right with Play and the time under it. The task playing now is highlighted with a pink ring; finished tasks get a blue tick and the line between them fills as the video plays. Tap any task to watch it.
+- **Full screen** is now a labelled button in the right-hand corner just below the title box, off the video, so it cannot be mistaken for part of the iPhone in the recording. It opens the dark cinema from 5.24 for that step, as in 5.25.
+- **At the end** the video shows a green tick and “Now do it on your phone”, and the hint above Back and Next says “Now do it on your phone, then tap Next”.
+- **How to sign in:** bigger icons (rows 34 points, list 29–32, smaller on small iPhones), the “You will need” list in 17 points (16 on mid-size, 15 on the iPhone SE), and a Full screen badge on the little picture of the video, whose line now reads “Play · 1 min 44 s · full screen”.
+- The video on iPhone 11 Safari is 171 × 370 points (5.25: 153 × 330), even with all the words on screen.
+- Review document: “Sign-in section review (version 5.26)”, from a graphic design, user interface and user experience point of view.
+- Checked in Chromium at all 16 sizes, light and Dark Mode, on every task of every step page, at the end and in full screen: nothing cut off or under the buttons, every button at least 44 points, the video never changes size. `scripts/make526.py` (from 5.25), layout a.
+
+## Mock-ups 5.27 and 5.28 – 10 December 2026 (mock-ups only; built from the same script as 5.26)
+- **5.27 Video and checklist:** the same as 5.26 but the video is on the left (with Play and the time above it) and the checklist on the right. Layout b.
+- **5.28 Bigger video:** the numbers 1, 2, 3 go down the right-hand side of the video without words, and one slim box at the bottom has Play and what to do now. Tips are not shown. Layout c.
+
 ## Mock-up 5.25 – 10 December 2026 (mock-up only; trial stays 5.14, live is 5.03)
 David: “It needs to be the cinema for the whole thing, and for the step-by-step I want it to look like C … keep the box at the top, then instead of the progress bar those 1, 2, 3, 4, 5 … the smaller iPhone image … a box at the bottom with the information … and a maximize button that puts it into the dark cinema mode.”
 - **The 10 step pages** (sign in steps 1–6, install steps 1–4) have a new calm, light layout. The page’s title box stays exactly as it is.
