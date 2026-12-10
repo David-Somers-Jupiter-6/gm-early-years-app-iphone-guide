@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.29 – 10 December 2026 (trial; live is 5.03)
+David: “Implement 27 in the trial.”
+- The trial now has the step pages from mock-up 5.27, exactly as they were: the video on the left with Play and the time just above it, and every task on the right, numbered 1, 2, 3 going down, with all its words and any tip. The Full screen button stays in the right-hand corner just below the title box, off the video.
+- Everything else is as in 5.26, including the How to sign in changes (bigger icons, the “You will need” list in 17 points, the Full screen badge on the video picture).
+- Revision history: rows added for 5.29 and for 5.26, the trial before it.
+- Checked: the page is identical to mock-up 5.27 apart from the version number and those two rows. Every page fits at all 16 sizes (the only notes are the long place names in the Health Visiting finder’s list, as before). On the step pages, Dark Mode at all 16 sizes: every task, the end and full screen pass; light mode passed as mock-up 5.27. `scripts/make529.py` (from 5.27).
+
 ## 5.26 – 10 December 2026 (trial; live is 5.03)
 David: “Please add the mock-up to the trial … the maximize [button] below the title box in the right hand corner instead … [so it is not] talking about the video … the numbers and the ticks … and the information box is just taking up too much room … those pages should have each of the steps and then a small video to the right … it doesn't display the information … a maximize button in the main page where it does all of them … a comprehensive review … make it even more professional … some of the icons are a little on the small side.”
 - **Step pages (sign in steps 1–6, install steps 1–4): checklist and video.** Every task is listed on the left, numbered 1, 2, 3 going down, with all its words and any tip (for example “Shared phone? Tap Not now.”). A small video sits on the right with Play and the time under it. The task playing now is highlighted with a pink ring; finished tasks get a blue tick and the line between them fills as the video plays. Tap any task to watch it.
