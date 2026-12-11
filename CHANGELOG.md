@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.36, 5.37 and 5.38 – 11 December 2026 (mock-ups only; trial stays 5.29, live is 5.03)
+David: “quite like the last one, one at a time … all of those options, they need to be selectable … using the back buttons … add fast forward and rewind … backwards, fast backwards, play key, fast forward, play next … a full screen option … a window for number 1 on its own … the bit below it could even be smaller … it doesn't look like you select it … when you hit the play key … the actual window didn't change at all … title box … back and begin buttons … the video would then show over that … in the frosted glass colour … when it gets to … open your activation link … it then goes into the iPhone video … cinema screen … cinematically fade to black … You just need the transport bar … Add to the other two models.”
+- **5.36** one at a time (from 5.35), **5.37** frosted glass (from 5.33), **5.38** cinema (from 5.34). The same changes in all three:
+- **How to sign in:** window 1, “Watch the whole sign-in”, on its own: its number, title and length at the top, the picture below. Window 2, “Then, go step by step”, is smaller, with a round arrow button so it looks like something to tap. The sentence above them is gone.
+- **Play stays on the page:** “Before you start” plays in the space between the title box and Back/Begin, which stay where they are. It is in the screens’ own style: frosted glass in 5.36 and 5.37, dark in 5.38. Its top row has Full screen and Close.
+- **Into full screen:** at step 1 (Open your Activation Link) the whole page fades to black and full screen fades in. In full screen, every change between a step’s card and the iPhone video dips to black and back; the bar and buttons stay.
+- **Buttons:** Previous, back 10 seconds, Play/Pause, forward 10 seconds, Next (5 seconds in a single step’s video). In “Before you start”, Previous and Next go point by point.
+- On the smallest windows (mostly the iPhone SE), the page player leaves out the time, frosted glass and cinema show one line at a time, and “Your details” goes into two columns.
+- Checked in Chromium at all 16 sizes: 864 screens on the page and in full screen, nothing cut off, over the bar or under the title, buttons at least 44 points and not overlapping; every page fits (the only notes are the Health Visiting finder’s long place names, as before). `scripts/make536.py`.
+
 ## Mock-ups 5.33, 5.34 and 5.35 – 11 December 2026 (mock-ups only, from 5.32; trial stays 5.29, live is 5.03)
 David: “the bits that include the information about what they need to do, it doesn't need to do it in the iPhone window. It just needs to present the information really clearly as part of the video … Can you do 3 versions? One in the style of the frosted glass, one in the style of the cinema view, and another one … clear, professional, fresh, and easy to follow.”
 - **In full screen, “Before you start” and each step’s card are no longer inside the iPhone frame.** While the film is on them, the frame is hidden and the information is drawn across the screen as real text, in time with the film. The film still keeps the time, so the bar, Previous/Next, Pause and the end screen work as before. The amber line is hidden then (screen readers still read it).
