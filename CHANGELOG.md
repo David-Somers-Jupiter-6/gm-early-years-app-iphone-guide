@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.33, 5.34 and 5.35 – 11 December 2026 (mock-ups only, from 5.32; trial stays 5.29, live is 5.03)
+David: “the bits that include the information about what they need to do, it doesn't need to do it in the iPhone window. It just needs to present the information really clearly as part of the video … Can you do 3 versions? One in the style of the frosted glass, one in the style of the cinema view, and another one … clear, professional, fresh, and easy to follow.”
+- **In full screen, “Before you start” and each step’s card are no longer inside the iPhone frame.** While the film is on them, the frame is hidden and the information is drawn across the screen as real text, in time with the film. The film still keeps the time, so the bar, Previous/Next, Pause and the end screen work as before. The amber line is hidden then (screen readers still read it).
+- “Before you start” is now six short screens (“Before you start · 2 of 6”): Who can sign in · Only you can sign in · Your NHS login · Your details · Your Activation Link · You’ll need. Each line appears in turn; the one being read is marked.
+- **5.33 Frosted glass:** a light glass panel with white cards, like How to sign in; the line being read has the yellow box.
+- **5.34 Cinema:** straight onto the dark cinema, like the “Now do it on your phone” end screen; earlier lines dim and the line being read has an amber bar. Step cards have a glowing number like the end screen’s tick.
+- **5.35 One at a time:** a fresh light panel showing one big icon and one sentence in large type (23 points), with dots for how many there are; each screen opens with its title.
+- Checked in Chromium: all 12 screens in all three versions at all 16 sizes (576 checks): nothing cut off, nothing over the bar or under the title. Text is 17 points or more, except “Your details” on the iPhone SE (16 points). `scripts/make533.py` (from 5.32).
+
 ## Mock-up 5.32 – 11 December 2026 (mock-up only, from 5.30; trial stays 5.29, live is 5.03)
 David: “5.30 is fantastic. It's the direction we need to go in … Health visiting teams typically set up an account … for the child's mother or the primary carer. We call this person the account holder … users need to authenticate their identity using an NHS login … your partner or another family member will not be able to access your account” (in the video's opening card), and “we need to get over the information that's in the sign-in check section … then go through the steps … more text within the video that can be read, and then the actions performed.”
 - **The whole sign-in film now starts with “Before you start” (1 min 3 s)**, the Sign-in check in four cards, each line appearing in turn with the film's yellow box and read out in the amber line in full screen:
