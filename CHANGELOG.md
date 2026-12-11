@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.32 – 11 December 2026 (mock-up only, from 5.30; trial stays 5.29, live is 5.03)
+David: “5.30 is fantastic. It's the direction we need to go in … Health visiting teams typically set up an account … for the child's mother or the primary carer. We call this person the account holder … users need to authenticate their identity using an NHS login … your partner or another family member will not be able to access your account” (in the video's opening card), and “we need to get over the information that's in the sign-in check section … then go through the steps … more text within the video that can be read, and then the actions performed.”
+- **The whole sign-in film now starts with “Before you start” (1 min 3 s)**, the Sign-in check in four cards, each line appearing in turn with the film's yellow box and read out in the amber line in full screen:
+  - *Who can sign in*: Health Visiting teams usually set up the App for the child’s mother or primary carer; we call this person the account holder; the App holds private information about your child’s health, so the account holder signs in with their own NHS login; your partner or another family member can’t sign in to your account.
+  - *Your NHS login*: your own, not a partner’s or relative’s; it must work on its own first; you sign in with email, password and a security code.
+  - *Your details*: the NHS login and App details side by side (name, NHS number, mobile, email), the same in both; if different, ask your Health Visiting team.
+  - *Your Activation Link*: texted by your Health Visiting team to the mobile number on your App account (with a picture of the text).
+  - *You’ll need*: as in 5.30, now “Your own NHS login email and password”.
+- **Each step starts with a 4-second card to read**: the step number in its part colour, “Step 1 of 6 · Get started”, the step’s name and one line on what you’ll do. Then the actions, as before. The film is now 3 min 11 s (`clips/g-sign2-all-v2.mp4`).
+- **Full screen:** the bar starts with a grey-blue “Before you start” part, then the 6 steps; the title above the video follows each card (Who can sign in, Your NHS login …); Next from “Before you start” goes to step 1. How to sign in shows “Play · 3 min 11 s”.
+- Checked in Chromium: every page fits at all 16 sizes (the only notes are the long place names in the Health Visiting finder’s list, as before); all 67 amber lines and titles fit in two lines at every size; full screen stays on screen; the parts and titles change at the right times. `scripts/make532.py` (from 5.30), cards in `scripts/intro/`.
+
 ## Mock-ups 5.30 and 5.31 – 10 December 2026 (mock-ups only; trial stays 5.29, live is 5.03)
 David: “The text needs to be on the left-hand side and the video on the right … the play button and the time below the video … the full screen beside the play transport key … the video as close to the text as it can be … the shared phone bit … none of our business … How to sign in needs to be as simple as possible … the 6 short steps, it's just too much information … watch the whole sign in … needs to be the big focus … maybe the you will need text needs to be part of the video … What do you think?”
 - **Step pages (both):** every task on the left, numbered 1, 2, 3 going down; the video on the right, as big as the screen allows and 10 points from the words (iPhone 11 Safari: 197 × 426 points; 5.29: 179 × 388). Under the video, one row: Play, the time and a round Full screen button. On narrow iPhones (SE, and 375-point-wide screens) the row shows just the time so far.
