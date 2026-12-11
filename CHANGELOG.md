@@ -11,6 +11,7 @@ David: “I still haven't decided on which design … agree on the information w
 - **5.39 uses David’s words exactly** (“NHs Login” written “NHS login”; the wrong answers and replies are new).
 - **5.40 rewrites them:** headings “The account holder” and “Your own NHS login”, sub heading “4 things to know”; shorter sentences; says why (“The App shows private health information, so only the account holder can sign in”); “main carer” instead of “primary carer”; a real-life question (“A partner wants to sign in to the App on their own phone. Can they?”); “Are you the account holder?” instead of “Will you sign in to the App yourself?”; “Have you checked that it works?” with “I’ll check it now”.
 - Text sizes fit each phone (points 19–24 points, answers 17–22), the same in both parts; buttons at least 44 points.
+- The yellow marks sweep in behind the words; the words turn dark only once the mark is complete, so no letter disappears mid-sweep.
 - Checked in Chromium at all 16 sizes: every scene and every reply (28 states in 5.39, 29 in 5.40, 912 checks): nothing cut off or off screen, heading on one line, text at least 17 points. Tapped through with the real clock: Start, pause, every button, wrong answer then Try again, auto carry on, Change answer, the check steps, Watch again. `scripts/make539.py`, `scripts/make540.py`; design in `scripts/present539/template.html`, words in `scripts/present539/words-5.39.js` and `words-5.40.js`.
 
 ## Mock-ups 5.36, 5.37 and 5.38 – 11 December 2026 (mock-ups only; trial stays 5.29, live is 5.03)

@@ -77,7 +77,8 @@ body[data-part="1"] .g4{opacity:1}
 .ty i.cur{position:relative}
 .ty i.cur::after{content:'';position:absolute;right:-.13em;top:.08em;height:1.14em;width:.11em;min-width:2px;border-radius:2px;background:var(--hl);opacity:var(--cb,1);box-shadow:0 0 10px rgba(255,216,77,.7)}
 .ty i.k0.cur::after{right:auto;left:-.04em}
-.ty mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/0% 100%;border-radius:.18em;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ty mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/0% 100%;border-radius:.18em;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ty mark{transition:color .12s}
 .ty mark.dk{color:#13202B}
 
 /* ---------- a part: quick check ---------- */
@@ -535,7 +536,7 @@ function drawPart(P,x,o,t){
   if(r.cb!==cb){r.cb=cb;r.ty.style.setProperty('--cb',cb)}
   // highlights sweep in one after another
   r.marks.forEach(function(m,k){ var e=o<po?0:o===po?ez(pr(lt,tm.h0+k*.32,tm.h0+k*.32+.45)):1;
-   sty(m,'backgroundSize',(e*100).toFixed(1)+'% 100%'); var dk=e>.35; if(m._dk!==dk){m._dk=dk;m.classList.toggle('dk',dk)} });
+   sty(m,'backgroundSize',(e*100).toFixed(1)+'% 100%'); var dk=e>.97; if(m._dk!==dk){m._dk=dk;m.classList.toggle('dk',dk)} });
   // focus: earlier points step back, then all return for the summary
   var dim=1;
   if(o>po&&o<=4){ var inS=o===4&&i<3; var down=ez(pr(o===po+1?t:9,0,.4)); dim=1-.56*down; if(o===4){ var tm4=Q.pts[3].tm; dim=lerp(dim,1,ez(pr(t,tm4.sum,tm4.sum+.5))); } }
