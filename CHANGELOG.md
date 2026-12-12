@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.46 – 12 December 2026: How to sign in as a presentation (mock-up only; trial stays 5.45, live is 5.03)
+David: “update the sign in section using the same video design as the Before you sign in section.”
+- **How to sign in, in the same cinematic design as Before you sign in**: `preview/mockup-5.46.html`. The six steps and their videos are the guide’s own (`clips/g-sign2-1` to `-6`), with the same words and timings.
+- **Opening**: “How to sign in. Six short videos. After each one, do the same on your phone.” and the six steps; Start.
+- **Each step**: its title (Step N of 6, with its part: Get started, NHS login or GM Early Years App), then the step’s **video in a phone frame on the right, with the tasks on the left**. Each task is typed in as the video reaches it, its number turns yellow, and the words to look for on the screen are highlighted (for example “Continue to NHS login”). When the video moves on, the task gets a green tick, fades a little and its highlight wipes away. Tips (“Or choose your own cookies.”, “Shared phone? Tap Not now.”) appear under their task.
+  - The video is the clock: if it stops to load, the tasks wait for it. Pause stops both; a big play button appears on the video, and tapping it carries on.
+  - On the smallest screen (iPhone SE in Safari) there is not room for four tasks and a video you can see, so there the tasks are shown one at a time under a row of numbered circles, and the video stays full height.
+- **Your turn**: “Do it on your phone”, then one question per step (for example “Is it asking for a security code?”): **Yes** → Good, and it carries on by itself (green ring) / **No** → “What happened?” with the two most likely help pages (for example “I’ve forgotten my password”, “It won’t let me sign in”), Change answer and Carry on / **Watch it again** → the video plays again.
+- **Between steps**, the list of steps with ticks and NEXT; **at the end**, the results: “You’re signed in” (Finish), or Get help next to any step that did not work.
+- **It remembers where you got to** (on that phone, in that browser). Coming back after doing a step on your phone, it opens with “Welcome back. You got to Step 3: Enter email and password.”, with **Carry on** and **Start again**.
+- Checked: all 16 iPhone sizes, every moment, reply and results screen (736 screens, nothing cut off or overlapping, text at least 17 points, buttons at least 44); tapped through in real time (the video plays and the tasks follow it; pause and play; Watch it again; No with its help links, Change answer, Yes and carrying on by itself; reload → Welcome back → Carry on; Start again). Not yet in real Safari. `scripts/make546.py`; presentation `scripts/present546/`.
+
 ## 5.45 (trial) – 12 December 2026: cover
 David: “Yes please” to adding “Before you sign in” to the cover’s list.
 - The cover now lists the four stages: **Before you sign in**, How to sign in, Troubleshooting, Support and contacts (same icon as the Before you sign in title box).
