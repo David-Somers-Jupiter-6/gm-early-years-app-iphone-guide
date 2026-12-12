@@ -52,8 +52,16 @@ async def size_run(b, name, W, H):
         for k, q in enumerate(['ts1', 'ts1b', 'ts2', 'ts3', 'ts4', 'ts5']):
             await go(pg, q); await pg.evaluate("([q,k])=>{document.querySelectorAll('#'+q+' input.ans')[k].click()}", [q, which[k]]); await pg.wait_for_timeout(80)
         await go(pg, 'tsum'); await pg.wait_for_timeout(150); await rec('tsum', nm)
-    # Health Visiting team finder
-    for page in ['hv', 's5-hv']:
+    # Health Visiting team finder (until 5.47: drop-downs; from 5.49: the card shows the remembered team)
+    has_old_finder = await pg.evaluate("!!document.querySelector('#hv .hv-f-loc select')")
+    for page in (['hv', 's5-hv'] if not has_old_finder else []):
+        await go(pg, page)
+        for area, n in [('Bury', 6), ('Rochdale', 5), ('Stockport', 12)]:
+            for t in range(n):
+                await pg.evaluate("([a,t])=>{localStorage.setItem('gmey-hv-team',JSON.stringify({a:a,t:t,v:1})); window.__hvtPaint&&window.__hvtPaint();}", [area, t]); await pg.wait_for_timeout(60)
+                await rec(page, f'{area} team {t}')
+        await pg.evaluate("()=>{localStorage.removeItem('gmey-hv-team'); window.__hvtPaint&&window.__hvtPaint();}")
+    for page in (['hv', 's5-hv'] if has_old_finder else []):
         for area, team in [('Bury', '4'), ('Stockport', '3'), ('Rochdale', '0')]:
             await go(pg, page)
             await pg.select_option(f'#{page} .hv-f-loc select', area); await pg.wait_for_timeout(150)

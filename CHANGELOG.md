@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.49 (trial) – 12 December 2026: Your Health Visiting team in the new style (live is 5.45)
+David: “getting the health visiting team pages sorted … take the time you need to do a good job. Make it look professional and polished.” (5.48 is the mock-up, so the trial goes from 5.47 to 5.49.)
+- **Both “Your Health Visiting team” pages** (in Before you start, and in Support and contacts) keep their title box and bottom buttons. The two drop-downs, the 23 contact cards and the small maps are replaced by **one dark card**, in the same style as Before you sign in:
+  - **Before a team is chosen:** 1 Your area (Bury, Rochdale or Stockport), 2 Your team, then their number and address, and a **Find your team** button. It opens the presentation from mock-up 5.48 full screen (title, “Which area are you in?”, “Which is your team?”, then the team’s card; Done or ✕ closes it).
+  - **After:** “Your team”, the team’s name, a **tap-to-call number** with its hours, “Say you need help signing in to the GM Early Years App.”, the address and **Open in Maps**, and **Change** (opens the presentation at the team list, with their team marked).
+  - The team is remembered on the phone, so both pages show it, and it is still there after Safari reloads. Start again (in the presentation) forgets it.
+- The first page keeps its note “You do not need to call them now …”. On the Support page the presentation leaves that note out and its line under the title says “Call them for help”. The hint above the buttons changes too (“Tap Find your team”, then “Tap Next when you are ready” / “Tap the number to call”).
+- On small screens the card tidies itself so nothing scrolls: first the opening line goes, then the address (Open in Maps stays), then “Say you need help…”, then the note.
+- Search still finds every team name on both pages (a hidden line lists them).
+- Inside the guide the presentation fits beside the ✕: its line under the title is shorter (“Question 2 of 2”) and its letter spacing tightens when needed.
+- Checked: every page at 16 iPhone sizes, with both pages tried for all 23 teams (1,568 measurements, no problems; the 128 old drop-down warnings are gone with the drop-downs); the presentation inside the guide at 16 sizes, every screen and all 23 team cards (432 screens, nothing cut off, the ✕ never covers anything); a tap-through inside the guide (18 checks, including Change, Start again, a reload, Search and the other two presentations); Dark Mode. `scripts/make549.py`; `check_iphone_sizes.py` now tries all 23 teams on both pages.
+
 ## Mock-up 5.48 – 12 December 2026: Your Health Visiting team as a presentation (mock-up only; trial stays 5.47, live is 5.45)
 David: “replace the health visitor page so it looks the presentation like the videos … it comes up with the same kind of style and asks questions in the same kind of way.” `preview/mockup-5.48.html`.
 - **A short title** (“Find your team”, about 2 seconds), then **“Which area are you in?”** (Bury, Rochdale, Stockport), then **“Which is your team?”** with the area’s own note (Bury: linked to your GP surgery; Rochdale: one shared number; Stockport: where you live).
