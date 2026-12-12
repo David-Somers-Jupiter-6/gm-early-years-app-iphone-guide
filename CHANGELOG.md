@@ -2,7 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
-## Mock-up 5.46 – 12 December 2026: How to sign in as a presentation (mock-up only; trial stays 5.45, live is 5.03)
+## Guide 5.45 made live – 12 December 2026
+Made live at David's request (“push the trial to live”): `index.html` = `releases/…v5.45.html` (same file as the trial); `sw.js` CACHE `ey-guide-v5.45`; README. Brings 5.04–5.45 live: the guide in 4 stages, with **Before you sign in** (the five checks as a full-screen presentation, 5.44) before How to sign in, and the cover list starting with Before you sign in (5.45). Checked in real Safari on 12 December (iPhone SE, iPhone 11, standard and Pro Max: every changed page fits).
+
+## Mock-up 5.46 – 12 December 2026: How to sign in as a presentation (mock-up only)
 David: “update the sign in section using the same video design as the Before you sign in section.”
 - **How to sign in, in the same cinematic design as Before you sign in**: `preview/mockup-5.46.html`. The six steps and their videos are the guide’s own (`clips/g-sign2-1` to `-6`), with the same words and timings.
 - **Opening**: “How to sign in. Six short videos. After each one, do the same on your phone.” and the six steps; Start.
