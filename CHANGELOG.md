@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Presentation mock-up 5.43 – 12 December 2026 (mock-up only; trial stays 5.29, live is 5.03)
+David: “5.42 is great. Let’s go with your improvement … When a question is answered, other than suggesting a way to help, two answers are always provided: Change answer, Carry on. Both need arrow icons to enforce that the user has a clear choice? Perhaps the arrow icons could be more prominent, and maybe have more impact?”
+- 5.42 with clearer choices after an answer. The words are the same as 5.42.
+- **The reply card now holds the message and any way to get help** (for example “Someone else signing in”, “Open NHS login”). **The two choices sit under the card, side by side**, as a clear back-or-forward choice:
+  - **Change answer**: a bold ← arrow in a white round badge on its left.
+  - **Carry on**: a bold → arrow in a dark round badge on its right; the arrow nudges forward every couple of seconds.
+  - They slide in from their own side (Change answer from the left, Carry on from the right) and the badges pop in.
+- **Try again** (after a wrong answer to the partner question) has the same ← badge and uses the full width when it is the only choice; a lone **Carry on** (after a right answer) also uses the full width.
+- **Countdown:** after a right answer, a green ring fills around the Carry on arrow while the presentation counts down to carrying on by itself. Fixed: in 5.42 the green bar under Carry on also filled on amber replies, which never carry on by themselves.
+- Change answer takes the width it needs and Carry on fills the rest, so the two stay side by side on every iPhone (on the smallest they would otherwise not fit). Buttons are 56 points high (50 on screens under 600 points high).
+- Checked in Chromium at all 16 sizes, every scene, every reply and all three results screens (896 screens): nothing cut off, text at least 17 points, buttons at least 44 points. Tapped through: Change answer goes back to the choices with the answer crossed out; Carry on moves on; answers still feed the results. `scripts/make543.py`; design `scripts/present543/template.html`, words `scripts/present543/words-5.43.js` (= 5.42).
+
 ## Presentation mock-ups 5.41 and 5.42 – 11 December 2026 (mock-ups only; trial stays 5.29, live is 5.03)
 David: “please review the remaining sections of the sign-in check, and then can you create 2 mock-ups in the style that you did above … I think we're going to use that instead of the sign-in section completely … then let's try and discuss how we can merge that with the full thing of signing in.”
 - **The whole Sign-in check as one presentation, in five parts:** 1 your app account, 2 your NHS login, 3 your details, 4 your Activation Link, 5 what you’ll need. The same design as 5.39/5.40, with two new moving examples:
