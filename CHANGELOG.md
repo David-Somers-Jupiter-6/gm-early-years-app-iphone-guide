@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.49 made live – 12 December 2026
+Made live at David's request (“Add the current trial to live”): `index.html` = `releases/…v5.49.html` (the trial until now); `sw.js` CACHE `ey-guide-v5.49`; README. Brings 5.47 and 5.49 live: How to sign in as a presentation (5.47; the six step pages and “Did you get in?” removed, 53 pages) and Your Health Visiting team's dark card that opens the team presentation (5.49). Checked in real Safari on 12 December (iPhone SE, iPhone 11, standard and Pro Max: every page fits).
+
 ## Mock-up 5.55 – 12 December 2026: Your Health Visiting team gets the presentation controls, time to read, and says how to call (mock-up only; trial stays 5.49, live is 5.45)
 From mock-up 5.54. David: “the [Health Visiting] team should have the transport as well, so that you can do previous, next, back, forward. Also the telephone … graphic doesn’t look like it’s center of the graphic … it doesn’t tell you how to make a call, so maybe it needs to say tap below to make a call … people need time to read … not just the tick up at the bottom … Think about the timing. Think about making it professional.” `preview/mockup-5.55.html`.
 - **The transport of Before you sign in** replaces the Back button: where you are (“Part 1 of 3 · Who can help”) with a bar for each part, then **previous part, previous step, play/pause, next step, next part**.
