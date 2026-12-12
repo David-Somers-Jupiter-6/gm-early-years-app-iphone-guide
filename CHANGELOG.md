@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.48 – 12 December 2026: Your Health Visiting team as a presentation (mock-up only; trial stays 5.47, live is 5.45)
+David: “replace the health visitor page so it looks the presentation like the videos … it comes up with the same kind of style and asks questions in the same kind of way.” `preview/mockup-5.48.html`.
+- **A short title** (“Find your team”, about 2 seconds), then **“Which area are you in?”** (Bury, Rochdale, Stockport), then **“Which is your team?”** with the area’s own note (Bury: linked to your GP surgery; Rochdale: one shared number; Stockport: where you live).
+- **The team’s card stays on screen**: the full team name, a big tap-to-call number with its hours, “Say you need help signing in to the GM Early Years App.”, the address with **Open in Maps**, and “You do not need to call them now. Keep their number handy in case the checks find a problem.” (dropped only where it does not fit, card by card). The line under the title says “Keep this number handy”.
+- **Change team / Done** are the same back-or-forward pair as Change answer / Carry on. The bar at the bottom has Back, where you are (3 bars) and Start again.
+- **It remembers the team on the phone**: next time it opens straight on their card; in the team list their team is marked “Your team”. Start again forgets it.
+- Team lists go into two columns when one column does not fit (Stockport’s 12 teams always; Bury on the smallest screens). The embedded map from the page is not in the mock-up; Open in Maps opens Apple Maps.
+- The 23 teams’ names, numbers, hours, addresses and map links are the guide’s own, copied from page hv of 5.47 (`scripts/present548/teams.json`).
+- Checked: every screen at 16 iPhone sizes, including all 23 team cards (432 screens: nothing cut off or running into the heading, buttons at least 44, text at least 16); a real-time tap-through (15 checks). Not yet in real Safari. `scripts/make548.py`; presentation `scripts/present548/`.
+
 ## 5.47 (trial) – 12 December 2026: How to sign in becomes the presentation (live is 5.45)
 David: “add the mock-up 5.46 to the trial”, after my suggestion that How to sign in would open the presentation and the six step pages and “Did you get in?” would be removed.
 - **How to sign in (page 7) keeps exactly the same layout.** “Then, go step by step” and **Begin** now open the How to sign in presentation (mock-up 5.46) full screen, inside the guide, like Before you sign in. It has a close button (✕) at the top right.
