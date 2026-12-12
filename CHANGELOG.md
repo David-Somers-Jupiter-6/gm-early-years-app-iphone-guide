@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.45 (trial) – 12 December 2026: cover
+David: “Yes please” to adding “Before you sign in” to the cover’s list.
+- The cover now lists the four stages: **Before you sign in**, How to sign in, Troubleshooting, Support and contacts (same icon as the Before you sign in title box).
+- To keep everything on the card, the gap above the list is 4 points (was 6) and above “For families in” 2 points (was 6). On the smallest screens (iPhone SE in Safari) the four lines are 26 points apart (were 30) with slightly smaller icons; text stays 17 points. The photo and the top of the cover are unchanged.
+- Checked at all 16 iPhone sizes: the cover fits with nothing hidden and nothing that scrolls; every other page as 5.44 (only the 128 known team-finder warnings). `scripts/make545.py`.
+
 ## 5.44 (trial) – 12 December 2026: Before you sign in
 David: “5.42 is great. Let’s go with your improvement” … then “Yes please” to: put 5.43 into the trial as its own “Before you sign in” section, placed before Signing in, and take the Sign-in check pages out of Troubleshooting.
 - **New page “Before you sign in” (Stage 1)**, between “Find your Health Visiting team” and “How to sign in”. A dark card lists the five checks (The account holder, Your own NHS login, Matching details, Your Activation Link, What you’ll need); tapping it opens the presentation from mock-up 5.43 full screen, inside the guide.
