@@ -2,6 +2,23 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-ups 5.50 and 5.51 – 12 December 2026: two ways for Your Health Visiting team to start as soon as you reach it (mock-ups only; trial stays 5.49, live is 5.45)
+David: “2 mock-ups, one with the clear frosted glass of the design for the whole site, and one with the dark cinema selection, both of which they actually start once you go to the page … the first screen … needs to be how you use it … I like the idea of having it preset to the team … but you need to be able to clear it.” Both are whole copies of the guide made from 5.49, so the page is reached the normal way (Next from “How it works”, Contents, Search or a Support page). Both pages (Before you start and Support and contacts) work the same way.
+- **5.50 – Frosted glass, steps on the page** (`preview/mockup-5.50.html`). The page keeps its title box and bottom buttons; the steps happen in between, in the site’s own light design (and its Dark Mode), with the same movement as the presentations (each step slides in, the question’s words rise, the answers arrive one by one):
+  1. **How it works:** 1 Your area, 2 Your team, then their number and address, and a **Find your team** button.
+  2. **Which area are you in?**  3. **Which is your team?** with the area’s note (two columns when needed; their team is marked “Your team”).
+  4. **The team’s card:** the name, a tap-to-call number with its hours, what to say, the address and Open in Maps, with **Change** and **Clear** at the top. Clear forgets the team and goes back to How it works.
+  - While answering, the page’s **Back** button goes back one question; on How it works it goes to the page before as usual. The hint above the buttons follows the step (“Tap your area”, “Tap your team” …).
+  - Once a team is chosen, both pages open on its card (also after Safari reloads). The first page keeps its note “You do not need to call them now …”; the Support page leaves it out.
+  - On small screens each step tightens slightly, then leaves out its least important lines, so nothing ever scrolls.
+- **5.51 – Dark cinema, straight into the presentation** (`preview/mockup-5.51.html`). Reaching either page opens the presentation full screen straight away (it fades in):
+  - **The first time:** the title (“Find your team”), then **How it works** (the same three rows, joined by a line, and a **Start** button). Then the two questions and the team’s card.
+  - **Once chosen:** it opens straight on the team’s card. The card shows the area’s name and a **Clear** button (forgets the team, back to How it works); the ↺ button in the bottom bar has gone. Change team / Done stay as before.
+  - **Done** carries on with the guide (the page’s Next, or back to where you were after a side trip from a Support page). **✕**, Escape, and **Back** on the first screen go back to the page before (or back to where you were after a side trip).
+  - On the Support page the card leaves out the note and its line under the title says “Call them for help”. On the smallest screens a card first drops the note, then tightens (Clear moves beside the name), then the address.
+  - The page underneath is 5.49’s, for Search and in case the presentation cannot open.
+- Checked (both): every page at 16 iPhone sizes, with both pages tried for all 23 teams (1,568 measurements each, no problems). 5.50: every step on both pages at 16 sizes plus Dark Mode, all 23 team cards (1,008 states: nothing scrolls, the title box and bottom buttons never move, buttons at least 44, no overlaps); a tap-through (18 checks). 5.51: every screen inside the guide at 16 sizes in both pages’ wording, all 23 team cards (896 screens: nothing cut off, the ✕ never covers anything); a tap-through (28 checks: opens by itself, Back/✕/Escape, Done, side trips, Clear, Change, a reload, Search, the other two presentations). Not yet in real Safari. `scripts/make550.py`, `scripts/make551.py`; 5.51’s presentation is `scripts/present551/` (from `present548`).
+
 ## 5.49 (trial) – 12 December 2026: Your Health Visiting team in the new style (live is 5.45)
 David: “getting the health visiting team pages sorted … take the time you need to do a good job. Make it look professional and polished.” (5.48 is the mock-up, so the trial goes from 5.47 to 5.49.)
 - **Both “Your Health Visiting team” pages** (in Before you start, and in Support and contacts) keep their title box and bottom buttons. The two drop-downs, the 23 contact cards and the small maps are replaced by **one dark card**, in the same style as Before you sign in:
