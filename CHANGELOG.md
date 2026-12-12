@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.47 (trial) – 12 December 2026: How to sign in becomes the presentation (live is 5.45)
+David: “add the mock-up 5.46 to the trial”, after my suggestion that How to sign in would open the presentation and the six step pages and “Did you get in?” would be removed.
+- **How to sign in (page 7) keeps exactly the same layout.** “Then, go step by step” and **Begin** now open the How to sign in presentation (mock-up 5.46) full screen, inside the guide, like Before you sign in. It has a close button (✕) at the top right.
+- **Coming back**, the row says **“Carry on step by step – Step 4 of 6: Enter the security code”** (or “See your results – You’re signed in”). It remembers this on the phone, so it still knows after Safari reloads the page, for example after doing a step in Messages. Opening it again shows **Welcome back** with Carry on and Start again.
+- The presentation’s help links (for example “I’ve forgotten my password”) close it and open the guide’s own page; the guide’s Back button returns to How to sign in. **Finish** closes it, back on How to sign in.
+- **The whole sign-in film is unchanged**; its “Go step by step” button now opens the presentation.
+- **Removed:** the six step pages (Steps 1 to 6) and “Did you get in?” (the presentation’s step 6 question asks it). Troubleshooting’s Back now goes to How to sign in. 60 pages → 53; page numbers redone.
+- The videos come from the same `clips/` folder as before (worked out from the guide’s address, so it works on the trial and when live).
+- Inside the guide on the smallest iPhone SE, the opening, Welcome back and results screens use slightly tighter row spacing so the buttons stay on screen.
+- Checked: all pages at 16 iPhone sizes (only the 128 known team-name warnings on the two Health Visiting team pages); the presentation inside the guide at 16 sizes, every moment and reply (736 screens, nothing cut off or overlapping, the close button never covers anything); a tap-through inside the guide (23 checks: both buttons open it, the video plays, close pauses it, the row updates and survives a reload, Welcome back, help link and Back, Finish, Troubleshooting Back, the whole film’s Go step by step, Before you sign in still works, video address when live). `scripts/make547.py`; the presentation is `scripts/present546/`.
+
 ## Guide 5.45 made live – 12 December 2026
 Made live at David's request (“push the trial to live”): `index.html` = `releases/…v5.45.html` (same file as the trial); `sw.js` CACHE `ey-guide-v5.45`; README. Brings 5.04–5.45 live: the guide in 4 stages, with **Before you sign in** (the five checks as a full-screen presentation, 5.44) before How to sign in, and the cover list starting with Before you sign in (5.45). Checked in real Safari on 12 December (iPhone SE, iPhone 11, standard and Pro Max: every changed page fits).
 

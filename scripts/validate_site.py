@@ -21,7 +21,8 @@ checks = {
     'mobile viewport': 'name="viewport"' in html and 'width=device-width' in html,
     'version found on the cover': version is not None,
     'version shown on cover and document control': version is not None and html.count(f'Version {version}') >= 2,
-    'guide pages present (55 or more)': len(pages) >= 55,
+    # 5.47: the six step pages and Did you get in? became the How to sign in presentation (53 pages)
+    'guide pages present (50 or more)': len(pages) >= 50,
     'page ids are unique': len(pages) == len(set(pages)),
     # 5.44: the Sign-in check pages (ts ... tsum) became the "Before you sign in" presentation (bys)
     'cover, contents and the main sections present': {'cover', 'contents', 'how', 'hv', 's3', 's4', 's5', 's6'} <= set(pages) and ({'ts', 'tsum'} <= set(pages) or 'bys' in pages),
