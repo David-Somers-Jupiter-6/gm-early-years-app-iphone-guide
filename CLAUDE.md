@@ -26,6 +26,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | `scripts/makeNNN.py` | Each version is built by a script that edits the previous release (see `make414.py` for the pattern: `rep()` asserts exact counts, `sec()` slices one page by its id) |
 | `scripts/validate_site.py`, `scripts/check_javascript.py` | Checks that run before every deployment |
 | `scripts/check_iphone_sizes.py` | Measures every page at 16 iPhone sizes in Chromium (quick, but not Safari) |
+| `scripts/present544/` | From 5.44: the "Before you sign in" presentation (template + words). `make544.py` puts it inside the guide as JSON (`#bys-doc`) and opens it full screen in a sealed frame from the page `bys`. Test it inside the guide (the frame's address is `about:srcdoc`). |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |

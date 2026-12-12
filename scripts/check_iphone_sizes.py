@@ -39,15 +39,16 @@ async def size_run(b, name, W, H):
     for id in IDS:
         if id in SKIP: continue
         await go(pg, id); await rec(id, '')
-    # Sign-in check question states
-    for q in ['ts1', 'ts1b', 'ts2', 'ts3', 'ts4', 'ts5']:
+    # Sign-in check question states (until 5.43; from 5.44 the checks are the Before you sign in presentation)
+    has_ts = await pg.evaluate("!!document.getElementById('ts1')")
+    for q in (['ts1', 'ts1b', 'ts2', 'ts3', 'ts4', 'ts5'] if has_ts else []):
         await go(pg, q)
         await pg.evaluate("q=>{const l=document.querySelector('#'+q+' .bnav label.nav-next, #'+q+' .bnav .go-wait');l&&l.click()}", q); await pg.wait_for_timeout(200)
         await rec(q, 'Next before answering')
         for k, st in [(0, 'answered Yes'), (1, 'answered No')]:
             await pg.evaluate("([q,k])=>{const r=document.querySelectorAll('#'+q+' input.ans');r[k]&&r[k].click()}", [q, k]); await pg.wait_for_timeout(200)
             await rec(q, st)
-    for nm, which in [('all Yes', [0]*6), ('all No', [1]*6), ('mixed', [0, 1, 0, 1, 0, 1])]:
+    for nm, which in ([('all Yes', [0]*6), ('all No', [1]*6), ('mixed', [0, 1, 0, 1, 0, 1])] if has_ts else []):
         for k, q in enumerate(['ts1', 'ts1b', 'ts2', 'ts3', 'ts4', 'ts5']):
             await go(pg, q); await pg.evaluate("([q,k])=>{document.querySelectorAll('#'+q+' input.ans')[k].click()}", [q, which[k]]); await pg.wait_for_timeout(80)
         await go(pg, 'tsum'); await pg.wait_for_timeout(150); await rec('tsum', nm)

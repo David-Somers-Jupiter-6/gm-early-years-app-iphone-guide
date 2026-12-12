@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.44 (trial) – 12 December 2026: Before you sign in
+David: “5.42 is great. Let’s go with your improvement” … then “Yes please” to: put 5.43 into the trial as its own “Before you sign in” section, placed before Signing in, and take the Sign-in check pages out of Troubleshooting.
+- **New page “Before you sign in” (Stage 1)**, between “Find your Health Visiting team” and “How to sign in”. A dark card lists the five checks (The account holder, Your own NHS login, Matching details, Your Activation Link, What you’ll need); tapping it opens the presentation from mock-up 5.43 full screen, inside the guide.
+  - The presentation has a **Close** button (×, top right). Its Get help links and **Start signing in** open the guide’s own pages; Back on those pages comes back to “Before you sign in”.
+  - Coming back to the page, the card says **Carry on** (Part 3 of 5 · Matching details) or **See your results** (You’re ready to sign in), with **Start again**.
+  - The presentation is kept inside the guide file (no extra download, works offline); it opens in a sealed frame so its styles cannot clash with the guide’s.
+- **The 8 Sign-in check pages are removed** (Sign-in check, its 6 questions and the results). Troubleshooting’s first row now opens “Before you sign in” (“Not sure what is wrong? Do the 5 checks”). “No Activation Link (2)” now says “Go back to Before you sign in”.
+- **Four stages**: 1 Before you sign in, 2 How to sign in, 3 Troubleshooting, 4 Support and contacts – in every title box, on “How this guide works” (the four stages now share one card, numbered like Contents, so the page still fits) and on Contents (rows slightly closer on screens up to 880 points high; on the iPhone SE the small group headings and descriptions are hidden so it fits). The cover is unchanged for now.
+- Page numbers redone: 59 pages (was 66). “Find your Health Visiting team”: “in case the checks find a problem”.
+- Checked: site checks pass (the checker now accepts “Before you sign in” instead of the Sign-in check pages, 55 or more pages); JavaScript; all 16 iPhone sizes for every guide page (only the 128 known Health Visiting team-finder warnings, as before); the presentation inside the guide at all 16 sizes, every scene and reply and all three results screens (896 screens; the Close button never covers anything); tapped through Start, Close, Carry on, a Get help link and Back, Start signing in and Back, See your results, Start again; light and Dark Mode. `scripts/make544.py`; presentation `scripts/present544/`. The old Sign-in check tests (`scripts/tests/*_flows.py`) apply to 5.43 and earlier only.
+
 ## Presentation mock-up 5.43 – 12 December 2026 (mock-up only; trial stays 5.29, live is 5.03)
 David: “5.42 is great. Let’s go with your improvement … When a question is answered, other than suggesting a way to help, two answers are always provided: Change answer, Carry on. Both need arrow icons to enforce that the user has a clear choice? Perhaps the arrow icons could be more prominent, and maybe have more impact?”
 - 5.42 with clearer choices after an answer. The words are the same as 5.42.
