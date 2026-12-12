@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.54 – 12 December 2026: Your Health Visiting team begins at once, explains first, then one question at a time (mock-up only; trial stays 5.49, live is 5.45)
+From mock-up 5.53. David: “when you navigate to the page … automatically start the presentation. So the presentation is the page … it starts by explaining. Just how the other presentations begin … [Before you sign in] comes up with the part 1 account holder, 4 things to know, then does the fancy animation, and then begins … producing the information … you need to select first the area, then your team, and then it will display your team’s information … one step at a time … it needs to start right at the beginning … I’d rather you went through the process of selecting rather than presetting.” `preview/mockup-5.54.html`.
+- **It begins at once, like a part of Before you sign in** (the opening list from 5.53 has gone): **Part 1 – Who can help – 4 things to know**: the title card (cut to black, light sweep, the ring drawing round “1”, the title rising letter by letter, then lifting into the header), then four points typed one by one, each with its icon drawing itself and one highlight:
+  1. Your **Health Visiting team** set up your GM Early Years App account.
+  2. They can update your account and send you a new **Activation Link**.
+  3. Each area has its own teams. First choose **your area, then your team**.
+  4. You will then see their **phone number and address**.
+  Then **Carry on**, whose ring fills (about 4 seconds, as in Before you sign in) before Part 2 begins by itself.
+- **Part 2 – Your area – 3 areas** (blue): title card, then “Which area are you in?”. **Part 3 – Your team** (purple, e.g. “Stockport · 12 teams”): title card, then “Which is your team?” with the area’s note. Then **Ready to call** (green): the team’s card with Change team / Done.
+- **It always starts from the beginning** when the page is reached (from Next, Back, Contents, Search or a Support page). **Nothing is remembered**: no preset team, so no Clear button.
+- The bottom bar says “Part 1 of 3 · Who can help” and so on, as in Before you sign in. Back goes back one part (Part 1 shows all its points at once and waits); on Part 1 it goes to the page before. A tap while the words are typed, or during a title card, gets there sooner.
+- On the smallest screens a card first leaves out the small area label, then the note, then tightens, then the address.
+- Checked: every page at 16 iPhone sizes (1,568 measurements, no problems); every presentation screen inside the guide at 16 sizes in both pages’ wording, including Part 1’s points and all 23 team cards (896 screens: nothing cut off, the ✕ never covers anything, buttons at least 44, text at least 16); a tap-through (33 checks); Reduce Motion (no title cards or typing; the Carry on ring stays). Not yet in real Safari. `scripts/make554.py`; presentation `scripts/present554/`.
+
 ## Mock-up 5.53 – 12 December 2026: Your Health Visiting team in the same cinematic style as Before you sign in (mock-up only; trial stays 5.49, live is 5.45)
 From mock-up 5.52, after David tried it on his iPhone 11: “Please change so the page starts from the first page until it has been set.” “On selection of the page the presentation begins … you will not see the original page.” “The presentation includes an explanation of how it works.” “It needs to include the same cinematic presentation style as the other presentations.” `preview/mockup-5.53.html`.
 - **The opening explains how it works**, laid out like Before you sign in’s opening: “Your Health Visiting team”, the big title “Find your team”, the first line, the three rows (1 Your area, 2 Your team, then their number and address) and **Start**. A ring fills round Start (about 5 seconds) and it moves on by itself; Start goes sooner.
