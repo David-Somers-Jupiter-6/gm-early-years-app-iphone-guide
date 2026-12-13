@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.61 – 13 December 2026: after the welcome, How can we help? (mock-up only; trial is 5.60, live is 5.49)
+From trial 5.60. David: “After the introduction, what do you think about having a page which just says, how can we help? … options … contact details for your health visiting team, help with signing in, troubleshooting, contacts … not … the contents page. It’s more along the lines of, what help do you need?” He agreed to the proposal (“Perfect. Please do.”). `preview/mockup-5.61.html`.
+- The welcome is now **Part 1 Welcome**, **Part 2 A handy tip** and **Part 3 How can we help?** “How it works” (the four stages) is gone; the choices do that job now.
+- **How can we help? / Choose one**: three cards, each with an icon in a coloured circle, a name and one line:
+  - **Help me sign in** (green, marked **Start here**): “We’ll check you’re ready, then show you each step.” → Before you sign in (its presentation starts), then How to sign in.
+  - **Something went wrong** (amber): “Tell us what happened and we’ll find out why.” → Troubleshooting (which starts by offering the five checks).
+  - **Contact someone** (blue): “Your Health Visiting team and other contacts.” → Support and contacts (your Health Visiting team first).
+- The question waits for an answer (nothing moves on by itself; play is greyed). Next (and Next part, even during its title card) goes with Help me sign in; Back goes to the tip; Home goes to the cover.
+- The welcome no longer goes on to Who can help by itself; Contact someone leads there.
+- Coming back to the welcome from a page chosen here opens it at the question, waiting. The How this guide works page opens it at the question; Contents › Before you start opens it from Part 1.
+- Checked: every welcome screen, including the question, at 16 iPhone sizes (96 screens, no problems; the cards’ words 17 px or more); a tap-through of every path from the question (20 checks) and the earlier tap-through (25 checks); Reduce Motion (the cards show at once and it waits); every page at 16 iPhone sizes (1,568 measurements, no problems); site and script checks. Not yet in real Safari. `scripts/make561.py`; presentation `scripts/present561/welcome.html`.
+
 ## 5.60 (trial) – 13 December 2026: mock-up 5.59 put into the trial (live stays 5.49)
 David: “Add the mock up to the trial.” `scripts/make560.py` copies mock-up 5.59 (built 5.56 → 5.57 → 5.58 → 5.59) and only sets the version to 5.60 (also in the welcome and Who can help presentations’ page titles, which still said 5.58) and replaces the three mock-up rows in the revision history with one 5.60 row. What the trial now has (see 5.57–5.59 below):
 - Start the guide leads the way: a welcome presentation (including how to use the controls), then Who can help, then Before you sign in, then How to sign in.
