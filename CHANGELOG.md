@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.64 – 13 December 2026: Help with NHS login is a presentation (mock-up only; trial and live are 5.63)
+From 5.63. David: “Can you have a look at the troubleshooting pages? Can we turn those into presentations as well? Can we start with NHS login?” `preview/mockup-5.64.html`.
+- **Help with NHS login** (the page s4-nhs) is now a presentation in place of its list page and the seven problem pages:
+  - **Part 1 NHS login / 3 things to know**: “You use your **NHS login** to sign in to the GM Early Years App.” · “NHS login is **run by the NHS**. Only NHS login Support can see or change it.” · “Most NHS login problems are **quick to fix**. Let’s find yours.”
+  - **Part 2 What’s happening? / Choose one**: **I can’t sign in** (then: I’ve forgotten my password · My security code hasn’t come · Something else), **Something has changed** (then: I can’t open my email · My mobile number has changed · My name has changed), **I don’t have an NHS login**, **Check my NHS login details** (the existing check steps, for now).
+  - **Part 3 What to do** (its own title card, e.g. “What to do · Forgotten password”): the problem’s own advice, in the same words as its page: a reassuring line (“This is common, and easy to fix.”), the steps, then white tiles to tap: the NHS login help page (opens in Safari), NHS login Support’s contact page, your Health Visiting team. Then **Choose again** (amber) and **Done** (green, back to Troubleshooting).
+- Back goes to the cards before; Next on an answer is Done; Next on the cards (none is marked Start here) is Done. Coming back from a page opened here opens it where you were; reaching it any other way starts from the beginning. Home goes to the cover.
+- The design is 5.62’s, extended (`scripts/present564/choose.html`): a question can have several sets of cards, and a card can open another set or an answer. When a presentation is closed it goes black, so opening it again never shows the old screen.
+- Checked: all 11 screens (Part 1, the three sets of cards, the seven answers) at 16 iPhone sizes (176 screens, no problems; words 17 px or more); a tap-through of every route (24 checks) and of Troubleshooting and Support (23); every page at 16 iPhone sizes (1,568 measurements, no problems); site and script checks. Not yet in real Safari. `scripts/make564.py`.
+
 ## Guide 5.63 made live – 13 December 2026
 Made live at David's request (“Add 5.62 to the trial and live”): `index.html` = `releases/…v5.63.html` (the trial); `sw.js` CACHE `ey-guide-v5.63`; README. Brings 5.56 to 5.63 live: Start the guide opens a welcome presentation (with how to use the controls) that ends with How can we help?; Troubleshooting and Support and contacts ask what you need; Your Health Visiting team as a presentation with the Your team card; Before you sign in starts at once and ends with Watch again and Carry on (which opens How to sign in); Home instead of the cross; three things on the cover. Checked as for 5.63 below. Not yet checked in real Safari (the screenshots run on the trial after this push).
 
