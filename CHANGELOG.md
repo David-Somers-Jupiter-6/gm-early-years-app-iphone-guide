@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Guide 5.63 made live – 13 December 2026
+Made live at David's request (“Add 5.62 to the trial and live”): `index.html` = `releases/…v5.63.html` (the trial); `sw.js` CACHE `ey-guide-v5.63`; README. Brings 5.56 to 5.63 live: Start the guide opens a welcome presentation (with how to use the controls) that ends with How can we help?; Troubleshooting and Support and contacts ask what you need; Your Health Visiting team as a presentation with the Your team card; Before you sign in starts at once and ends with Watch again and Carry on (which opens How to sign in); Home instead of the cross; three things on the cover. Checked as for 5.63 below. Not yet checked in real Safari (the screenshots run on the trial after this push).
+
+## 5.63 (trial) – 13 December 2026: mock-up 5.62 put into the trial
+David: “Add 5.62 to the trial and live.” `scripts/make563.py` copies mock-up 5.62 (built 5.60 → 5.61 → 5.62) and only sets the version to 5.63 (also inside the Welcome, Troubleshooting, Support and contacts and Your Health Visiting team presentations) and replaces the two mock-up rows in the revision history with one 5.63 row. What it brings (see 5.61 and 5.62): a more positive welcome that ends with How can we help? (Help me sign in, Something went wrong, Contact someone); Troubleshooting and Support and contacts as presentations that ask what you need.
+- Checked: every page at 16 iPhone sizes (1,568 measurements, no problems); tap-throughs on the trial (23 + 20 + 25 checks, all pass); site and script checks on the trial and live files.
+
 ## Mock-up 5.62 – 13 December 2026: a more positive welcome; Troubleshooting and Support and contacts are presentations (mock-up only; trial is 5.60, live is 5.49)
 From mock-up 5.61. David: “Perhaps the beginning needs to be a little more positive … ‘You don’t need to work out what’s wrong’ … assumes that you’ve got something wrong … Maybe it just needs to say the first bit, go at your own pace … And then put the handy tip … The troubleshooting page now needs a makeover like the other presentations … something short … a bit more positive. And also support contacts. We need to do that as a presentation now.” `preview/mockup-5.62.html`.
 - **Welcome, Part 1** is three positive points: “This guide will help you **sign in to the GM Early Years App** on your iPhone.” · “We’ll guide you **step by step**, with help whenever you need it.” · “Go **at your own pace**. Tap ⏸ to pause, ‹ to go back or › to go on.” (“You don’t need to work out what’s wrong” and “If anything needs sorting out…” are gone.) Part 2 A handy tip and Part 3 How can we help? are as in 5.61.
