@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.56 (trial) – 12 December 2026: Your Health Visiting team as a presentation, from mock-up 5.55 (live is 5.49)
+David: “add the mockup to the trial.” Mock-up 5.55 is already a whole copy of the guide, so 5.56 is the same as it, with the version set to 5.56 and the five mock-up rows (5.51–5.55) in the revision history replaced by one 5.56 row. What the trial now has, compared with 5.49:
+- **Both Your Health Visiting team pages are a presentation**: reaching either page starts it at once, from the beginning, and the page itself is never seen. Part 1 “Who can help” (4 things to know, typed one by one with time to read each), Part 2 “Your area”, Part 3 “Your team”, then “Ready to call” with the team’s number (tap to call), what to say, the address and Open in Maps. It has Before you sign in’s title cards and controls (previous / next part and step, play / pause). Nothing is remembered between visits.
+- **Contents lists Find your team** (after 4 · Support and contacts); Accessibility and About this guide share one row.
+- Details of each step: mock-ups 5.51–5.55 below. `scripts/make556.py`.
+- Checked: every page at 16 iPhone sizes (1,568 measurements, no problems); every presentation screen inside the guide at 16 sizes in both pages’ wording (896 screens, no problems); a tap-through on the trial (32 checks); site and script checks. Real-Safari pictures of the trial follow from the automatic run.
+
 ## Guide 5.49 made live – 12 December 2026
 Made live at David's request (“Add the current trial to live”): `index.html` = `releases/…v5.49.html` (the trial until now); `sw.js` CACHE `ey-guide-v5.49`; README. Brings 5.47 and 5.49 live: How to sign in as a presentation (5.47; the six step pages and “Did you get in?” removed, 53 pages) and Your Health Visiting team's dark card that opens the team presentation (5.49). Checked in real Safari on 12 December (iPhone SE, iPhone 11, standard and Pro Max: every page fits).
 
