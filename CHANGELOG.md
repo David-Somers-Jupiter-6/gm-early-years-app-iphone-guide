@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.65 – 13 December 2026: Check your NHS login is a step-by-step presentation with the pictures (mock-up only; trial and live are 5.63)
+From mock-up 5.64. David: “Yes please” (to “What should be next: the Check my NHS login details walkthrough, or Help with the App?”; taken as the walkthrough first, which finishes NHS login). `preview/mockup-5.65.html`.
+- **Check your NHS login** (the page step-a, opened by Help with NHS login’s “Check my NHS login details”) is now a presentation in the How to sign in style, in place of its eight step pages:
+  - **Step 1 Open NHS login** (no picture): “Your App account must have the same **given name, surname and NHS number** as your NHS login.” · “Open **settings.login.nhs.uk** in Safari, on your iPhone or any computer.” · “Sign in with the **same email address and password** you use for the GM Early Years App.” A white tile opens settings.login.nhs.uk.
+  - **Steps 2 to 7** (Sign in, Security code, Find the code, Enter the code, Wait a moment, Your details): each step’s **picture of the NHS login screen** on the right (tap it to see it bigger; the presentation pauses while it is open) and its instruction and tip typed on the left, in the same words as its page (the tip with a yellow bar). Step 3 has **Not asked? Step 6**, as its page had.
+  - **How did it go?**: My details match → try again, with a tile that opens the How to sign in presentation · Something is different → your Health Visiting team · I couldn’t sign in → the NHS login Help Centre and NHS login Support. Then Choose again and Done (back to Help with NHS login).
+- The design is 5.64’s, extended (`scripts/present565/choose.html`): a step can have a picture, a link tile and a skip button. The pictures are the step pages’ own, copied in when it is built. The old step pages are still in the file (so it is larger, 4.1 MB); they can be removed when this goes to the trial, as was done for How to sign in.
+- Checked: all 11 screens (7 steps, How did it go?, three answers) and the bigger picture at 16 iPhone sizes (176 screens, no problems; the step picture at least 109 px wide, on the iPhone SE); a tap-through of the walkthrough (19 checks), Help with NHS login (24) and Troubleshooting and Support (23); every page at 16 iPhone sizes (1,568 measurements, no problems); site and script checks. Not yet in real Safari. `scripts/make565.py`.
+
 ## Mock-up 5.64 – 13 December 2026: Help with NHS login is a presentation (mock-up only; trial and live are 5.63)
 From 5.63. David: “Can you have a look at the troubleshooting pages? Can we turn those into presentations as well? Can we start with NHS login?” `preview/mockup-5.64.html`.
 - **Help with NHS login** (the page s4-nhs) is now a presentation in place of its list page and the seven problem pages:

@@ -1,0 +1,285 @@
+{
+ "title": "Check your NHS login",
+ "parts": [
+  {
+   "tk": "Check your NHS login",
+   "title": "Open NHS login",
+   "sub": "Step 1 of 7",
+   "bar": "Step 1 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "pts": [
+    [
+     "idcard",
+     "Your App account must have the same [given name, surname and NHS number] as your NHS login."
+    ],
+    [
+     "web",
+     "Open [settings.login.nhs.uk] in Safari, on your iPhone or any computer."
+    ],
+    [
+     "nhs",
+     "Sign in with the [same email address and password] you use for the GM Early Years App."
+    ]
+   ],
+   "link": {
+    "href": "https://settings.login.nhs.uk/",
+    "t": "Open settings.login.nhs.uk",
+    "d": "Opens the NHS login website"
+   }
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Sign in",
+   "sub": "Step 2 of 7",
+   "bar": "Step 2 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#A68CF6",
+    "166,140,246"
+   ],
+   "bg": 2,
+   "shot": "step-c",
+   "pts": [
+    [
+     "step",
+     "Type the [Email address] and [Password] you use for NHS login, then tap [Continue]."
+    ],
+    [
+     "tip",
+     "Password not accepted? Tap [Forgot password?] on this page."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Security code",
+   "sub": "Step 3 of 7",
+   "bar": "Step 3 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#EE5A92",
+    "238,90,146"
+   ],
+   "bg": 0,
+   "shot": "step-d",
+   "skip": {
+    "to": 5,
+    "t": "Not asked? Step 6"
+   },
+   "pts": [
+    [
+     "step",
+     "If NHS login asks for a security code, it texts a [6-digit code] to the mobile number on your NHS login."
+    ],
+    [
+     "tip",
+     "Not your number? Tap [I cannot log in using my mobile phone] on this page."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Find the code",
+   "sub": "Step 4 of 7",
+   "bar": "Step 4 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3,
+   "shot": "step-e",
+   "pts": [
+    [
+     "step",
+     "You’ll get a [text message] with your 6-digit security code."
+    ],
+    [
+     "tip",
+     "Notification gone? Open the [Messages] app and find the text from NHS login."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Enter the code",
+   "sub": "Step 5 of 7",
+   "bar": "Step 5 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "shot": "step-f",
+   "pts": [
+    [
+     "step",
+     "Type the 6-digit code in the [Security code] box, then tap [Continue]."
+    ],
+    [
+     "tip",
+     "No code after a few minutes? Tap [Not received a security code?] and use the newest code."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Wait a moment",
+   "sub": "Step 6 of 7",
+   "bar": "Step 6 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#A68CF6",
+    "166,140,246"
+   ],
+   "bg": 2,
+   "shot": "step-g",
+   "pts": [
+    [
+     "step",
+     "Please wait a moment while NHS login [checks your details]."
+    ],
+    [
+     "tip",
+     "Page not moving on? After a few minutes, contact [NHS login Support]."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "Your details",
+   "sub": "Step 7 of 7",
+   "bar": "Step 7 of 7",
+   "carry": "Carry on",
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3,
+   "shot": "step-h",
+   "pts": [
+    [
+     "step",
+     "The page called [Your NHS account] shows your name, date of birth and NHS number."
+    ],
+    [
+     "tip",
+     "Your App account must have the same [given name, surname and NHS number]."
+    ]
+   ]
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "How did it go?",
+   "sub": "Choose one",
+   "bar": "Your details",
+   "ask": true,
+   "pts": [],
+   "acc": [
+    "#FFB547",
+    "255,181,71"
+   ],
+   "bg": 4,
+   "ri": "what",
+   "qs": {
+    "main": {
+     "sub": "Choose one",
+     "opts": [
+      {
+       "a": "same",
+       "ic": "quick",
+       "c": "#36C891",
+       "t": "My details match",
+       "d": "They’re the same as my App account."
+      },
+      {
+       "a": "differ",
+       "ic": "swap",
+       "c": "#FFB547",
+       "t": "Something is different",
+       "d": "My name or NHS number doesn’t match."
+      },
+      {
+       "a": "cannot",
+       "ic": "lock",
+       "c": "#4FA6F2",
+       "t": "I couldn’t sign in",
+       "d": "NHS login didn’t let me in."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tk": "Check your NHS login",
+   "title": "What to do",
+   "sub": "",
+   "bar": "What to do",
+   "ans": true,
+   "pts": [],
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3,
+   "ri": "quick"
+  }
+ ],
+ "answers": {
+  "same": {
+   "sub": "Your details match",
+   "ok": "Your NHS login works, and your details match.",
+   "steps": [
+    "Try signing in to the GM Early Years App again."
+   ],
+   "tiles": [
+    {
+     "go": "hsi",
+     "ic": "signin",
+     "t": "How to sign in",
+     "d": "Six short steps, with videos"
+    }
+   ]
+  },
+  "differ": {
+   "sub": "Details are different",
+   "ok": "This can be put right.",
+   "steps": [
+    "Contact your Health Visiting team.",
+    "They can update your App account to match your NHS login."
+   ],
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "cannot": {
+   "sub": "Couldn’t sign in",
+   "ok": "This is common, and it can be fixed.",
+   "steps": [
+    "Use the NHS login Help Centre.",
+    "If you still can’t sign in, contact NHS login Support."
+   ],
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk",
+     "t": "NHS login Help Centre"
+    },
+    {
+     "go": "s5-2",
+     "t": "NHS login Support",
+     "d": "How to contact them"
+    }
+   ]
+  }
+ }
+}
