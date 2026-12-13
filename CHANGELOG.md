@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.70 – 13 December 2026: every presentation heading 20 px, in sentence case, on one line; Enter credentials (mock-up only; trial and live are 5.63)
+From mock-up 5.69. David, with screenshots from his iPhone 11 (How can we help? on two lines, the line under it running through CHOOSE ONE): “Reviewing all titles”, then “Should all titles be a single line or two?” (he chose one line, in sentence case, with shorter headings for the long ones), then “Instead of enter email and password, change that to enter credentials. Check whether it’s referred to anywhere else and update there also.”
+- **Every heading in all nine presentations is 20 px, in sentence case, on one line** (it was capitals, sized per presentation from 19 to 27 px). The one exception is “Support and contacts”, which takes two lines on iPhones 375 and 390 px wide.
+- **The heading’s room is the same on every screen of a presentation** (as tall as its tallest heading), so the line under it never moves and never runs through the heading again. The choosing screens now start 90 px down on the iPhone 11 (was 96).
+- **Shorter headings**, the full names staying in the step lists and progress labels: How to sign in: Activation Link, NHS login, Security code, App code; Before you sign in: Activation Link, Your NHS login.
+- **“Enter credentials”** is now the name of How to sign in’s step 3 and Check your NHS login’s step 2 everywhere they are named: the How to sign in presentation, the How to sign in page’s step data and list, the whole-sign-in video, the step page’s title and its picture label. Sentences that say what to type (“your NHS login email address and password”) are unchanged, so “credentials” is explained.
+- The heading’s tiny extra letter spacing has gone, and its gap to the Contents button is 8 px (was 14), so “What’s happening?” fits on one line on every iPhone.
+- Built by `scripts/make570.py` from 5.69; designs `scripts/present570/choose.html` and `team.html`; Before you sign in and How to sign in changed in place.
+- Checked: a new heading check (every heading on every screen of all nine presentations at 16 iPhone sizes, 944 screens: 20 px, sentence case, one line, clear of the line under it and the Contents button, the line in the same place on every screen; no problems); every screen of the six choosing presentations (544) and of Who can help (896) at 16 sizes, no problems; the bar tap-through (30/30) and Settings (26/26); `check_iphone_sizes` (1584 checks), `check_javascript`, `validate_site` (25/25). Not yet seen in real Safari.
+
 ## Mock-up 5.69 – 13 December 2026: one bar on every screen of seven presentations (mock-up only; trial and live are 5.63)
 From mock-up 5.68. The navigation review (“Moving round the guide: a navigation review”, 13 December 2026) recommended one bar on every screen; David: “Yes, please.”
 - **One bar: Back · Pause or Contents · Next** on every screen of the welcome, Troubleshooting, Support and contacts, Help with NHS login, Check your NHS login, GM Early Years App Support and Who can help. The five media symbols have gone. The middle button is **Pause** (then Play) while something plays, and **Contents** on choosing screens.
