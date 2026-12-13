@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.71 – 13 December 2026: clearer icons (mock-up only; trial and live are 5.63)
+From mock-up 5.70. David: “Review all icons so that they are clear.” All 50 icons in the nine presentations were drawn beside the words they go with (the shared design’s 32, Who can help’s 4, Before you sign in’s 14). 44 are standard signs that match their words (padlock, envelope, globe, warning triangle, headset, map pin, key, signal bars…) and are unchanged. Six were not clear:
+- **The pause symbol inside the welcome’s words** (“Tap ⏸ to pause”) was invisible in the Professional look (a dark outline over its white bars): now white on the teal-blue circle, like the Pause button.
+- **Go at your own pace** (welcome): a pause sign in a rounded box, which read as a battery or a switch → a pause sign in a circle.
+- **App** (Help with the App, GM Early Years App Support): a phone, the same as “My mobile number has changed” → four app tiles, the usual sign for an app.
+- **Let’s sort it out** (Troubleshooting’s heading ring): crossed tools that read as tweezers → one spanner.
+- **Contact someone** (welcome): a person with sound waves, which read as “speaking” → a phone handset.
+- **Other formats** (large print, easy read, other languages): a page with a magnifying glass, which read as “search” → the text-size sign (a large and a small A).
+- Built by `scripts/make571.py` from 5.70; designs `scripts/present571/` (icons in `choose.html`; the pause symbol’s style in `pro.css`).
+- Checked: the new icons in both looks at iPhone 11 size, and close up; the welcome, Troubleshooting and Support screens at 16 iPhone sizes (128 screens, no problems); the bar tap-through (30/30) and Settings (26/26); `check_iphone_sizes` (1584 checks), `check_javascript`, `validate_site` (25/25). Not yet seen in real Safari.
+
 ## Mock-up 5.70 – 13 December 2026: every presentation heading 20 px, in sentence case, on one line; Enter credentials (mock-up only; trial and live are 5.63)
 From mock-up 5.69. David, with screenshots from his iPhone 11 (How can we help? on two lines, the line under it running through CHOOSE ONE): “Reviewing all titles”, then “Should all titles be a single line or two?” (he chose one line, in sentence case, with shorter headings for the long ones), then “Instead of enter email and password, change that to enter credentials. Check whether it’s referred to anywhere else and update there also.”
 - **Every heading in all nine presentations is 20 px, in sentence case, on one line** (it was capitals, sized per presentation from 19 to 27 px). The one exception is “Support and contacts”, which takes two lines on iPhones 375 and 390 px wide.
