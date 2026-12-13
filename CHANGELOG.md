@@ -2,6 +2,56 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.81 – 13 December 2026: Find your team only inside Support Contacts (mock-up only; trial and live are 5.63)
+From mock-up 5.80. David: “find your team. That should be part of support contacts, not a separate find your team thing, or at least not for now.”
+- The start of the guide no longer stops at Your Health Visiting team: the welcome and How this guide works go straight on to Before you sign in, whose Back goes to How this guide works.
+- Contents: the separate Find your team row has gone; Before you start now says “Introduction and how this guide works”. Your Health Visiting team stays in Support Contacts.
+- Every other way in goes to Support Contacts’ Your Health Visiting team: Before you sign in’s two “Find your Health Visiting team” links, the “If your details differ” button, Search’s shortcut, and the old page’s address (`#hv`).
+- The page counter now runs 1 to 51 (was 52). The old page stays in the file, out of the way, so it can come back.
+- Built by `scripts/make581.py` from 5.80.
+
+## Mock-up 5.80 – 13 December 2026: “Account sign in” instead of “Welcome back” (mock-up only; trial and live are 5.63)
+From mock-up 5.79. David: “I don’t know whether it should say welcome back … maybe it should be … account sign in … Let’s put something professional.”
+- How to sign in, when you come back to it part-way: the heading is **Account sign in** under “GM Early Years App”; the line under it (“You got to Step 3: Enter credentials.”) and Carry on / Start again are unchanged. The label above the bar says “6 steps · How to sign in”, as on a first visit.
+- On the same screen, **Start again** is now on the left and **Carry on** on the right (the way forward on the right, as on the results screens; it was the other way round).
+- Built by `scripts/make580.py` from 5.79.
+
+## Mock-up 5.79 – 13 December 2026: results screens always have a way forward, on the right (mock-up only; trial and live are 5.63)
+From mock-up 5.78. David: “finish is on the left hand side, which is wrong … finish should be on the right … if I select finish, it then goes to the how to sign in page … that doesn’t make any sense … you’re blocked from going forward.”
+- Before you sign in and How to sign in: the results screen always shows **Watch again** (left) and the **way forward** (right, green), whatever the results. Before, a skipped quick check or a problem left only Watch again.
+- How to sign in: **Finish** goes to the front of the guide (it went back to the How to sign in page). When a step did not work it says **Get help** and goes to Troubleshooting. Watch again has its word (it was a replay sign only).
+- Built by `scripts/make579.py` from 5.78.
+
+## Mock-up 5.78 – 13 December 2026: Before you sign in and How to sign in on the one bar (mock-up only; trial and live are 5.63)
+From mock-up 5.77. The navigation review’s one bar (agreed by David), with 5.77’s Next and Back.
+- **Back · Pause (or Contents) · Next**; the five media controls have gone. Pause while something plays; Contents on the opening, the quick checks and the results.
+- **Next goes to the next important moment:** Before you sign in: each point typed and highlighted, then all the points highlighted together, then the example finished, then each quick check. How to sign in: each task of the step’s video typed and highlighted (the video moves to that moment), the end of the video, then each quick check. After the part’s last one, the start of the next part.
+- **A quick check left unanswered never stops Next.** Next on the results goes forward.
+- **Back** goes to the moment before the one being read; before the part’s first, the start of the part before; then the opening; then the page you came from.
+- Next fills from the left while it counts down to moving on by itself, as in the other seven.
+- Built by `scripts/make578.py` from 5.77 (both changed in place).
+
+## Mock-up 5.77 – 13 December 2026: Next and Back go from one important point to the next (mock-up only; trial and live are 5.63)
+From mock-up 5.76. David: “back and next take you to the next section rather than the next important point … I want next to actually go to that bit where it’s just highlighted … if you start a section, it should go to the start of a section.”
+- In the seven shared-design presentations (welcome, Troubleshooting, Support Contacts, Help with NHS login, Check your NHS login, GM Early Years App Support, Who can help): **Next** goes to the next point fully typed with its key words highlighted (the one before dims), then to all the points highlighted together (where the countdown on Next starts), then to the next part. Next during a title card goes straight to the first point.
+- **Back** goes to the point before the one being read (while the next point is appearing, to the one just finished); before the first point, to the **start** of the part before (its title card), never where it was left.
+- Pause still works at any moment. Questions and answers are unchanged.
+- Built by `scripts/make577.py` from 5.76; designs `scripts/present577/`.
+
+## Mock-up 5.76 – 13 December 2026: the Contents button is the hamburger sign only; larger headings (mock-up only; trial and live are 5.63)
+From mock-up 5.75. David: “the contents shortcut that’s in the title bar … making that just a hamburger … only large enough so that you can actually get the large titles. How large could we get?”
+- The top-right Contents button in all nine presentations is the **hamburger sign only**, 44 px square (the smallest comfortable size to tap) with a 24 px sign (was 64 px wide with the word). Before you sign in and How to sign in get it in place of Home.
+- Headings get 20 px more room, so every heading is larger and still one size on a given iPhone: **about 20 px at 375 wide** (was 18.4), 21.3 at 390, 22.6 at 414, and 24 px (the most) at 430 and 440.
+- The seven shared-design presentations carry the guide’s version in their own title again (they said 5.73).
+- Built by `scripts/make576.py` from 5.75; designs `scripts/present576/`.
+
+## Mock-up 5.75 – 13 December 2026: Account holder (mock-up only; trial and live are 5.63)
+From mock-up 5.74. David: “Set as account holder.”
+- Before you sign in, Part 1: the heading is ACCOUNT HOLDER (it was THE ACCOUNT HOLDER); the progress line and the list of five checks keep the full name, as with the headings shortened in 5.70.
+- THE ACCOUNT HOLDER set every heading’s size; the widest is now WHAT’S HAPPENING?, so every heading is about 7% larger (18.4 px at 375 wide, was 17.2).
+- Fix: the size is now worked out letter by letter, as headings are drawn, so the widest heading stays on one line.
+- Built by `scripts/make575.py` from 5.74; designs `scripts/present575/`.
+
 ## Mock-up 5.74 – 13 December 2026: the Matching details example shows different details first (mock-up only; trial and live are 5.63)
 From mock-up 5.73. David, with a screenshot of Before you sign in, Part 3 Matching details: “For match details, the first example should be when the details do not match, then when they do.”
 - **The example now starts with details that do not match.** The rows are checked one by one: name, NHS number and email get a tick; the mobile number in the GM Early Years App is different (in orange), so that row gets a cross on both sides and stays outlined. The sign between the two sets becomes “≠” and “One thing different? You can’t sign in.” appears.
