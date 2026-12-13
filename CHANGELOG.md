@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.60 (trial) – 13 December 2026: mock-up 5.59 put into the trial (live stays 5.49)
+David: “Add the mock up to the trial.” `scripts/make560.py` copies mock-up 5.59 (built 5.56 → 5.57 → 5.58 → 5.59) and only sets the version to 5.60 (also in the welcome and Who can help presentations’ page titles, which still said 5.58) and replaces the three mock-up rows in the revision history with one 5.60 row. What the trial now has (see 5.57–5.59 below):
+- Start the guide leads the way: a welcome presentation (including how to use the controls), then Who can help, then Before you sign in, then How to sign in.
+- The cover lists three things; the Your team card has call and address tiles, Change team in amber and Done in green; Next never stops; every presentation has Home instead of the cross.
+- Before you sign in ends with Watch again on the left and Carry on on the right, which opens the How to sign in presentation.
+- Checked: every page at 16 iPhone sizes (1,568 measurements, no problems); the 25-check tap-through on the trial; site and script checks. The real-Safari screenshots run starts by itself after this push.
+
 ## Mock-up 5.59 – 13 December 2026: Before you sign in ends with Watch again on the left and Carry on on the right, which opens the How to sign in presentation (mock-up only; trial stays 5.56, live is 5.49)
 From mock-up 5.58. David: “The carry on button doesn’t take you to the sign in presentation. Instead it takes you to the sign in launch page. Can it take you to the sign in presentation instead? Also, the final stage there it says continue, but it’s on the left hand side. It needs to be on the right hand side, and … the restart option button needs to be on the left hand side. It’s just an icon at the moment. It needs to be text that you can understand.” `preview/mockup-5.59.html`.
 - Before you sign in’s last screen (“You’re ready to sign in”): **Watch again** (its icon, now with words) is on the left; the green button is on the right and fills the rest of the row.
