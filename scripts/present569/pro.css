@@ -1,0 +1,99 @@
+/* ===== Mock-up 5.68: the Professional skin for every presentation (Settings > Look > Professional).
+   Light, like the guide's own pages: the guide's "ice" background, navy text, white cards and the guide's teal-blue buttons.
+   Colours and shadows only: nothing here changes a size or a position, so every screen fits exactly as in Dark cinema.
+   Everything is scoped to html[data-skin="pro"], which the guide sets on the presentation before it loads (and on a change). ===== */
+html[data-skin="pro"]{--bg:#EEF5FA;--ink:#0F2A3D;--mute:#4F6170;--teal:#0F6670;color-scheme:light}
+html[data-skin="pro"] body{background:#EEF5FA;color:#0F2A3D}
+
+/* the stage: the guide's ice background, with the parts' coloured light kept soft */
+html[data-skin="pro"] #bg{background:radial-gradient(circle at 8% 18%,rgba(150,212,236,.55),transparent 42%),radial-gradient(circle at 96% 46%,rgba(246,196,214,.42),transparent 38%),radial-gradient(circle at 18% 96%,rgba(176,224,242,.7),transparent 46%),linear-gradient(175deg,#E6F3FA 0%,#F5FAFD 55%,#EAF4FA 100%)}
+html[data-skin="pro"] #bg .g0{background:radial-gradient(closest-side,rgba(214,46,108,.13),rgba(214,46,108,0))}
+html[data-skin="pro"] #bg .g1{background:radial-gradient(closest-side,rgba(20,110,214,.12),rgba(20,110,214,0))}
+html[data-skin="pro"] #bg .g2{background:radial-gradient(closest-side,rgba(110,80,210,.12),rgba(110,80,210,0))}
+html[data-skin="pro"] #bg .g3{background:radial-gradient(closest-side,rgba(25,150,100,.11),rgba(25,150,100,0))}
+html[data-skin="pro"] #bg .gb{background:radial-gradient(closest-side,rgba(43,154,166,.12),rgba(43,154,166,0))}
+html[data-skin="pro"] #bg .g4{background:radial-gradient(closest-side,rgba(220,140,30,.13),rgba(220,140,30,0))}
+html[data-skin="pro"] #bg::before{background:none}
+html[data-skin="pro"] #sw{display:none}
+html[data-skin="pro"] #blk{background:#EEF5FA}
+
+/* headings, rings and words */
+html[data-skin="pro"] .tx,html[data-skin="pro"] .qr-p,html[data-skin="pro"] .qr ol,html[data-skin="pro"] .ag-p,html[data-skin="pro"] .say,
+html[data-skin="pro"] .hq-lead,html[data-skin="pro"] .an-st li,html[data-skin="pro"] .tap{color:#1B2B36}
+html[data-skin="pro"] .qh{color:#2D5161}
+html[data-skin="pro"] .pt.tip .tx,html[data-skin="pro"] .ad,html[data-skin="pro"] .cnote{color:#3D4D59}
+html[data-skin="pro"] .hq-lead b,html[data-skin="pro"] .an-ok,html[data-skin="pro"] .rn,html[data-skin="pro"] .rg b,html[data-skin="pro"] .tn b,
+html[data-skin="pro"] .pg-t,html[data-skin="pro"] #pg .t,html[data-skin="pro"] .cmp .eq{color:#0F2A3D}
+html[data-skin="pro"] .rn svg{stroke:#0F2A3D}
+html[data-skin="pro"] .rg-t{fill:rgba(var(--a-rgb),.13);stroke:rgba(15,42,61,.08)}
+html[data-skin="pro"] .sep{background:linear-gradient(90deg,rgba(var(--a-rgb),.95),rgba(15,42,61,.12) 55%,rgba(15,42,61,0))}
+html[data-skin="pro"] .ic{background:rgb(var(--a-rgb));box-shadow:0 4px 12px rgba(var(--a-rgb),.32);color:#0B1824}
+html[data-skin="pro"] .an-w{color:#6B4400}
+/* the small line under each heading and the small labels: the guide's own deep pink (the highlight yellow is too pale on light) */
+html[data-skin="pro"] .hs,html[data-skin="pro"] .qk,html[data-skin="pro"] .an-k{color:#A3124F}
+html[data-skin="pro"] .ph-z{color:#0E6185}
+html[data-skin="pro"] .ph-b{box-shadow:0 0 0 2px rgba(15,42,61,.16),0 12px 28px rgba(15,42,61,.18)}
+
+/* the buttons' own symbols inside the words: as the light controls below */
+html[data-skin="pro"] .ty i.chip{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(15,42,61,.35)}
+html[data-skin="pro"] .ty i.chip svg{stroke:#0F2A3D}
+html[data-skin="pro"] .ty i.chip[data-k="pause"]{background:#0E6185}
+html[data-skin="pro"] .ty i.chip[data-k="pause"] svg{fill:#fff}
+
+/* cards, options and tiles: white, as the guide's own cards */
+html[data-skin="pro"] .hc,html[data-skin="pro"] .op,html[data-skin="pro"] .qr-c,html[data-skin="pro"] .ag-i{background:#fff;color:#0F2A3D;box-shadow:0 4px 14px rgba(15,42,61,.09),inset 0 0 0 1px rgba(15,42,61,.11)}
+html[data-skin="pro"] .hc:active,html[data-skin="pro"] .op:active{background:#EEF4F8}
+html[data-skin="pro"] .hc-t small{color:#3D4D59}
+html[data-skin="pro"] .hc-a{background:#E7F1F6;color:#0E6185}
+html[data-skin="pro"] .hc.rec{background:#E6F5EC;box-shadow:0 4px 14px rgba(15,42,61,.09),inset 0 0 0 2px #2FA877}
+html[data-skin="pro"] .hc.rec .hc-a{background:#36C891;color:#04231A}
+html[data-skin="pro"] .hc.sel{background:#EAF2FB;box-shadow:inset 0 0 0 2.5px #0E6185}
+html[data-skin="pro"] .op-i{box-shadow:inset 0 0 0 2px rgba(15,42,61,.35)}
+html[data-skin="pro"] .op.sel,html[data-skin="pro"] .op.sel[data-k="ok"]{background:#E6F5EC}
+html[data-skin="pro"] .op.sel:not([data-k="ok"]){background:#FFF6DB}
+html[data-skin="pro"] .op.rp{color:#1B2B36}
+html[data-skin="pro"] .op.rp .op-i{background:rgba(15,42,61,.08)}
+html[data-skin="pro"] .op.rp .op-i svg{stroke:#0F2A3D}
+html[data-skin="pro"] .qr.ok .qr-c{background:#E6F5EC;box-shadow:inset 0 0 0 1.5px rgba(30,122,70,.55)}
+html[data-skin="pro"] .qr.wn .qr-c{background:#FFF6DB;box-shadow:inset 0 0 0 1.5px rgba(160,105,0,.5)}
+html[data-skin="pro"] .qr.in .qr-c{background:#E7F4F6;box-shadow:inset 0 0 0 1.5px rgba(15,102,112,.5)}
+html[data-skin="pro"] .tile,html[data-skin="pro"] .call,html[data-skin="pro"] .cmp .cb{background:#fff;box-shadow:0 6px 18px rgba(15,42,61,.12),inset 0 0 0 1px rgba(15,42,61,.09)}
+html[data-skin="pro"] .tile:active{background:#EEF4F8}
+html[data-skin="pro"] .tile .go,html[data-skin="pro"] .call .go{background:#E7F1F6}
+html[data-skin="pro"] .tile .go svg{stroke:#0E6185}
+html[data-skin="pro"] .an-st li::before{background:#E7F1F6;color:#0E6185}
+html[data-skin="pro"] .cd{background:#fff;box-shadow:0 8px 24px rgba(15,42,61,.10),inset 0 0 0 1px rgba(15,42,61,.09)}
+html[data-skin="pro"] .clr{background:#fff;color:#0E6185;box-shadow:inset 0 0 0 1.5px rgba(14,97,133,.32)}
+html[data-skin="pro"] .clr:active{background:#EEF4F8}
+html[data-skin="pro"] .maps{background:#fff;box-shadow:inset 0 0 0 1.5px rgba(15,42,61,.18)}
+html[data-skin="pro"] .cnote{border-top-color:rgba(15,42,61,.12)}
+html[data-skin="pro"] .msg .ph{background:linear-gradient(180deg,#fff,#F3F8FB);box-shadow:inset 0 0 0 1px rgba(15,42,61,.12),0 12px 30px rgba(15,42,61,.14)}
+html[data-skin="pro"] .msg .ph-h{border-bottom-color:rgba(15,42,61,.1)}
+html[data-skin="pro"] .pill.ans{background:#fff;color:#0F2A3D;box-shadow:inset 0 0 0 1.5px rgba(15,42,61,.25)}
+html[data-skin="pro"] .phn{box-shadow:0 0 0 3px #1B2A37,0 0 0 4.5px rgba(15,42,61,.12),0 16px 36px rgba(15,42,61,.22)}
+html[data-skin="pro"] .vpl{box-shadow:0 8px 24px rgba(15,42,61,.25)}
+
+/* buttons: the guide's teal-blue for the main one, white with a teal-blue edge for the others; green and amber stay */
+html[data-skin="pro"] .bt.pri,html[data-skin="pro"] #nv .nx,html[data-skin="pro"] #ctl #bpl{background:linear-gradient(180deg,#1A86AB,#0E6185);color:#fff;box-shadow:0 4px 14px rgba(14,97,133,.32)}
+html[data-skin="pro"] .bt.pri .ab{background:#fff;color:#0E6185}
+html[data-skin="pro"] .bt.sec,html[data-skin="pro"] .bt.sec.mv{background:#fff;color:#0E6185;box-shadow:inset 0 0 0 2px rgba(14,97,133,.35)}
+html[data-skin="pro"] .bt.sec .ab{background:#0E6185;color:#fff;box-shadow:none}
+html[data-skin="pro"] .bt.pri.grn,html[data-skin="pro"] #nv .nx.dn{background:#36C891;color:#04231A;box-shadow:0 4px 14px rgba(30,122,70,.28)}
+html[data-skin="pro"] .bt.pri.grn .ab{background:#04231A;color:#36C891}
+html[data-skin="pro"] .bt.amb{background:#FFB547;color:#2A1A00;box-shadow:0 4px 14px rgba(160,105,0,.22)}
+html[data-skin="pro"] .bt.amb .ab{background:#2A1A00;color:#FFB547}
+html[data-skin="pro"] .go{background:#fff;color:#0E6185;box-shadow:0 6px 18px rgba(15,42,61,.13),inset 0 0 0 1px rgba(15,42,61,.10)}
+html[data-skin="pro"] .go.sign{background:#36C891;color:#06160E;box-shadow:0 6px 18px rgba(30,122,70,.25)}
+html[data-skin="pro"] .go.ri,html[data-skin="pro"] .go.anew{background:#fff;color:#0E6185;box-shadow:inset 0 0 0 1.5px rgba(14,97,133,.35)}
+
+/* the controls and the bar at the bottom */
+html[data-skin="pro"] #pg .bars i,html[data-skin="pro"] .pg-b{background:rgba(15,42,61,.12)}
+html[data-skin="pro"] #ctl button{color:#0F2A3D}
+html[data-skin="pro"] #ctl button:active{background:rgba(15,42,61,.08)}
+html[data-skin="pro"] #ctl #bpl:active{background:#0E6185}
+html[data-skin="pro"] #nv .bk{background:#fff;color:#0E6185;box-shadow:0 2px 8px rgba(15,42,61,.10),inset 0 0 0 1.5px rgba(14,97,133,.32)}
+html[data-skin="pro"] #nv .nvc{color:#0E6185}
+html.embed[data-skin="pro"] #bx{background:#fff;color:#0E6185;box-shadow:0 2px 8px rgba(15,42,61,.12),inset 0 0 0 1px rgba(15,42,61,.10)}
+html.embed[data-skin="pro"] #bx:active{background:#EEF4F8}
+/* from 5.69: Next's countdown fill on the teal-blue button */
+html[data-skin="pro"] #nv .nx .nf{background:rgba(255,255,255,.32)}

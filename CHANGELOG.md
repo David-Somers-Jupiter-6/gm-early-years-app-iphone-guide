@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.69 – 13 December 2026: one bar on every screen of seven presentations (mock-up only; trial and live are 5.63)
+From mock-up 5.68. The navigation review (“Moving round the guide: a navigation review”, 13 December 2026) recommended one bar on every screen; David: “Yes, please.”
+- **One bar: Back · Pause or Contents · Next** on every screen of the welcome, Troubleshooting, Support and contacts, Help with NHS login, Check your NHS login, GM Early Years App Support and Who can help. The five media symbols have gone. The middle button is **Pause** (then Play) while something plays, and **Contents** on choosing screens.
+- **Back always goes back one screen**, and on a presentation’s first screen it goes to the page you came from (the guide’s own Back when there is none). **Next always goes on one screen at once**, even while the points are typing; after the last screen it goes to the guide’s next page. Neither is ever switched off.
+- **Moving on by itself stays:** Next fills from the left as a screen counts down (it was the ring on Carry on), and Pause stops it. The Carry on buttons inside the screens have gone; Check your NHS login keeps its Skip button.
+- **Contents is at the top right** of each of the seven, in place of Home (64 px wide, so the word fits).
+- **Choice cards and answers start on one fixed line**, 96 px down on the iPhone 11 in every presentation, and fade in at once (they were centred and rose in one by one). In Who can help, on iPhones under 600 px tall, the longest team list keeps its own line, at most 2 px lower.
+- The welcome’s lesson (“Tap pause to pause, back to go back or next to go on”) now lights the new buttons, and its symbols are the new arrows.
+- Before you sign in and How to sign in are unchanged here (mock-up 5.70).
+- Built by `scripts/make569.py` from 5.68; designs `scripts/present569/choose.html` and `team.html`; the Professional look is added again from `scripts/present569/pro.css`.
+- Checked: a tap-through of the new bar (30 checks: Back, Pause, Next and Contents in all seven, the countdown, Next mid-typing, the first-screen Backs, the fixed line); Settings and the looks (26 checks); the 5.67 tap-through (35 of 41; the six that fail expect the old media controls); every screen of the six choosing presentations at 16 iPhone sizes (544 screens) and of Who can help (896 screens), no problems; `check_iphone_sizes` (1584 checks), `check_javascript` and `validate_site` (25/25). Not yet seen in real Safari.
+
 ## Mock-up 5.68 – 13 December 2026: a Settings page with two looks, Dark cinema and Professional (mock-up only; trial and live are 5.63)
 From mock-up 5.67. David: “how difficult would it be to have a settings page where we could display different types of skins … load one skin rather than all of them? … This dark cinema skin, I do like it … we also need to use a professional skin and a branded skin … it’d be great to have a settings page anyway. And we’d get there from the contents page.” Then, to a Settings page with Dark cinema and Professional: “Yes please”.
 - **Settings page** (outside the numbered pages, like Search), reached from a **gear button** in Contents’ title box, beside Search (Contents has no room for another row on the smaller iPhones). **Look**: “Choose how the step-by-step screens look.” Dark cinema (Dark, with soft coloured light) or Professional (Light, with white cards), each with a small picture of the look and a tick on the chosen one. “Your choice is kept on this iPhone.” Back goes back to where you came from; Done goes to Contents.
