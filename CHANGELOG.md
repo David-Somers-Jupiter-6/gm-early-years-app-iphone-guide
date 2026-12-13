@@ -2,6 +2,29 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Mock-up 5.74 – 13 December 2026: the Matching details example shows different details first (mock-up only; trial and live are 5.63)
+From mock-up 5.73. David, with a screenshot of Before you sign in, Part 3 Matching details: “For match details, the first example should be when the details do not match, then when they do.”
+- **The example now starts with details that do not match.** The rows are checked one by one: name, NHS number and email get a tick; the mobile number in the GM Early Years App is different (in orange), so that row gets a cross on both sides and stays outlined. The sign between the two sets becomes “≠” and “One thing different? You can’t sign in.” appears.
+- **Then the App’s mobile number changes to match NHS login:** the crosses turn to ticks, the outline turns green, the sign becomes a green “=”, and the note becomes “Same in both: you can sign in.” The example ends there.
+- Same timings, words and layout; only the order is reversed. What a screen reader hears follows the new order.
+- Built by `scripts/make574.py` from 5.73 (Before you sign in changed in place).
+- Checked: pictures of the example at six moments, in the Professional look; the heading check at 16 iPhone sizes (944 screens: capitals, the same size in every presentation on a phone, every heading on one line now that Support Contacts fits, no problems); every screen of the six choosing presentations (544) and of Who can help (896) at 16 sizes, no problems; the bar tap-through (30/30) and Settings (26/26); `check_iphone_sizes` (1584 checks), `check_javascript`, `validate_site` (25/25). Not yet seen in real Safari.
+
+## Mock-up 5.73 – 13 December 2026: Support Contacts (mock-up only; trial and live are 5.63)
+From mock-up 5.72. David: “Support and contacts should be Support Contacts.”
+- **“Support Contacts” everywhere it is named:** the cover’s list, Contents (4 · Support Contacts), the page’s title box and stage line, the Support presentation’s heading and page title, GM Early Years App Support’s title card and bar label, and the name a screen reader hears when the presentation opens. Earlier rows in the revision history keep the old name, as they describe what happened then.
+- In capitals, SUPPORT CONTACTS is narrower than THE ACCOUNT HOLDER, so it is now on one line on every iPhone (the old name took two lines on the smaller ones), and no heading changes size.
+- Built by `scripts/make573.py` from 5.72; designs `scripts/present573/` (the words files now live here, copied from present567).
+- Checked: the build stops if the old name is left anywhere a carer can see it; the checks listed under 5.74, which includes this change.
+
+## Mock-up 5.72 – 13 December 2026: presentation headings in capitals again (mock-up only; trial and live are 5.63)
+From mock-up 5.71. David: “It doesn’t look as good now that the titles are not capitals.”
+- **Every heading in all nine presentations is in capitals again**, on one line.
+- **One size for every heading on a given iPhone**: the largest that keeps every heading in the guide on one line. About 17.2 px on iPhones 375 px wide (including an iPhone 11 with Display Zoom), 18.4–18.8 px at 390–402, 19.6 px at 414 and 21.7 px at 440. The widest heading is THE ACCOUNT HOLDER, so it sets the size.
+- Everything else from 5.70 stays: the heading’s room is the same on every screen (the line under it never moves), the shorter headings, and “Enter credentials”.
+- Built by `scripts/make572.py` from 5.71; designs `scripts/present572/`; Before you sign in and How to sign in changed in place (they size from their room less 10 px, as their Home button is narrower, so the size is the same as in the other seven).
+- Checked: the heading check (`scripts/check_headings.py`, every heading on every screen of all nine presentations at 16 iPhone sizes, 944 screens: capitals, the same size in every presentation on a phone, one line except Support and contacts, clear of the line under it and the top-right button, that line fixed; no problems); every screen of the six choosing presentations (544) and of Who can help (896) at 16 sizes, no problems; the bar tap-through (30/30) and Settings (26/26); `check_javascript`. Not yet seen in real Safari.
+
 ## Mock-up 5.71 – 13 December 2026: clearer icons (mock-up only; trial and live are 5.63)
 From mock-up 5.70. David: “Review all icons so that they are clear.” All 50 icons in the nine presentations were drawn beside the words they go with (the shared design’s 32, Who can help’s 4, Before you sign in’s 14). 44 are standard signs that match their words (padlock, envelope, globe, warning triangle, headset, map pin, key, signal bars…) and are unchanged. Six were not clear:
 - **The pause symbol inside the welcome’s words** (“Tap ⏸ to pause”) was invisible in the Professional look (a dark outline over its white bars): now white on the teal-blue circle, like the Pause button.

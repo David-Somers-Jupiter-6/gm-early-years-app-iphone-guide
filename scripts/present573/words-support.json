@@ -1,0 +1,50 @@
+{
+ "title": "Support Contacts",
+ "parts": [
+  {
+   "tk": "We’re here to help",
+   "title": "Support Contacts",
+   "sub": "Choose who to contact",
+   "bar": "Stage 4",
+   "ask": true,
+   "pts": [],
+   "rec": "Start here",
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "ri": "help",
+   "opts": [
+    {
+     "go": "s5-hv",
+     "ic": "people",
+     "c": "#36C891",
+     "t": "Your Health Visiting team",
+     "d": "Your App account and your Activation Link."
+    },
+    {
+     "go": "s5-2",
+     "ic": "nhs",
+     "c": "#4FA6F2",
+     "t": "NHS login Support",
+     "d": "Setting up or signing in to NHS login."
+    },
+    {
+     "go": "s5-gmdp",
+     "ic": "app",
+     "c": "#A68CF6",
+     "t": "GM Early Years App Support",
+     "d": "Help with the App, once NHS login works."
+    },
+    {
+     "go": "a11y",
+     "ic": "formats",
+     "c": "#FFB547",
+     "t": "Other formats",
+     "d": "Large print, easy read and more."
+    }
+   ]
+  }
+ ]
+}
