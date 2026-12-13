@@ -1,0 +1,120 @@
+{
+ "title": "GM Early Years App Support",
+ "parts": [
+  {
+   "tk": "Support and contacts",
+   "title": "App Support",
+   "sub": "GM Early Years App",
+   "bar": "Support and contacts",
+   "ask": true,
+   "pts": [],
+   "acc": [
+    "#A68CF6",
+    "166,140,246"
+   ],
+   "bg": 2,
+   "ri": "app",
+   "qs": {
+    "main": {
+     "sub": "GM Early Years App",
+     "lead": "For problems with the GM Early Years App, contact the [Greater Manchester Digital Platform (GMDP) Support Team]. Choose an option below.",
+     "opts": [
+      {
+       "a": "signin",
+       "ic": "lock",
+       "c": "#4FA6F2",
+       "t": "Unable to sign in to an account",
+       "d": "You can’t get into your App account."
+      },
+      {
+       "a": "details",
+       "ic": "idcard",
+       "c": "#36C891",
+       "t": "Contact details incorrect or changed",
+       "d": "Your email address or mobile number."
+      },
+      {
+       "a": "other",
+       "ic": "what",
+       "c": "#FFB547",
+       "t": "Something else?",
+       "d": "Any other problem with the App."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tk": "Support and contacts",
+   "title": "What to do",
+   "sub": "",
+   "bar": "Support and contacts",
+   "ans": true,
+   "pts": [],
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3,
+   "ri": "quick"
+  }
+ ],
+ "answers": {
+  "signin": {
+   "sub": "Unable to sign in",
+   "ok": "We’re here to help.",
+   "steps": [
+    "Email the GMDP Support Team.",
+    "Tell us which step failed, and any error message."
+   ],
+   "warn": "Please don’t send passwords, security codes or NHS numbers.",
+   "tiles": [
+    {
+     "href": "mailto:gmdp.support@greatermanchester-ca.gov.uk?subject=GM%20Early%20Years%20App%3A%20unable%20to%20sign%20in",
+     "ic": "mail",
+     "t": "Email GMDP Support",
+     "d": "Opens your email app"
+    },
+    {
+     "go": "s5-2",
+     "t": "Problem with NHS login?",
+     "d": "NHS login Support can help"
+    }
+   ]
+  },
+  "details": {
+   "sub": "Contact details",
+   "ok": "We can help with this.",
+   "steps": [
+    "Email the GMDP Support Team.",
+    "Tell us which details are incorrect or have changed."
+   ],
+   "warn": "Please don’t send passwords, security codes or NHS numbers.",
+   "tiles": [
+    {
+     "href": "mailto:gmdp.support@greatermanchester-ca.gov.uk?subject=GM%20Early%20Years%20App%3A%20contact%20details%20incorrect%20or%20changed",
+     "ic": "mail",
+     "t": "Email GMDP Support",
+     "d": "Opens your email app"
+    }
+   ]
+  },
+  "other": {
+   "sub": "Something else",
+   "ok": "We’re happy to help.",
+   "steps": [
+    "Email the GMDP Support Team.",
+    "Tell us what’s happening, and any error message."
+   ],
+   "warn": "Please don’t send passwords, security codes or NHS numbers.",
+   "tiles": [
+    {
+     "href": "mailto:gmdp.support@greatermanchester-ca.gov.uk?subject=GM%20Early%20Years%20App%3A%20help%20with%20the%20App",
+     "ic": "mail",
+     "t": "Email GMDP Support",
+     "d": "Opens your email app"
+    }
+   ]
+  }
+ }
+}
