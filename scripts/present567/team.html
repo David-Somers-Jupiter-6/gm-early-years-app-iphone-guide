@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111B">
+<meta name="robots" content="noindex">
+<title>Your Health Visiting team · {{VERSION}} · GM Early Years App iPhone guide</title>
+<style>
+/*FONTS*/
+/* From mock-up 5.55: the transport of Before you sign in (previous part, previous step, play/pause, next step, next part),
+   time to read each point before the next, and the team's card says how to call.
+   From mock-up 5.54: Your Health Visiting team, told like Before you sign in (present544). Reaching the page starts it
+   at once, from the beginning: Part 1 "Who can help" (title card, then four points typed one by one, explaining who the
+   team are and how this works), Part 2 "Your area" (one question), Part 3 "Your team" (one question), then the team's
+   card ("Ready to call"). Each part opens with a title card: a cut to black, the light sweep, the ring drawing round its
+   number, the title rising letter by letter, then lifting into the header. Nothing is remembered between visits. */
+:root{--bg:#07111B;--ink:#F2F6F9;--mute:#A3B5C5;--hl:#FFD84D;--ok:#36C891;--teal:#5CC3CF;--a:#EE5A92;--a-rgb:238,90,146;--pad:18px}
+@media (min-width:400px){:root{--pad:22px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font:400 18px/1.35 'Source Sans 3',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-decoration:none}
+button:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- background: deep stage, slow coloured light for each part, grain, vignette ---------- */
+#bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 85% at 50% 38%,#10263A 0%,#09151F 52%,#04090F 100%)}
+#bg i{position:absolute;width:120vmax;height:120vmax;border-radius:50%;transition:opacity 1.8s ease}
+#bg .g0{top:-62vmax;right:-58vmax;background:radial-gradient(closest-side,rgba(214,46,108,.44),rgba(214,46,108,0));animation:d1 23s ease-in-out infinite alternate}
+#bg .g1{top:-62vmax;left:-58vmax;background:radial-gradient(closest-side,rgba(20,110,214,.42),rgba(20,110,214,0));animation:d2 27s ease-in-out infinite alternate;opacity:0}
+#bg .g2{top:-62vmax;left:-58vmax;background:radial-gradient(closest-side,rgba(110,80,210,.42),rgba(110,80,210,0));animation:d2 25s ease-in-out infinite alternate;opacity:0}
+#bg .g3{top:-62vmax;right:-58vmax;background:radial-gradient(closest-side,rgba(25,150,100,.4),rgba(25,150,100,0));animation:d1 25s ease-in-out infinite alternate;opacity:0}
+#bg .gb{bottom:-66vmax;left:-50vmax;background:radial-gradient(closest-side,rgba(43,154,166,.32),rgba(43,154,166,0));animation:d3 31s ease-in-out infinite alternate}
+#bg.p1 .g0,#bg.p2 .g0,#bg.p3 .g0{opacity:0}#bg.p1 .g1,#bg.p2 .g2,#bg.p3 .g3{opacity:1}
+@keyframes d1{to{transform:translate(-9vmax,7vmax) scale(1.08)}}
+@keyframes d2{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+@keyframes d3{to{transform:translate(7vmax,-6vmax) scale(1.06)}}
+#bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+#bg::after{content:'';position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){#bg i{animation:none}}
+
+#app{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#st{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;overflow:clip}
+
+/* ---------- part 1: the points, typed one by one (as Before you sign in) ---------- */
+.pl{list-style:none;display:flex;flex-direction:column;gap:calc(var(--fs,20px)*.95)}
+.pt{display:flex;gap:15px;align-items:flex-start;opacity:0}
+.ic{position:relative;flex:none;width:var(--ic,44px);height:var(--ic,44px);border-radius:50%;display:grid;place-items:center;background:rgba(var(--a-rgb),.17);box-shadow:inset 0 0 0 1.5px rgba(var(--a-rgb),.6),0 0 22px rgba(var(--a-rgb),.18);color:#fff}
+.ic svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic svg path{stroke-dasharray:1;stroke-dashoffset:1}
+.ic svg .x{stroke:var(--hl)}
+.tx{flex:1;min-width:0;font-size:var(--fs,20px);line-height:1.32;font-weight:500;color:#EEF3F7;padding-top:calc((var(--ic,44px) - var(--fs,20px)*1.32)/2)}
+.pts-b{margin-top:calc(var(--fs,20px)*1.1)}
+.pts-b .bt{width:100%}
+.scr[data-s="pts"] .pts-b{opacity:0;pointer-events:none}
+.scr[data-s="pts"].ready .pts-b{opacity:1;pointer-events:auto}
+.scr[data-s="pts"].ready.anim .pts-b{animation:fUp .5s cubic-bezier(.2,.8,.2,1) both}
+/* Carry on: a ring fills round its arrow, then the next part begins (as Before you sign in) */
+.bt .ab{position:relative}
+.bt .ab svg.ring{position:absolute;left:-5px;top:-5px;width:44px;height:44px;transform:rotate(-90deg);overflow:visible;pointer-events:none;fill:none;stroke:none;animation:none!important}
+.bt .ab svg.ring circle{fill:none;stroke:var(--ok);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+
+/* ---------- header: ring, title, yellow line (as each part of Before you sign in) ---------- */
+.hd{position:absolute;left:var(--pad);right:var(--pad);top:16px;display:flex;align-items:center;gap:13px}
+.rg{position:relative;flex:none;width:var(--rs,46px);height:var(--rs,46px)}
+.rg svg.r{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rg-t{fill:rgba(var(--a-rgb),.16);stroke:rgba(255,255,255,.09);stroke-width:1.5}
+.rg-c{fill:none;stroke:var(--a);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rn{position:absolute;inset:0;display:grid;place-items:center;font:800 calc(var(--rs,46px)*.46)/1 Montserrat,sans-serif;color:#fff;padding-top:1px}
+.rn svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hx{flex:1;min-width:0}
+.hh{display:block;width:max-content;font:800 var(--hs,26px)/1.12 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.012em;padding:0 .02em .06em;white-space:nowrap}
+.hh .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.hh .L{display:inline-block}
+.hs{position:relative;display:grid;width:max-content;margin-top:5px;font:700 var(--ss,13px)/1.25 Montserrat,sans-serif;letter-spacing:var(--ls,.17em);text-transform:uppercase;color:var(--hl)}
+.hs>span{grid-area:1/1}
+.tk{position:absolute;left:0;right:0;text-align:center;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--mute);opacity:0}
+.tl{position:absolute;left:50%;width:64px;margin-left:-32px;height:2px;border-radius:1px;background:var(--a);transform:scaleX(0)}
+.sep{position:absolute;left:var(--pad);right:var(--pad);height:1px;background:linear-gradient(90deg,rgba(var(--a-rgb),.95),rgba(255,255,255,.14) 55%,rgba(255,255,255,0));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- the questions and the team's card ---------- */
+.scr{position:absolute;left:var(--pad);right:var(--pad);bottom:12px;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
+.scr.on,.scr.leave,.scr.leaveR{visibility:visible}
+.scr.leave{animation:outL .42s cubic-bezier(.4,0,.2,1) both}
+.scr.leaveR{animation:outR .42s cubic-bezier(.4,0,.2,1) both}
+@keyframes outL{to{opacity:0;transform:translateX(-30px);filter:blur(5px)}}
+@keyframes outR{to{opacity:0;transform:translateX(30px);filter:blur(5px)}}
+.in{min-width:0}
+.qq{font:700 var(--qfs,24px)/1.22 Montserrat,sans-serif;letter-spacing:-.005em;margin-bottom:calc(var(--qfs,24px)*.6)}
+.qh{display:flex;gap:8px;align-items:flex-start;font-size:17px;line-height:1.3;color:#DDE6ED;margin:calc(var(--qfs,24px)*-.3) 0 14px}
+.qh-s,.short .qh-l{display:none}.short .qh-s{display:flex}
+.qh>svg{flex:none;width:19px;height:19px;margin-top:1px;fill:none;stroke:var(--teal);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+/* typed words, with the yellow caret and highlighted key words (as Before you sign in) */
+.ty .tw{white-space:nowrap}
+.ty i{font-style:normal;opacity:0}
+.ty i.on{opacity:1}
+.ty i.cur{position:relative}
+.ty i.cur::after{content:'';position:absolute;right:-.13em;top:.08em;height:1.14em;width:.11em;min-width:2px;border-radius:2px;background:var(--hl);opacity:var(--cb,1);box-shadow:0 0 10px rgba(255,216,77,.7)}
+.ty i.k0.cur::after{right:auto;left:-.04em}
+.ty mark{color:inherit;background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/0% 100%;border-radius:.18em;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .12s}
+.ty mark.dk{color:#13202B}
+.qo{display:flex;flex-direction:column;gap:10px}
+.qo.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gg,8px)}
+.op{position:relative;display:flex;align-items:center;gap:13px;width:100%;text-align:left;min-height:56px;padding:11px 16px 11px 14px;border-radius:17px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.17);font-size:var(--ofs,19px);font-weight:600;line-height:1.22;transition:background .25s,box-shadow .25s,opacity .25s}
+.op:active{background:rgba(255,255,255,.14)}
+.two .op{min-height:var(--gh,48px);padding:5px 11px;border-radius:14px;font-size:17px;line-height:1.14}
+.two .op-i{display:none}
+.op-i{flex:none;position:relative;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);display:grid;place-items:center;transition:background .25s,box-shadow .25s}
+.op-i svg{position:absolute;width:16px;height:16px;fill:none;stroke:#0B1A12;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s .1s}
+.op.sel{background:rgba(54,200,145,.22);box-shadow:inset 0 0 0 2px var(--ok)}
+.op.sel .op-i{background:var(--ok);box-shadow:none}
+.op.sel .op-i svg{opacity:1}
+.op.mine::after{content:'Your team';position:absolute;right:8px;top:-9px;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px 3px;border-radius:9px;background:var(--hl);color:#1B1500}
+/* the answers come in once the question has been typed */
+.scr .op{opacity:0;pointer-events:none}
+.scr.ready .op{opacity:1;pointer-events:auto}
+.scr.on.ready.anim .op{animation:fUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.06s)}
+@keyframes wUp{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+@keyframes fUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes fIn{from{opacity:0}}
+/* the team's card */
+.cd{border-radius:20px;padding:16px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.cn{font:800 var(--cfs,22px)/1.18 Montserrat,sans-serif;letter-spacing:-.005em;margin:0 2px 12px;text-wrap:balance}
+.tap{display:flex;gap:8px;align-items:flex-start;margin:0 2px 10px;font-size:17px;line-height:1.3;font-weight:600;color:#F2F6F9}
+.tap svg{flex:none;width:19px;height:19px;margin-top:1px;padding:2px;border-radius:50%;background:var(--ok);fill:none;stroke:#06160E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* the two tiles to tap: the same shape, white, an icon in a coloured circle */
+.tile{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:9px 12px 9px 9px;border-radius:18px;background:#fff;color:#0B1824;box-shadow:0 10px 26px rgba(0,0,0,.32);text-align:left}
+.tile:active{background:#E9EEF2}
+.tile .ci{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.tile .tt{flex:1;min-width:0}
+.call .ci{background:var(--ok);color:#06160E}
+.call .ci svg{width:24px;height:24px;fill:currentColor}
+.call b{display:block;font:800 21px/1.1 Montserrat,sans-serif;letter-spacing:.01em}
+.call small{display:block;margin-top:3px;font-size:16px;line-height:1.2;color:#3D5163;font-weight:600}
+.call .go{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EEF2F5;color:#0B1824}
+.call .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.maps{margin-top:10px;align-items:flex-start}
+.maps .ci{background:#4FA6F2;color:#fff;margin-top:1px}
+.maps .ci svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.maps .ad{display:block;font-size:17px;line-height:1.28;font-weight:600;color:#1C2B38;padding-top:2px}
+.maps em{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-style:normal;font:800 16px/1.2 Montserrat,sans-serif;color:#0F6FC6}
+.maps em svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.say{display:flex;gap:8px;align-items:flex-start;margin:11px 2px 0;font-size:17px;line-height:1.3;color:#E6EDF2}
+.say svg{flex:none;width:19px;height:19px;margin-top:1px;fill:none;stroke:var(--hl);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#hvp:not(.ctx-support) .say{display:none}     /* Before you start: it does not assume there is a problem */
+/* when a card must be smaller: tighter, then Open in Maps beside the address, then no line above the number */
+.tightc .cd{padding:12px 12px 12px}.tightc .cn{margin-bottom:9px}.tightc .tap{margin-bottom:8px}.tightc .tile{min-height:58px;padding-top:6px;padding-bottom:6px}.tightc .maps{margin-top:8px}.tightc .say{margin-top:8px}
+.mapsr .maps{align-items:center}.mapsr .maps em{font-size:0;gap:0;margin:0;flex:none;width:30px;height:30px;border-radius:50%;justify-content:center;background:#E6F1FB}
+.mapsr .maps em svg{width:16px;height:16px}.mapsr .maps .tt{display:flex;align-items:center;gap:8px}.mapsr .maps .ad{flex:1;padding-top:0}
+.nogo .call .go{display:none}
+.notap .tap{display:none}
+.scr.on.anim .cd{animation:cIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:.1s}
+.scr.on.anim .tile{animation:pop .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:.55s}
+.scr.on.anim .maps{animation-delay:.68s}
+.scr.on.anim .duo .bt{animation:fUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.8s + var(--i)*.08s)}
+@keyframes cIn{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(4px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+/* Change team / Done: the same back-or-forward pair as Change answer / Carry on */
+.duo{display:flex;gap:10px;margin-top:12px}
+.bt{position:relative;flex:1 1 0;min-width:0;min-height:56px;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:17px;line-height:1.1;white-space:nowrap}
+.bt.pri{background:#fff;color:#0B1824;padding:0 7px 0 17px}
+.bt.sec{flex:0 0 auto;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.36);padding:0 15px 0 7px}
+.bt .ab{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.bt.pri .ab{background:#0B1824;color:#fff}
+.bt.sec .ab{background:#fff;color:#0B1824;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+/* the team's card: Change team in amber, Done in green */
+.bt.amb{flex:0 0 auto;background:#FFB547;color:#2A1A00;padding:0 17px 0 7px}
+.bt.amb .ab{background:#2A1A00;color:#FFB547}
+.bt.pri.grn{background:var(--ok);color:#04231A}
+.bt.pri.grn .ab{background:#04231A;color:var(--ok)}
+.bt .ab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bt.pri .ab svg{animation:nudgeR 1.7s ease-in-out infinite}
+@keyframes nudgeR{0%,55%,100%{transform:translateX(0)}28%{transform:translateX(3.5px)}}
+@media (prefers-reduced-motion:reduce){.scr *,.scr{animation-duration:.01s!important;animation-delay:0s!important}.bt.pri .ab svg{animation:none}}
+
+/* ---------- cinematic layers: the cut to black and the light sweep ---------- */
+#sw{position:absolute;top:-30%;bottom:-30%;left:0;width:46%;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16) 45%,rgba(255,236,170,.22) 50%,rgba(255,255,255,.16) 55%,rgba(255,255,255,0));mix-blend-mode:screen}
+#blk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+/* ---------- the transport: where you are, then previous part, previous step, play/pause, next step, next part (as Before you sign in) ---------- */
+#tp{flex:none;padding:4px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+#pg{margin-bottom:6px}
+#pg .t{display:block;height:16px;font:600 13px/16px 'Source Sans 3',sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+#pg .t b{font:800 12px Montserrat,sans-serif;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+#pg .bars{display:flex;gap:6px}
+#pg .bars i{flex:1;display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+#pg .bars i b{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
+#pg .bars i:nth-child(1) b{background:#EE5A92}#pg .bars i:nth-child(2) b{background:#4FA6F2}#pg .bars i:nth-child(3) b{background:#A68CF6}
+#ctl{display:flex;justify-content:space-between;align-items:center;max-width:340px;margin:0 auto}
+#ctl button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff}
+#ctl button:active{background:rgba(255,255,255,.12)}
+#ctl button svg{width:26px;height:26px}
+#ctl .f{fill:currentColor}
+#ctl .s{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#ctl #bpl{width:62px;height:62px;background:#fff;color:#0B1824;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#ctl #bpl svg{width:28px;height:28px}
+#ctl button:disabled{opacity:.28;cursor:default}
+#bpl .i-pa{display:none}#bpl.pa .i-pl{display:none}#bpl.pa .i-pa{display:block}
+/* from 5.67: choosing screens (questions, cards, answers) have Back · Contents · Next, as the guide's pages do, in place of the
+   media controls (watching screens keep those). Same height, so nothing above it moves. */
+#nv{display:none;justify-content:space-between;align-items:center;gap:10px;max-width:380px;height:62px;margin:0 auto}
+#tp.nav #ctl{display:none}#tp.nav #nv{display:flex}
+#nv .nvb{flex:0 0 auto;min-width:112px;height:50px;padding:0 18px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 17px/1 Montserrat,sans-serif}
+#nv .nvb svg{width:20px;height:20px;flex:none}
+#nv .s{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#nv .bk{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32);color:#fff}
+#nv .nx{background:#fff;color:#0B1824;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#nv .nx.dn{background:#36C891;color:#04231A}
+#nv .nvc{width:76px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;color:#DCE6EE;font:700 12px/1 Montserrat,sans-serif}
+#nv .nvc svg{width:22px;height:22px}
+#nv button:active{opacity:.75}
+
+
+/* Home (it was a cross): it says where it goes, the front of the guide. The same place and nearly the same size as the cross,
+   so no title moves: the house, with the word Home under it (as on an iPhone's tab bar) */
+.embed #bx{position:absolute;top:calc(env(safe-area-inset-top) + 9px);right:10px;z-index:6;width:48px;height:47px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:1px 0 0;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26);color:#fff;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.03em}
+.embed #bx:active{background:rgba(255,255,255,.2)}
+.embed #bx svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.embed .hd{right:calc(var(--pad) + 54px)}
+@media (max-height:600px){.hd{top:12px}.op{min-height:52px}.bt{min-height:50px}.duo{margin-top:10px}
+  #tp{padding-bottom:calc(6px + env(safe-area-inset-bottom))}#ctl button{width:44px;height:44px}#ctl #bpl{width:52px;height:52px}#ctl #bpl svg{width:26px;height:26px}#pg{margin-bottom:3px}
+  #nv{height:52px}#nv .nvb,#nv .nvc{height:46px}}
+</style>
+</head>
+<body>
+<div id="bg" class="p0" aria-hidden="true"><i class="g0"></i><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="gb"></i></div>
+<main id="app">
+  <div id="st"><!--SCENE--></div>
+  <div id="tp">
+    <div id="pg" aria-hidden="true"><span class="t"></span><span class="bars"><i><b></b></i><i><b></b></i><i><b></b></i></span></div>
+    <div id="ctl">
+      <button id="bpp" type="button" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5.5 5h2.3v14H5.5zM19 5.6v12.8L9.4 12z"/></svg></button>
+      <button id="bpr" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M15 5.5 8.5 12l6.5 6.5"/></svg></button>
+      <button id="bpl" type="button" class="pa" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f i-pl" d="M8 5.2v13.6L19 12z"/><path class="f i-pa" d="M6.8 5h3.7v14H6.8zM13.5 5h3.7v14h-3.7z"/></svg></button>
+      <button id="bnx" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M9 5.5 15.5 12 9 18.5"/></svg></button>
+      <button id="bnp" type="button" aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M16.2 5h2.3v14h-2.3zM5 5.6v12.8L14.6 12z"/></svg></button>
+    </div>
+    <div id="nv" role="group" aria-label="Page navigation">
+      <button id="nb" type="button" class="nvb bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M19 12H6M11 6.5 5.5 12l5.5 5.5"/></svg><span>Back</span></button>
+      <button id="nc" type="button" class="nvc"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span>Contents</span></button>
+      <button id="nn" type="button" class="nvb nx"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+    </div>
+  </div>
+  <div id="live" class="vh" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var VERSION='{{VERSION}}';
+var EMBED=/*EMBED*/false;
+if(EMBED) document.documentElement.classList.add('embed');
+var GUIDE='index.html';
+var TEAMS=/*TEAMS*/{};
+var AREAS=['Bury','Rochdale','Stockport'];
+/* the words. In the area notes, [square brackets] mark the words that are highlighted after they are typed */
+var W_={kicker:'Your Health Visiting team',title:'Find your team',
+ // part 1: who they are, what they can do, and how this works. [square brackets] mark the words that are highlighted after they are typed
+ pts:[['people','Your [Health Visiting team] set up your GM Early Years App account.'],
+  ['badge','They can update your account and send you a new [Activation Link].'],
+  ['pin','Each area has its own teams. First choose [your area, then your team].'],
+  ['call','You will then see their number and address. [Tap the number to call].']],
+ carry:'Carry on',
+ q1:'Which area are you in?',q2:'Which is your team?',
+ hint:{Bury:'Bury teams are linked to your [registered GP surgery], not your home address.',
+  Rochdale:'All five Rochdale teams share [one phone number]: 0161 206 2906.',
+  Stockport:'Stockport teams are linked to [where you live].'},
+ hintS:{Bury:'Linked to your [registered GP surgery], not your address.',Rochdale:'All five share [one phone number]: 0161 206 2906.',Stockport:'Teams are linked to [where you live].'},
+ parts:[{tk:'Part 1',title:'Who can help',bar:'Part 1 of 3'},{tk:'Part 2',title:'Your area',bar:'Part 2 of 3'},{tk:'Part 3',title:'Your team',bar:'Part 3 of 3'},{tk:'Your team',title:'Your team',bar:'Your team'}],
+ keep:'How to contact them',help:'Call them for help',
+ say:'Say you need help signing in to the GM Early Years App.',tap:{start:'If you need to call them, tap the number below.',support:'Tap the number below to call them.'},
+ maps:'Open in Maps',done:['Done',GUIDE+'#bys']};
+var ICONS={
+ people:'<path d="M5 7.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path class="x" d="M15 11.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0"/><path class="x" d="M14 20v-.5a3.2 3.2 0 0 1 6.4 0v.5"/>',
+ badge:'<path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path class="x" d="M7 10.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path class="x" d="M6 16a3 3 0 0 1 6 0"/><path d="M14.5 10h3.5"/><path d="M14.5 13.5h3.5"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path class="x" d="M9.5 9.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/>',
+ call:'<path d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9 18.9 18.9 0 0 1-8.2-2.9 18.6 18.6 0 0 1-5.7-5.7A18.9 18.9 0 0 1 2.1 4.3 1.9 1.9 0 0 1 4 2.2h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.8 9.7a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9z"/><path class="x" d="M14.6 5.6a4.6 4.6 0 0 1 3.7 3.7"/><path class="x" d="M14.6 1.8a8.5 8.5 0 0 1 7.5 7.5"/>'};
+var ACC=[['#EE5A92','238,90,146'],['#4FA6F2','79,166,242'],['#A68CF6','166,140,246'],['#3CCB95','60,203,149']];
+
+/* ===================== helpers ===================== */
+var D=document, RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||D).querySelector(s)} function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function cl(x){return x<0?0:x>1?1:x} function pr(t,a,b){return cl((t-a)/(b-a))}
+function ez(x){x=cl(x);return 1-Math.pow(1-x,3)} function ezio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function lerp(a,b,e){return a+(b-a)*e}
+function svg(p,c){return '<svg viewBox="0 0 24 24"'+(c?' class="'+c+'"':'')+' aria-hidden="true">'+p+'</svg>'}
+function plain(s){return s.replace(/[\[\]]/g,'')}
+function draw(p){return p.replace(/<path /g,'<path pathLength="1" ')}
+/* typed text: one <i> per letter, words kept together, [highlights] as <mark> */
+function typed(src,cps){
+ var out='<span class="ty" data-cps="'+cps+'"><i class="k0"></i>';
+ src.split(/(\[[^\]]+\])/).forEach(function(seg){ if(!seg) return; var hl=seg.charAt(0)==='['; if(hl){ seg=seg.slice(1,-1); out+='<mark>'; }
+  seg.split(/( )/).forEach(function(w){ if(!w) return; if(w===' '){ out+='<i> </i>'; return; } out+='<span class="tw">'+w.split('').map(function(c){return '<i>'+esc(c)+'</i>'}).join('')+'</span>'; });
+  if(hl) out+='</mark>'; });
+ return out+'</span>';
+}
+var TICK='<path d="M6 12.5l4 4 8-9"/>', ARR='<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>', ARRL='<path d="M19 12H6M11 6.5 5.5 12l5.5 5.5"/>',
+ PHONE='<path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>', DOWN='<path d="M12 6v11M7 12.5l5 5 5-5"/>',
+ PIN='<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>', EXT='<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+ CHEV='<path d="M9.5 5.5 16 12l-6.5 6.5"/>', HOUSE='<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.4V20h12V9.4"/><path d="M10 20v-5.5h4V20"/>',
+ INFO='<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/>', SAY='<path d="M4 5h16v11H9l-5 4z"/>', CROSS='<path d="M7 7l10 10M17 7 7 17"/>', PLAY='<path d="M8 5.2v13.6L19 12z"/>';
+
+/* ===================== build ===================== */
+var h='<section id="hvp" data-p="0" aria-label="'+esc(W_.kicker)+'">';
+// the header (title cards lift into it)
+h+='<div class="tk"></div><div class="tl"></div><div class="hd"><div class="rg"><svg class="r" viewBox="0 0 48 48" aria-hidden="true"><circle class="rg-t" cx="24" cy="24" r="22.5"/><path class="rg-c" pathLength="1" d="M24 1.5a22.5 22.5 0 1 1 0 45a22.5 22.5 0 1 1 0-45"/></svg><span class="rn" aria-hidden="true"></span></div>'+
+ '<div class="hx"><h2 class="hh"><span class="vh"></span><span class="hl" aria-hidden="true"></span></h2><div class="hs"><span></span><span class="pre"></span></div></div></div><div class="sep"></div>';
+// part 1: who can help, then Carry on
+h+='<div class="scr" data-s="pts"><div class="in"><ol class="pl">'+W_.pts.map(function(x,i){ return '<li class="pt"><span class="ic">'+svg(draw(ICONS[x[0]]))+'</span><span class="tx" aria-label="'+esc(plain(x[1]))+'">'+typed(x[1],30)+'</span></li>'; }).join('')+'</ol>'+
+ '<div class="pts-b"><button type="button" class="bt pri carry" data-act="carry"><span>'+esc(W_.carry)+'</span><span class="ab"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle pathLength="1" cx="22" cy="22" r="20"/></svg>'+svg(ARR)+'</span></button></div></div></div>';
+// question 1: area
+h+='<div class="scr" data-s="area"><div class="in"><h3 class="qq" aria-label="'+esc(W_.q1)+'">'+typed(W_.q1,30)+'</h3><div class="qo">'+
+ AREAS.map(function(a,i){return '<button type="button" class="op" data-a="'+a+'" style="--i:'+i+'"><span class="op-i">'+svg(TICK)+'</span><span class="op-t">'+esc(a)+'</span></button>'}).join('')+'</div></div></div>';
+// question 2: team, one screen per area
+AREAS.forEach(function(a){ var T=TEAMS[a].teams, hint=W_.hint[a]||TEAMS[a].hint;
+ h+='<div class="scr" data-s="team-'+a+'"><div class="in"><h3 class="qq" aria-label="'+esc(W_.q2)+'">'+typed(W_.q2,30)+'</h3><p class="qh qh-l" aria-label="'+esc(plain(hint))+'">'+svg(INFO)+typed(hint,44)+'</p><p class="qh qh-s" aria-label="'+esc(plain(W_.hintS[a]))+'">'+svg(INFO)+typed(W_.hintS[a],44)+'</p><div class="qo'+(T.length>6?' two':'')+'">'+
+  T.map(function(t,i){return '<button type="button" class="op" data-a="'+a+'" data-t="'+i+'" style="--i:'+i+'"><span class="op-i">'+svg(TICK)+'</span><span class="op-t">'+esc(t.name)+'</span></button>'}).join('')+'</div></div></div>'; });
+// the team's card
+h+='<div class="scr" data-s="card"><div class="in"><div class="cd" role="group" aria-label="Your Health Visiting team">'+
+ '<h3 class="cn"></h3><p class="tap">'+svg(DOWN)+'<span>'+esc(W_.tap.start)+'</span></p>'+
+ '<a class="tile call" href="#"><span class="ci">'+svg(PHONE)+'</span><span class="tt"><b></b><small></small></span><span class="go">'+svg(CHEV)+'</span></a>'+
+ '<p class="say">'+svg(SAY)+'<span>'+esc(W_.say)+'</span></p>'+
+ '<a class="tile maps" href="#" target="_blank" rel="noopener"><span class="ci">'+svg(PIN)+'</span><span class="tt"><span class="ad"></span><em>'+esc(W_.maps)+svg(EXT)+'</em></span></a></div>'+
+ '</div></div>';
+h+='</section><div id="sw"></div><div id="blk"></div>';
+var st=$('#st'); st.innerHTML=h;
+st.addEventListener('scroll',function(){ if(st.scrollTop||st.scrollLeft){ st.scrollTop=0; st.scrollLeft=0; } });   // the stage never scrolls
+
+var Z={hvp:$('#hvp'),carry:$('.carry'),ring:$('.carry .ring circle'),tk:$('.tk'),tl:$('.tl'),hd:$('.hd'),hx:$('.hx'),rg:$('.rg'),rgc:$('.rg-c'),rn:$('.rn'),
+ hh:$('.hh'),hhv:$('.hh .vh'),hl:$('.hh .hl'),L:[],hs:$('.hs'),sep:$('.sep'),sw:$('#sw'),blk:$('#blk'),bg:$('#bg'),
+ scr:{}, cd:$('.cd'), cn:$('.cn'), call:$('.call'), num:$('.call b'), hrs:$('.call small'), ad:$('.maps .ad'), maps:$('.maps'), done:$('[data-act="done"]')};
+$$('.scr').forEach(function(s){Z.scr[s.getAttribute('data-s')]=s});
+var bpp=$('#bpp'), bpr=$('#bpr'), bpl=$('#bpl'), bnx=$('#bnx'), bnp=$('#bnp'), pgt=$('#pg .t'), bars=$$('#pg .bars i b'), live=$('#live');
+
+/* ===================== nothing is remembered: each visit starts from the beginning and goes through the questions ===================== */
+
+/* ===================== which part: its colour, ring, title and yellow line ===================== */
+var S={a:null,t:null}, P=0, CTX=window.name==='support'?'support':'start';
+function subOf(p){ if(p===0) return W_.pts.length+' things to know'; if(p===1) return '3 areas'; if(p===2) return S.a?S.a+' · '+TEAMS[S.a].teams.length+' teams':'Your team'; return CTX==='support'?W_.help:W_.keep; }
+function setTitle(text){ Z.hhv.textContent=text;
+ Z.hl.innerHTML=text.split(' ').map(function(w){return '<span class="wd">'+w.split('').map(function(c){return '<span class="L">'+esc(c)+'</span>'}).join('')+'</span>'}).join('<span class="sp"> </span>');
+ Z.L=$$('.L',Z.hl); }
+function setSub(text,fade){ var sp=$$('.hs>span'), on=sp.filter(function(s){return !s.classList.contains('pre')})[0]||sp[0], nx=sp[0]===on?sp[1]:sp[0];
+ if(on.textContent===text) return; if(!fade||RM){ on.textContent=text; nx.textContent=''; nx.classList.add('pre'); on.classList.remove('pre'); on.style.opacity=''; return; }
+ nx.textContent=text; nx.classList.remove('pre'); nx.style.transition='none'; nx.style.opacity='0'; void nx.offsetWidth; nx.style.transition='opacity .35s'; nx.style.opacity='1';
+ on.style.transition='opacity .35s'; on.style.opacity='0'; setTimeout(function(){ on.classList.add('pre'); on.textContent=''; on.style.opacity=''; },360); }
+function setPart(p){ P=p; Z.hvp.setAttribute('data-p',p); Z.hvp.style.setProperty('--a',ACC[p][0]); Z.hvp.style.setProperty('--a-rgb',ACC[p][1]); Z.bg.className='p'+p;
+ Z.rn.innerHTML=p===3?svg(TICK):String(p+1); Z.tk.textContent=W_.parts[p].tk; setTitle(W_.parts[p].title); setSub(subOf(p),false); }
+
+/* ===================== fitting to every screen ===================== */
+var W=0,H=0,T=null,lineH=26,pad=18,AV=1e9;
+function fill(a,t){ var X=TEAMS[a].teams[t]; Z.X=X;
+ Z.cn.textContent=X.h; Z.num.textContent=X.tel[0][1]; Z.hrs.textContent=(X.hours[0]||''); Z.call.setAttribute('href',X.tel[0][0]);
+ Z.call.setAttribute('aria-label','Call '+X.h+' on '+X.tel[0][1]+'. '+(X.hours[0]||'')); Z.ad.textContent=X.addr; Z.maps.setAttribute('href',X.amap); Z.maps.setAttribute('aria-label','Open '+X.addr+' in Maps');
+ // this card only: keep everything if it fits; otherwise tighten the spacing, then the call tile loses its small arrow (the hours
+ // fit on one line), then the team's short name ("Health Visiting Team" is left off), then Open in Maps sits beside the address,
+ // and only then the line above the number goes
+ setLv(0); for(var l=1;l<LV.length&&!cardOK();l++) setLv(l); }
+var LV=['','tightc','nogo','shortn','mapsr','notap'], lv=0;
+function setLv(l){ LV.forEach(function(c){ if(c) Z.hvp.classList.remove(c); }); for(var i=1;i<=l;i++) Z.hvp.classList.add(LV[i]); lv=l;
+ if(Z.X) Z.cn.textContent=l>=3?Z.X.name:Z.X.h; }
+function full(){ return lv===0; }
+function cardOK(){ return $('.in',Z.scr.card).getBoundingClientRect().height<=AV-1; }
+function rel(el){var a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height,cx:a.left-b.left+a.width/2,cy:a.top-b.top+a.height/2}}
+function fit(){
+ W=st.clientWidth; H=st.clientHeight; $('.tap span').textContent=W_.tap[CTX];   // the call line follows the page: Before you start, or Support and contacts
+ pad=parseFloat(getComputedStyle(Z.hd).left)||18; Z.hvp.style.setProperty('--rs',(H<480?42:46)+'px');
+ [Z.hd,Z.rg,Z.hh,Z.hs].forEach(function(e){ e.style.transform=''; e.style.opacity=''; }); Z.L.forEach(function(l){ l.style.transform=''; });
+ // the title: one size for all three parts, as large as fits beside the ring (and the close button)
+ Z.hvp.style.setProperty('--hs','27px'); var room=Z.hx.getBoundingClientRect().width, hs=27;
+ W_.parts.forEach(function(x){ setTitle(x.title); var w=Z.hh.getBoundingClientRect().width; hs=Math.min(hs,Math.floor(27*room/w*10)/10); });
+ hs=Math.max(19,hs); Z.hvp.style.setProperty('--hs',hs+'px'); lineH=hs*1.12; setTitle(W_.parts[P].title);
+ // the yellow line under the title: as roomy as fits
+ var m=D.createElement('span'); m.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap'; Z.hs.appendChild(m);
+ var SS=[[13,.17],[13,.12],[12.5,.1],[12,.08],[11.5,.06]], subs=[subOf(0),'3 areas',W_.keep,W_.help].concat(AREAS.map(function(a){return a+' · '+TEAMS[a].teams.length+' teams'}));
+ for(var q2=0;q2<SS.length;q2++){ Z.hvp.style.setProperty('--ss',SS[q2][0]+'px'); Z.hvp.style.setProperty('--ls',SS[q2][1]+'em');
+  if(subs.every(function(x){ m.textContent=x; return m.getBoundingClientRect().width<=room-2; })) break; }
+ Z.hs.removeChild(m);
+ var hd=Z.hd.getBoundingClientRect(), sb=st.getBoundingClientRect(), top=hd.bottom-sb.top+13; Z.sep.style.top=top+'px';
+ var rt=top+14, avail=H-rt-12;
+ Object.keys(Z.scr).forEach(function(k){Z.scr[k].style.top=rt+'px'});
+ // questions: the largest sizes that fit every question screen; a team list goes into two columns when needed
+ // part 1: the largest words that fit, with Carry on below
+ var PS=Z.scr.pts; [[21,46],[20,44],[19,42],[18,40],[17,38],[17,36]].some(function(v){ Z.hvp.style.setProperty('--fs',v[0]+'px'); Z.hvp.style.setProperty('--ic',v[1]+'px');
+  return $('.in',PS).getBoundingClientRect().height<=avail-1; });
+ var qs=Object.keys(Z.scr).filter(function(k){return k!=='card'&&k!=='pts'}).map(function(k){return Z.scr[k]});
+ qs.forEach(function(s){ var o=$('.qo',s), n=$$('.op',o).length; o.classList.toggle('two',s.getAttribute('data-s')!=='area'&&n>6); });
+ function fitsQ(s){ return $('.in',s).getBoundingClientRect().height<=avail-1; }
+ function sizeQ(){ for(var q=0;q<14;q++){ var qf=Math.max(19,28-q), of=Math.max(17,22-Math.ceil(q/2)), gh=Math.max(44,52-q);
+   Z.hvp.style.setProperty('--qfs',qf+'px'); Z.hvp.style.setProperty('--ofs',of+'px'); Z.hvp.style.setProperty('--gh',gh+'px'); Z.hvp.style.setProperty('--gg',(q>6?4:8)+'px');
+   if(qs.every(fitsQ)) return true; } return false; }
+ qs.forEach(function(s){ s.classList.remove('short'); });
+ if(!sizeQ()){ qs.forEach(function(s){ if(!fitsQ(s)&&s.getAttribute('data-s')!=='area') $('.qo',s).classList.add('two'); }); if(!sizeQ()){ qs.forEach(function(s){ if(!fitsQ(s)&&s.getAttribute('data-s')!=='area') s.classList.add('short'); }); sizeQ(); } }
+ // the card: the largest team name that fits every team (each card drops lines only if it must)
+ AV=avail;
+ function cardFits(){ for(var a in TEAMS){ for(var t=0;t<TEAMS[a].teams.length;t++){ fill(a,t); if(!cardOK()||!full()) return false; } } return true; }
+ var ok=false;
+ for(var c=24;c>=19&&!ok;c--){ Z.hvp.style.setProperty('--cfs',c+'px'); ok=cardFits(); }
+ if(!ok){ var best=19, bl=1e9;
+  for(var c2=24;c2>=19;c2--){ Z.hvp.style.setProperty('--cfs',c2+'px'); var lost=0;
+   for(var a in TEAMS){ for(var t=0;t<TEAMS[a].teams.length;t++){ fill(a,t); lost+=cardOK()?lv:99; } }
+   if(lost<bl){ bl=lost; best=c2; } }
+  Z.hvp.style.setProperty('--cfs',best+'px'); }
+ if(S.a&&S.t!=null) fill(S.a,S.t);
+ placeT(); drawTC(tc?tc.t:99);
+}
+/* where the title card's ring, title and line sit before they lift into the header */
+function placeT(){
+ [Z.rg,Z.hh,Z.hs].forEach(function(e){ e.style.transform=''; }); var L0=Z.L.map(function(l){ var x=l.style.transform; l.style.transform=''; return x; });
+ var R=rel(Z.rg), HH=rel(Z.hh), HS=rel(Z.hs);
+ var rt2=Math.min(108,Math.max(80,H*.19)), sR=rt2/R.w, sH=Math.min(1.45,(W-pad*2)/HH.w), sS=1.12;
+ var tot=13+16+rt2+20+HH.h*sH+14+2+14+HS.h*sS, y0=(H-tot)/2-H*.03, cx=W/2;
+ Z.tk.style.top=y0+'px';
+ var ry=y0+29+rt2/2, hy=y0+29+rt2+20+HH.h*sH/2, ly=y0+29+rt2+20+HH.h*sH+14, sy=ly+2+14+HS.h*sS/2;
+ Z.tl.style.top=ly+'px';
+ T={rg:{dx:cx-R.cx,dy:ry-R.cy,s:sR},hh:{dx:cx-HH.cx,dy:hy-HH.cy,s:sH},hs:{dx:cx-HS.cx,dy:sy-HS.cy,s:sS}};
+ Z.L.forEach(function(l,i){ l.style.transform=L0[i]; });
+}
+
+/* ===================== the title card (about 2.6 seconds), then it lifts into the header ===================== */
+function tf(el,o,tx,ty,s){ el.style.opacity=o>=.999?'':o.toFixed(3); el.style.transform=(tx||ty||(s&&s!==1))?'translate('+(tx||0).toFixed(1)+'px,'+(ty||0).toFixed(1)+'px) scale('+(s||1).toFixed(4)+')':''; }
+function drawTC(t){
+ if(!T) return;
+ var L=RM?(t>.5?1:0):ezio(pr(t,1.8,2.45));
+ function place(el,k,o){ var a=T[k]; tf(el,o,a.dx*(1-L),a.dy*(1-L),lerp(a.s,1,L)); }
+ Z.rgc.style.strokeDashoffset=(1-ez(pr(t,.2,1))).toFixed(4);
+ Z.rn.style.opacity=ez(pr(t,.4,.8)).toFixed(3);
+ place(Z.rg,'rg',1); place(Z.hh,'hh',1); place(Z.hs,'hs',ez(pr(t,.8,1.2)));
+ Z.L.forEach(function(l,j){ var e=RM?1:ez(pr(t,.25+j*.028,.72+j*.028)); l.style.transform=e>=.999?'':'translateY('+((1-e)*1.15*lineH).toFixed(1)+'px)'; });
+ var k=ez(pr(t,.1,.5))*(1-ez(pr(L,0,.35))); Z.tk.style.opacity=k.toFixed(3);
+ var tl=ez(pr(t,.7,1.15))*(1-ez(pr(L,0,.3))); Z.tl.style.transform='scaleX('+tl.toFixed(3)+')';
+ Z.sep.style.transform='scaleX('+ez(pr(t,2.1,2.6)).toFixed(3)+')';
+ var sx=pr(t,1.05,2), sw=Math.sin(Math.PI*sx)*.6;
+ Z.sw.style.opacity=RM?'0':sw.toFixed(3); Z.sw.style.transform='translateX('+((-1.1+sx*3.4)*W*.46).toFixed(1)+'px) rotate(14deg)';
+ Z.blk.style.opacity=(1-ez(pr(t,0,.6))).toFixed(3);
+}
+/* ===================== the clock: everything that moves can be paused with the transport ===================== */
+var PLAY=true;
+function setPlay(v){ PLAY=!!v; playIcon(); }
+function playIcon(){ var pa=PLAY&&!bpl.disabled; bpl.classList.toggle('pa',pa); bpl.setAttribute('aria-label',pa?'Pause':'Play'); }   // nothing playing (waiting for an answer): the play sign, greyed
+function loop(fn){ var id={on:true}, last=0;
+ (function fr(now){ if(!id.on) return; var dt=last?Math.min(.1,(now-last)/1000):0; last=now; if(fn(PLAY?dt:0)===false){ id.on=false; return; } requestAnimationFrame(fr); })(performance.now());
+ return id; }
+
+/* the title card: a cut to black (a third of a second), the card (about 2.3 seconds), then it lifts into the header */
+var tc=null;
+function titleCard(p,then){
+ tyStop(); ppStop(); tcStop(true);
+ if(RM){ hideScreens(); setPart(p); bar(); placeT(); drawTC(99); then(); ctl(); return; }
+ var me={p:p,t:-1,pre:0,then:then,fired:false,skip:false}; tc=me; ctl();
+ me.lp=loop(function(dt){ if(tc!==me) return false;
+  if(me.t<0){ me.pre+=dt; var e=pr(me.pre,0,.32), sx=pr(me.pre,0,.5); Z.blk.style.opacity=ez(e).toFixed(3);
+   Z.sw.style.opacity=(Math.sin(Math.PI*sx)*.5).toFixed(3); Z.sw.style.transform='translateX('+((-1.1+sx*3.4)*W*.46).toFixed(1)+'px) rotate(14deg)';
+   if(e<1) return true;
+   hideScreens(); setPart(p); bar(); placeT(); me.t=me.skip?2.3:0; drawTC(me.t); return true; }
+  me.t+=dt; drawTC(me.t);
+  if(me.t>=2.3&&!me.fired){ me.fired=true; me.then(); }
+  if(me.t>=2.65){ drawTC(99); tc=null; ctl(); return false; }
+  return true; });
+}
+function tcStop(quiet){ if(!tc) return; var t=tc; tc=null; t.lp.on=false; drawTC(99); if(!quiet&&!t.fired&&t.t>=0) t.then(); ctl(); }
+function tcSkip(){ if(!tc) return; tc.skip=true; if(tc.t>=0&&tc.t<2.3) tc.t=2.3; }
+
+/* ===================== typing the words of a question ===================== */
+var ty=null;
+function tyStop(){ if(!ty) return; var x=ty; ty=null; x.lp.on=false; x.done(); ctl(); }
+function typeIn(scr,instant){
+ tyStop();
+ var parts=$$('.ty',scr).filter(function(el){ return !!el.getClientRects().length; }).map(function(el){ return {el:el,ch:$$('i:not(.k0)',el),k0:$('i.k0',el),marks:$$('mark',el),cps:+el.getAttribute('data-cps')||30}; });
+ var t=.15; parts.forEach(function(p){ p.t0=t; p.te=t+p.ch.length/p.cps; t=p.te+.3; }); var end=parts.length?parts[parts.length-1].te:0, curEl=null;
+ function draw(lt){
+  parts.forEach(function(p,k){ var n=Math.max(0,Math.min(p.ch.length,Math.floor((lt-p.t0)*p.cps)));
+   if(n!==p.n){ for(var c=0;c<p.ch.length;c++) p.ch[c].classList.toggle('on',c<n); p.n=n; }
+   p.marks.forEach(function(m,j){ var e=ez(pr(lt,p.te+.1+j*.32,p.te+.55+j*.32)); m.style.backgroundSize=(e*100).toFixed(1)+'% 100%'; m.classList.toggle('dk',e>.97); });
+  });
+  var act=null; for(var k=0;k<parts.length;k++){ if(lt>=parts[k].t0-.2) act=parts[k]; }
+  var cu=null, cb=1; if(act&&lt<end+.9){ cu=act.n>0?act.ch[act.n-1]:act.k0; if(lt>act.te) cb=Math.floor((lt-act.te)/.45)%2===0?1:0; }
+  if(cu!==curEl){ if(curEl) curEl.classList.remove('cur'); if(cu) cu.classList.add('cur'); curEl=cu; }
+  if(act) act.el.style.setProperty('--cb',cb);
+ }
+ function done(){ draw(99); if(curEl){ curEl.classList.remove('cur'); curEl=null; } scr.classList.add('ready'); }
+ if(instant||RM){ done(); return; }
+ parts.forEach(function(p){ p.n=-1; p.marks.forEach(function(m){ m.style.backgroundSize='0% 100%'; m.classList.remove('dk'); }); });
+ scr.classList.remove('ready'); draw(0);
+ var me={lt:0,done:done}; ty=me;
+ me.lp=loop(function(dt){ if(ty!==me) return false; me.lt+=dt; draw(me.lt);
+  if(me.lt>=end+.05&&!scr.classList.contains('ready')){ scr.classList.add('ready'); me.typed=true; ctl(); }
+  if(me.lt>=end+.9){ ty=null; if(curEl){ curEl.classList.remove('cur'); curEl=null; } ctl(); return false; }
+  return true; });
+ ctl();
+}
+
+/* ===================== moving between screens ===================== */
+var cur=null, busy=false;
+function hideScreens(){ Object.keys(Z.scr).forEach(function(k){ Z.scr[k].classList.remove('on','anim','leave','leaveR','ready'); }); cur=null; }
+function partOf(n){ return n==='pts'?0:n==='area'?1:n&&n.indexOf('team-')===0?2:n==='card'?3:P; }
+var prog0=0;
+function bar(){ var p=tc?tc.p:cur?partOf(cur):P;
+ pgt.innerHTML='<b>'+esc(W_.parts[p].bar)+'</b>'+(p===3&&S.a&&S.t!=null?esc(TEAMS[S.a].teams[S.t].name):esc(W_.parts[p].title));
+ bars.forEach(function(b,k){ var v=k<p?1:k>p?0:(p===0?prog0:1); b.style.transform='scaleX('+v.toFixed(3)+')'; }); }
+function show(n,dir,instant){
+ tyStop();
+ var old=cur?Z.scr[cur]:null, nw=Z.scr[n];
+ if(old&&old!==nw){ old.classList.remove('on','anim','ready'); if(!instant&&!RM){ old.classList.add(dir<0?'leaveR':'leave'); setTimeout(function(){ old.classList.remove('leave','leaveR'); },460); } }
+ $$('.op.sel',nw).forEach(function(b){b.classList.remove('sel')});
+ nw.classList.remove('leave','leaveR','on','anim','ready'); void nw.offsetWidth; nw.classList.add('on'); if(!instant) nw.classList.add('anim');
+ cur=n; busy=false;
+ if(n==='pts') playPts(instant||dir<0?'back':'start'); else { ppStop(); if(n!=='card') typeIn(nw,instant||dir<0); else nw.classList.add('ready'); }
+ bar(); ctl();
+ live.textContent=n==='pts'?W_.parts[0].title+'. '+W_.pts.map(function(x){return plain(x[1])}).join(' '):n==='area'?W_.q1:n==='card'?(Z.cn.textContent+'. '+W_.tap[CTX]+' Phone '+Z.num.textContent+'. '+Z.hrs.textContent+'. '+(CTX==='support'?W_.say+' ':'')+'Address: '+Z.ad.textContent+'.'):W_.q2+' '+plain((nw.classList.contains('short')?W_.hintS:W_.hint)[n.slice(5)]);
+ if(EMBED) tell({act:'state',screen:n,area:S.a,team:S.t});
+}
+/* part 1's points, one by one: each point's icon draws itself, its words are typed with the yellow caret, its key words
+   are highlighted, then it stays on its own long enough to read (about 0.4 seconds a word) before the next one starts,
+   and the earlier points dim. Then Carry on, whose ring fills (4 seconds) before part 2 begins by itself.
+   The clock pauses with the transport; previous / next step go to the previous / next point. */
+var pp=null, RING=4;
+function ppStop(){ if(!pp) return; var x=pp; pp=null; x.lp.on=false; if(x.cur){ x.cur.classList.remove('cur'); x.cur=null; } }
+function playPts(mode){
+ ppStop();
+ var scr=Z.scr.pts, CPS=30, rows=$$('.pt',scr).map(function(li,i){ return {li:li,paths:$$('.ic path',li),ty:$('.ty',li),ch:$$('.ty i:not(.k0)',li),k0:$('.ty i.k0',li),marks:$$('.ty mark',li),n:-1,words:plain(W_.pts[i][1]).split(' ').length}; });
+ var t=.3; rows.forEach(function(r){ r.t0=t; r.te=t+r.ch.length/CPS; r.he=r.te+.15+Math.max(1,r.marks.length)*.32+.25; r.hold=Math.max(1.5,r.words*.38+1-(r.he-r.t0)); t=r.he+r.hold; });
+ var last=rows[rows.length-1], end=last.he+.4, rA=end+.6, rB=rA+RING;
+ function sty(el,k,v){ if(el['_'+k]!==v){ el['_'+k]=v; el.style[k]=v; } }
+ var me={lt:0,rows:rows,end:end,rA:rA,rB:rB,cur:null};
+ function draw(lt){
+  rows.forEach(function(r,k){
+   var ap=ez(pr(lt,r.t0-.4,r.t0)); sty(r.li,'transform',ap>=1?'':'translateY('+((1-ap)*10).toFixed(1)+'px)');
+   var nx=rows[k+1], dim=nx?1-.5*ez(pr(lt,nx.t0-.35,nx.t0)):1; dim=lerp(dim,1,ez(pr(lt,end,end+.6)));
+   sty(r.li,'opacity',(ap*dim).toFixed(3));
+   r.paths.forEach(function(pa,j){ sty(pa,'strokeDashoffset',(1-ez(pr(lt,r.t0-.35+j*.1,r.t0+.3+j*.1))).toFixed(3)); });
+   var n=Math.max(0,Math.min(r.ch.length,Math.floor((lt-r.t0)*CPS)));
+   if(n!==r.n){ for(var c=0;c<r.ch.length;c++) r.ch[c].classList.toggle('on',c<n); r.n=n; }
+   r.marks.forEach(function(m,j){ var e=ez(pr(lt,r.te+.15+j*.32,r.te+.6+j*.32)); sty(m,'backgroundSize',(e*100).toFixed(1)+'% 100%'); m.classList.toggle('dk',e>.97); });
+  });
+  var act=null; rows.forEach(function(r){ if(lt>=r.t0-.2) act=r; });
+  var cu=null, cb=1; if(act&&lt<end+1){ cu=act.n>0?act.ch[act.n-1]:act.k0; if(lt>act.te) cb=Math.floor((lt-act.te)/.45)%2===0?1:0; }
+  if(cu!==me.cur){ if(me.cur) me.cur.classList.remove('cur'); if(cu) cu.classList.add('cur'); me.cur=cu; }
+  if(act) act.ty.style.setProperty('--cb',cb);
+  var rd=lt>=end; if(rd!==scr.classList.contains('ready')) scr.classList.toggle('ready',rd);
+  sty(Z.ring,'strokeDashoffset',(1-pr(lt,rA,rB)).toFixed(4));
+  var pg=Math.round(Math.min(1,lt/rB)*100)/100; if(pg!==prog0){ prog0=pg; if(cur==='pts'&&!tc) bar(); }
+ }
+ me.seek=function(x){ me.lt=Math.max(0,x); draw(me.lt); ctl(); };
+ me.at=function(){ var k=-1; rows.forEach(function(r,i){ if(me.lt>=r.t0-.4) k=i; }); return k; };
+ pp=me;
+ if(mode==='back'||RM){ me.lt=rA; draw(rA); if(mode==='back') setPlay(false); }      // going back to it: every point, and Carry on, waiting
+ else { scr.classList.remove('ready'); draw(0); }
+ me.lp=loop(function(dt){ if(pp!==me) return false; if(!dt) return true; me.lt+=dt; draw(me.lt);
+  if(me.lt>=rB){ ppStop(); toArea(); return false; } return true; });
+}
+function ptsNext(){ var me=pp; if(!me) return; var nx=null; me.rows.some(function(r){ if(r.t0-.4>me.lt+.05){ nx=r; return true; } });
+ if(nx) me.seek(nx.t0-.4); else if(me.lt<me.end) me.seek(me.end); else toArea(); }
+function ptsPrev(){ var me=pp; if(!me) return; var k=me.lt>=me.end?me.rows.length-1:me.at()-1; me.seek(k<0?0:me.rows[k].t0-.4); }
+function toArea(){ if(tc&&tc.p===1) return; setPlay(true); ppStop(); titleCard(1,function(){ show('area',1); }); }
+function pick(b){
+ if(busy||!b.closest('.scr.ready')) return; busy=true; b.classList.add('sel');
+ var a=b.getAttribute('data-a'), t=b.getAttribute('data-t');
+ setTimeout(function(){ setPlay(true);
+  if(t==null){ if(S.a!==a) S.t=null; S.a=a; titleCard(2,function(){ show('team-'+a,1); }); }
+  else { S.a=a; S.t=+t; fill(a,S.t); titleCard(3,function(){ show('card',1); }); }
+ },RM?150:480);
+}
+/* the transport */
+function where(){ if(tc) return {k:'title',p:tc.p}; if(cur==='pts') return {k:'pts',p:0}; if(cur==='area') return {k:'q',p:1}; if(cur&&cur.indexOf('team-')===0) return {k:'q',p:2}; if(cur==='card') return {k:'card',p:3}; return {k:'none',p:P}; }
+function canPart(p){ return p<=1||(p===2&&!!S.a)||(p===3&&!!S.a&&S.t!=null); }
+function goPart(p){ setPlay(true); if(p<=0) return home();
+ if(!canPart(p)) return;
+ if(p===1) titleCard(1,function(){ show('area',1); });
+ else if(p===2) titleCard(2,function(){ show('team-'+S.a,1); });
+ else { fill(S.a,S.t); titleCard(3,function(){ show('card',1); }); } }
+function endOf(p){ tcStop(true); ppStop(); tyStop(); setPart(p); placeT(); drawTC(99);
+ if(p===0) show('pts',-1,true); else if(p===1) show('area',-1,true); else show('team-'+S.a,-1,true); }
+function ctl(){ var w=where(), ch=w.k==='q'||w.k==='card'||(w.k==='title'&&w.p>=1);
+ $('#tp').classList.toggle('nav',ch); nn.classList.toggle('dn',w.k==='card'); $('span',nn).textContent=w.k==='card'?'Done':'Next';
+ bpl.disabled=!(w.k==='title'||w.k==='pts'||(!!ty&&!ty.typed));
+ bpp.disabled=w.k==='none';
+ bpr.disabled=w.k==='none'||(w.k==='title'&&w.p===0);
+ bnx.disabled=w.k==='none';
+ bnp.disabled=w.k==='none'; playIcon(); }
+function finish(){ setPlay(true); if(EMBED) tell({act:'done'}); }
+bpl.addEventListener('click',function(){ setPlay(!PLAY); });
+/* from 5.67: Back · Contents · Next on the questions and the card (Back on the card: choose the team again; Next: Done) */
+var nb=$('#nb'), nn=$('#nn'), nc=$('#nc');
+nb.addEventListener('click',function(){ var w=where(); setPlay(true); if(w.p>0) endOf(w.p-1); });
+nc.addEventListener('click',function(){ if(EMBED) tell({act:'contents'}); });
+nn.addEventListener('click',function(){ var w=where(); setPlay(true);
+ if(w.k==='title') tcSkip(); else if(w.k==='q'&&canPart(w.p+1)) goPart(w.p+1); else finish(); });
+bpp.addEventListener('click',function(){ var w=where(); goPart(Math.max(0,w.p-1)); });
+bnp.addEventListener('click',function(){ var w=where(); if(w.p<3&&canPart(w.p+1)) goPart(w.p+1); else finish(); });
+bpr.addEventListener('click',function(){ var w=where(); setPlay(true);
+ if(w.k==='title'){ if(w.p>0) endOf(w.p-1); }
+ else if(w.k==='pts') ptsPrev();
+ else if(w.p>0) endOf(w.p-1); });
+bnx.addEventListener('click',function(){ var w=where(); setPlay(true);
+ if(w.k==='title') tcSkip(); else if(w.k==='pts') ptsNext(); else if(w.k==='q'&&canPart(w.p+1)) goPart(w.p+1); else finish(); });
+function toTeams(dir){ endOf(2); }
+/* each time the page is reached it starts from the beginning: part 1's title card */
+function home(){ tyStop(); tcStop(true); ppStop(); setPlay(true); S.a=null; S.t=null; prog0=0; hideScreens(); titleCard(0,function(){ show('pts',1); }); }
+st.addEventListener('click',function(e){
+ var dn=e.target.closest('[data-act="done"]'); if(dn&&EMBED){ e.preventDefault(); tell({act:'done'}); return; }
+ if(e.target.closest('[data-act="carry"]')){ toArea(); return; }
+ var b=e.target.closest('.op'); if(b){ pick(b); return; }
+ if(e.target.closest('[data-act="change"]')){ setPlay(true); endOf(2); return; }
+ if(tc){ tcSkip(); return; }            // a tap during a title card or while the words are typed: get there sooner
+ if(ty){ tyStop(); return; }
+ if(pp&&pp.lt<pp.end){ setPlay(true); pp.seek(pp.end); }
+});
+D.addEventListener('keydown',function(e){ if(e.key==='Escape'&&EMBED){ tell({act:'leave'}); } });
+window.addEventListener('resize',fit);
+
+/* ===================== inside the guide: close, links to guide pages, where we are ===================== */
+function setCtx(c){ c=c==='support'?'support':'start'; if(c===CTX) return; CTX=c; Z.hvp.classList.toggle('ctx-support',CTX==='support'); fit(); if(P===3) setSub(subOf(3),false); }
+function tell(m){ m.hvt=1; try{ window.parent.postMessage(m,'*'); }catch(e){} }
+if(EMBED){
+ var bx=D.createElement('button'); bx.id='bx'; bx.type='button'; bx.setAttribute('aria-label','Home: the front of the guide'); bx.innerHTML=svg(HOUSE)+'<span>Home</span>'; $('#app').appendChild(bx);
+ bx.addEventListener('click',function(){ tell({act:'home'}); });
+ D.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; var m=/^index\.html#(.+)$/.exec(a.getAttribute('href')||''); if(!m) return;
+  e.preventDefault(); e.stopPropagation(); tell({act:'go',id:m[1]}); },true);
+ $$('a[href^="index.html#"]').forEach(function(a){ a.removeAttribute('target'); a.removeAttribute('rel'); });
+ if(Z.done){ Z.done.setAttribute('href','#done'); Z.done.setAttribute('role','button'); }
+ Z.call.setAttribute('target','_top'); Z.maps.setAttribute('target','_blank');
+ // each time the page is reached it starts from the beginning
+ window.addEventListener('message',function(e){ if(e.source!==window.parent) return; var m=e.data||{}; if(!m.hvt) return;
+  if(m.act==='hide'){ tcStop(true); tyStop(); ppStop(); return; }
+  if(m.act!=='open') return;
+  setCtx(m.ctx);
+  if(m.n>1) home();
+ });
+}
+
+/* ===================== pictures and checks ===================== */
+window.PRES={version:VERSION,teams:TEAMS,fit:fit,ctx:function(c){ setCtx(c); },
+ auto:function(){ return !!pp&&pp.lt>=pp.rA&&PLAY; }, busy:function(){ return !!tc||!!ty||(!!pp&&pp.lt<pp.end); },
+ at:function(){ return tc?'title':cur; }, part:function(){ return P; }, playing:function(){ return PLAY; },
+ point:function(){ return pp?(pp.lt>=pp.end?'end':pp.at()):null; }, ctl:function(){ return [bpp,bpr,bpl,bnx,bnp].map(function(b){ return !b.disabled; }); },
+ show:function(n,a,t){ tyStop(); tcStop(); ppStop();
+  if(a!=null) S.a=a; if(t!=null){ S.t=t; fill(a,t); } setPart(partOf(n)); placeT(); drawTC(99); show(n,1,true);
+  $$('.scr, .scr *').forEach(function(x){ x.style.animation='none'; }); }};
+
+/* ===================== start ===================== */
+function boot(){
+ Z.hvp.classList.toggle('ctx-support',CTX==='support'); setPart(0);
+ fit(); home();
+ if(EMBED) tell({act:'ready'});
+}
+if(D.fonts&&D.fonts.ready){ D.fonts.ready.then(boot) } else boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+ "title": "Welcome",
+ "parts": [
+  {
+   "tk": "Part 1",
+   "title": "Welcome",
+   "sub": "You’re in good hands",
+   "bar": "Part 1 of 3",
+   "carry": "Carry on",
+   "pts": [
+    [
+     "guide",
+     "This guide will help you [sign in to the GM Early Years App] on your iPhone."
+    ],
+    [
+     "steps",
+     "We’ll guide you [step by step], with help whenever you need it."
+    ],
+    [
+     "ctl",
+     "Go [at your own pace]. Tap {pause} to pause, {back} to go back or {next} to go on."
+    ]
+   ]
+  },
+  {
+   "tk": "Part 2",
+   "title": "A handy tip",
+   "sub": "Before you start",
+   "bar": "Part 2 of 3",
+   "carry": "Carry on",
+   "pts": [
+    [
+     "screens",
+     "If you can, [read this guide on another screen]."
+    ],
+    [
+     "family",
+     "For example, [a family member’s phone], a computer or a printed copy."
+    ],
+    [
+     "login",
+     "Then sign in on [your own iPhone], one step at a time."
+    ],
+    [
+     "book",
+     "Only have your iPhone? That’s fine. [Read each step, then do it]."
+    ]
+   ]
+  },
+  {
+   "tk": "Part 3",
+   "title": "How can we help?",
+   "sub": "Choose one",
+   "bar": "Part 3 of 3",
+   "ask": true,
+   "pts": [],
+   "rec": "Start here",
+   "opts": [
+    {
+     "go": "bys",
+     "ic": "signin",
+     "c": "#36C891",
+     "t": "Help me sign in",
+     "d": "We’ll check you’re ready, then show you each step."
+    },
+    {
+     "go": "s4",
+     "ic": "wrong",
+     "c": "#FFB547",
+     "t": "Something went wrong",
+     "d": "Tell us what happened and we’ll find out why."
+    },
+    {
+     "go": "s5",
+     "ic": "contact",
+     "c": "#4FA6F2",
+     "t": "Contact someone",
+     "d": "Your Health Visiting team and other contacts."
+    }
+   ]
+  }
+ ]
+}
