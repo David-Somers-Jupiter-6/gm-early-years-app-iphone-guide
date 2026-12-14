@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.86 (mock-up) – 14 Dec 2026
+- The old page order is back: Welcome and A handy tip, then Your Health Visiting team, then a new page, Help me sign in, then Before you sign in.
+- How can we help? is no longer in the Welcome. The Welcome is now two parts.
+- Help me sign in says why we check first and names the two parts, in the same look as Before you sign in.
+- Page counters now go to 53, and the Contents button's spoken page number matches the counter.
+
 ## 5.85 (trial) – 13 December 2026: mock-ups 5.64 to 5.84 in the trial
 David: “Come up with something that’s better. Show me. Create a trial of that.” The trial guide (`preview/`) is now mock-up 5.84 as version 5.85; the 21 mock-up rows in the revision history become one row. The live guide stays at 5.63.
 - Built by `scripts/make585.py` from 5.84. Checked: `check_next_back` (27/27) and `check_bar_bys_hsi` (17/17) on the trial page, `check_javascript`, `validate_site` (25/25); everything else on 5.84 (below), which has the same content.
