@@ -2,6 +2,32 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.85 (trial) – 13 December 2026: mock-ups 5.64 to 5.84 in the trial
+David: “Come up with something that’s better. Show me. Create a trial of that.” The trial guide (`preview/`) is now mock-up 5.84 as version 5.85; the 21 mock-up rows in the revision history become one row. The live guide stays at 5.63.
+- Built by `scripts/make585.py` from 5.84. Checked: `check_next_back` (27/27) and `check_bar_bys_hsi` (17/17) on the trial page, `check_javascript`, `validate_site` (25/25); everything else on 5.84 (below), which has the same content.
+- A side-by-side film (5.81 against the trial) of three moves was sent to David. The real-Safari screenshots run on the trial after this push.
+
+## Mock-up 5.84 – 13 December 2026: a short push between parts, in place of the title cards (mock-up only; trial and live are 5.63)
+From mock-up 5.83. David: “from the point of view of a UX professional? Do the transitions between sections work successfully? Are they clear? Are they professional? If not, change them.”
+- The review (recorded frame by frame): each part began with a cut to black (near-white in the Professional look), a light sweep and a large centred title card, about 2.6 seconds every time; Before you sign in and How to sign in added a 4.6-second “Part done” screen, so a change of part took about 8 seconds. Clear, but slow and theatrical, and the cut read as a flash.
+- **Now, in all nine presentations, a change of part is a short push**, as in an iPhone app: what is on screen slides 26 px and fades out (0.2 s), then the next part slides in from the other side and fades up (0.3 s). Forward slides left, Back slides right. The bar stays still. The heading is already in its place; no cut, no sweep, no title card.
+- Before you sign in and How to sign in: no “Part done” screen; each part’s content starts sooner (first point after 0.15 s, was 0.75 s; each step’s video after 0.4 s, was 1.2 s).
+- Back from an answer to its question (Help with NHS login and the others) pushes too.
+- Reduce Motion: parts change at once.
+- Built by `scripts/make584.py` from 5.83; designs `scripts/present584/`. Fixed during the build: on its first frame the animation clock can step a moment backwards, which made the first push clear the part it had just shown; the push now keeps its own phase.
+- Checked: the heading check at 16 iPhone sizes (1,104 screens, no problems); every screen of the six choosing presentations (544) and of Who can help (896), no problems; `check_next_back` (27/27, updated for the shorter move), `check_bar_bys_hsi` (17/17); Settings (26/26); the 5.69 bar test (25/30, the five that fail expect Next and Back to skip whole parts, as before 5.77); `check_iphone_sizes` (1584 checks), `check_javascript`, `validate_site` (25/25); recordings of the new moves in both looks. Not yet seen in real Safari.
+
+## Mock-up 5.83 – 13 December 2026: smooth moves, no flashes (mock-up only; trial and live are 5.63)
+From mock-up 5.82. David: “when you go between a page and another page, especially where there’s a video, you can sometimes see a flash of a screen … Check each one of the transitions.”
+- Recorded with Chromium slowed to a sixth of its speed (like an older iPhone opening a large presentation): each presentation opened with a white frame, then the old five media controls, then its heading that faded away; opening How to sign in showed about a quarter of a second of white; between two presentations the guide’s light background showed through; and How to sign in stayed on top of other pages when its page was left any other way (for example Safari’s Back swipe).
+- **Each presentation stays invisible until it has drawn itself, then fades in (0.2 s).**
+- **A curtain in the look’s own presentation colour** (dark in Dark cinema, light in Professional) covers every move into, out of and between presentations; it lifts after 2.5 s if a presentation ever fails to draw.
+- **How to sign in closes whenever its page is left**, however it is left.
+- Built by `scripts/make583.py` from 5.82 (guide only). Checked by recording the same slowed journeys before and after in both looks: no white frames, no old controls, nothing from underneath.
+
+## Mock-up 5.82 – 13 December 2026: fix: Contents from How to sign in (mock-up only; trial and live are 5.63)
+Found while recording the transitions: in How to sign in, Contents (top right, and in the bar) changed the page underneath but left the presentation on top, so the screen went dark. It now closes How to sign in first, then opens Contents. Built by `scripts/make582.py` from 5.81.
+
 ## Mock-up 5.81 – 13 December 2026: Find your team only inside Support Contacts (mock-up only; trial and live are 5.63)
 From mock-up 5.80. David: “find your team. That should be part of support contacts, not a separate find your team thing, or at least not for now.”
 - The start of the guide no longer stops at Your Health Visiting team: the welcome and How this guide works go straight on to Before you sign in, whose Back goes to How this guide works.

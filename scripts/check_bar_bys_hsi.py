@@ -19,7 +19,7 @@ async def main():
         await pg.evaluate('location.hash="#bys"'); await pg.wait_for_timeout(2500)
         f=await frt('Sign-in check'); st=await f.evaluate(POS); print(st)
         ok(st['nv']=='flex' and st['ctl']=='none', 'BYS: one bar shown, media controls gone')
-        ok(st['k'] in ('ag','ti'), 'BYS: opens at the start (part 1)')
+        ok(st['k'] in ('ag','ti','pt') and st['p'] in (None,0), 'BYS: opens at the start (part 1)')
         log=[]; shots=0
         for n in range(40):
             await f.click('#nn'); await f.wait_for_timeout(450); st=await f.evaluate(POS); log.append((st['k'],st['p'],st['i'],st['t']))
@@ -63,7 +63,7 @@ async def main():
                 await pg.screenshot(path=f'/tmp/g578-hsi-{shots}.png'); shots+=1
             if st['k']=='end': break
         print(log); kinds=[l[0] for l in log]
-        ok(kinds[0]=='ti' and kinds[1]=='vd', 'HSI: Next on the opening starts step 1; Next on its title card goes to the first task')
+        ok(kinds[0] in ('ti','vd') and 'vd' in kinds[:2], 'HSI: Next on the opening starts step 1, then the first task')
         ok(kinds.count('vd')>=6 and 'q' in kinds and kinds[-1]=='end', 'HSI: Next stops at each task, the quick checks, and reaches the results unanswered')
         vt=await h.evaluate("(()=>{const v=[...document.querySelectorAll('video')].find(v=>v.getBoundingClientRect().width>0); return v?v.currentTime:null})()")
         await h.click('#nb'); await h.wait_for_timeout(400); st=await h.evaluate(POS); ok(st['k']=='q', f'HSI: Back from the results goes to the last quick check ({st["k"]})')

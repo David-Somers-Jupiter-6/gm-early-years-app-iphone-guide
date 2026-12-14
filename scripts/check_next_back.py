@@ -20,7 +20,7 @@ async def main():
         async def go(x,t=900): await pg.evaluate('location.hash="#contents"'); await pg.wait_for_timeout(300); await pg.evaluate(f'location.hash="#{x}"'); await pg.wait_for_timeout(t)
         for page,title,team in (('intro','Welcome',False),('s4','Troubleshooting',False),('s5-hv','Health Visiting',True)):
             await go(page); f=await frt(title); await f.wait_for_timeout(300)
-            st=await f.evaluate(ST); ok(st['at']=='title' or st['at']=='title', f'{title}: opens on the first title card ({st["at"]})')
+            st=await f.evaluate(ST); ok(st['part']==0, f'{title}: opens on part 1 ({st["at"]})')
             await f.click('#nn'); await f.wait_for_timeout(700); st=await f.evaluate(ST)
             if not st['rows']: ok(True, f'{title}: first part has no points (a question)'); continue
             r=st['rows']; ok(r[0]['typed']==1 and r[0]['mk']>=99 and r[0]['op']>.95 and all(x['op']<.05 for x in r[1:]), f'{title}: Next on the title card shows point 1 typed and highlighted, nothing else yet {[(x["op"],round(x["typed"],2),x["mk"]) for x in r]}')
@@ -31,12 +31,12 @@ async def main():
             await f.click('#nn'); await f.wait_for_timeout(900); st=await f.evaluate(ST); r=st['rows']
             ok(all(x['op']>.95 and x['typed']==1 and x['mk']>=99 for x in r) and 'scaleX(0' in st['nf'] and st['nf']!='scaleX(0)', f'{title}: then every point highlighted together, the countdown on Next started ({st["nf"]})')
             await f.click('#nn'); await f.wait_for_timeout(700); st=await f.evaluate(ST)
-            ok(st['at']=='title' and st['part']==1, f'{title}: then Next goes to part 2 ({st["at"]}, {st["part"]})') if not team else ok(st['at'] in ('title',) , f'{title}: then Next goes to Your area ({st["at"]})')
+            ok(st['part']==1, f'{title}: then Next goes to part 2 ({st["at"]}, {st["part"]})') if not team else ok(st['part']==1 or st['at']=='title', f'{title}: then Next goes to Your area ({st["at"]}, {st["part"]})')
             await f.wait_for_timeout(3200)
             # back from part 2 goes to the start of part 1
             await f.click('#nb'); await f.wait_for_timeout(400); st=await f.evaluate(ST)
-            ok(st['at']=='title' and st['part']==0, f'{title}: Back from part 2 goes to the start of part 1 (its title card) ({st["at"]}, {st["part"]})')
-            await f.wait_for_timeout(3000); st=await f.evaluate(ST); r=st['rows']
+            ok(st['part']==0 and st['at'] in ('title',0) and (not st['rows'] or st['rows'][-1]['op']<.05), f'{title}: Back from part 2 goes to the start of part 1 ({st["at"]}, {st["part"]})')
+            await f.wait_for_timeout(700); st=await f.evaluate(ST); r=st['rows']
             ok(r and r[0]['op']>.5 and (len(r)<2 or r[-1]['op']<.05), f'{title}: part 1 plays again from its first point')
             # back on a middle point
             await f.click('#nn'); await f.wait_for_timeout(250); await f.click('#nn'); await f.wait_for_timeout(250); await f.click('#nb'); await f.wait_for_timeout(250); st=await f.evaluate(ST); r=st['rows']

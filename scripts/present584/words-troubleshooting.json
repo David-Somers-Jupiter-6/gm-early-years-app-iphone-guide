@@ -1,0 +1,50 @@
+{
+ "title": "Troubleshooting",
+ "parts": [
+  {
+   "tk": "Troubleshooting",
+   "title": "Let’s sort it out",
+   "sub": "Choose one",
+   "bar": "Troubleshooting",
+   "ask": true,
+   "pts": [],
+   "rec": "Start here",
+   "acc": [
+    "#FFB547",
+    "255,181,71"
+   ],
+   "bg": 4,
+   "ri": "tool",
+   "opts": [
+    {
+     "go": "bys",
+     "ic": "checks",
+     "c": "#36C891",
+     "t": "Not sure what’s wrong?",
+     "d": "Five quick checks will find it."
+    },
+    {
+     "go": "s4-nhs",
+     "ic": "nhs",
+     "c": "#4FA6F2",
+     "t": "Help with NHS login",
+     "d": "Signing in, passwords and security codes."
+    },
+    {
+     "go": "s4-gm",
+     "ic": "app",
+     "c": "#A68CF6",
+     "t": "Help with the App",
+     "d": "Your account, Activation Link and installing."
+    },
+    {
+     "go": "s4-help",
+     "ic": "help",
+     "c": "#FFB547",
+     "t": "Still need help?",
+     "d": "The GMDP Support Team will help you."
+    }
+   ]
+  }
+ ]
+}
