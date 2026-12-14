@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.96 (mock-up) – 14 Dec 2026
+David, on the Welcome: “Being able to stop and start the progress is really important. Right now, right at the bottom, it doesn’t look quite professional … highlight the pause button for a little longer when you highlight both.” (from the 5.95 trial)
+- Review: Pause was a bare icon over a 12 px word between two large buttons, so the most important control looked like the least important. Paused looked almost the same as playing. When the Welcome types “Tap ⏸ to pause, ← to go back or → to go on”, each button lit up and the next one switched the last one off, so Pause was lit for about half a second and Next for two. The countdown on Next washed it pale (Professional) or mint green (Dark cinema), which looked like a fault.
+- In all eleven presentations (they share the one bar), the centre control is now a round button the height of Back and Next, in their look: white in Professional, glass in Dark cinema. Its sign is larger, and its word is kept for VoiceOver. Contents, in the same place when a screen has finished, matches.
+- Paused, it fills like the main button, shows the play sign, says “Paused” just above it and breathes gently (a still ring with Reduce Motion). The part’s name above makes room for it.
+- In the Welcome, Pause now stays lit for 3.6 s with its own label, so it is still lit while Back and then Next light up. Tapping it ends its highlight at once.
+- The countdown on Next is a light tint of the button’s own colour.
+- Built by `scripts/make596.py`. Checked in Chromium: Next and Back 27/27, the bar in Before you sign in and How to sign in 17/17, 1,600 iPhone-size screens (0 problems), JavaScript (no fails), site checks 25/25, and the Welcome filmed in both looks (highlight, pause, play, countdown).
+
 ## 5.95 (trial) – 14 Dec 2026
 - David: “Add updates to the trial.” The trial is now mock-ups 5.90 to 5.94: Help me sign in in the new design, with the Done tick (Before you sign in comes back to it at the end, and How to sign in's Back too); the Activation Link example says what it is first; NHS login Support in the new design. The five mock-up rows in the revision history become one row. The live guide stays at 5.63.
 - Built by `scripts/make595.py` from 5.94. Checked on the trial page: `validate_site` (25/25), `check_javascript`, `check_iphone_sizes` (1,600 checks, 0 problems), `check_headings` (0 problems), `check_next_back` (27/27), `check_bar_bys_hsi` (17/17), the Help me sign in journeys (13/13 in each look) and NHS login Support's ways in and out (11/11 in each look). The real-Safari screenshots run after this push.
