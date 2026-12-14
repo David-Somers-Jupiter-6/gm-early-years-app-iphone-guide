@@ -2,6 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.87 (mock-up) – 14 Dec 2026
+- There is now one How to sign in page, the presentation's own. Reaching How to sign in (from Next, Contents, Search or a link) opens the step-by-step presentation straight away, behind the curtain like the other presentation pages.
+- Back from its first screen goes to Before you sign in. The old page (parts, Watch the whole sign-in, You will need, Begin) is no longer shown.
+
 ## 5.86 (mock-up) – 14 Dec 2026
 - The old page order is back: Welcome and A handy tip, then Your Health Visiting team, then a new page, Help me sign in, then Before you sign in.
 - How can we help? is no longer in the Welcome. The Welcome is now two parts.
