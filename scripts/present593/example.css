@@ -1,0 +1,22 @@
+/* ===== 5.93: Before you sign in, Part 4 Activation Link. The example now says what it is before it is shown: a line typed at
+   the top ("Look in Messages for a text from GMCA. It looks like this:"), then the text message as the iPhone's Messages app
+   shows it (the sender centred, the time, the grey bubble), then the link is highlighted and a yellow label points at it:
+   "This is your Activation Link". Dark cinema first, then Professional. ===== */
+.gxr.k-message{justify-content:flex-start}
+.gxr.k-message .gxs{transform-origin:50% 0}
+.gxi{width:100%;margin:0 0 14px;font-size:var(--fs,20px);line-height:1.32;font-weight:500;color:#EEF3F7}
+.msg .ph{padding:14px 14px 16px}
+.msg .ph-h{flex-direction:column;justify-content:center;gap:5px;padding:0 0 8px;margin:0;border-bottom:0}
+.msg .av{width:44px;height:44px;font-size:19px}
+.msg .ph-n{display:flex;align-items:center;gap:1px;font:600 14px/1.1 'Source Sans 3',sans-serif;color:inherit}
+.msg .ph-n svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.msg .ph-t{text-align:center;font:600 13px/1.25 'Source Sans 3',sans-serif;color:var(--mute);margin:0 0 9px}
+.msg .bb{display:block;max-width:90%;opacity:0}
+.msg .pin{position:relative;display:inline-flex;align-items:center;gap:9px;margin:13px 0 0 6px;padding:7px 14px 7px 7px;border-radius:14px;
+ background:var(--hl);color:#1B1500;font:700 17px/1.2 'Source Sans 3',sans-serif;opacity:0;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.msg .pin::before{content:'';position:absolute;left:18px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:var(--hl)}
+.msg .pin-i{flex:none;width:28px;height:28px;border-radius:50%;background:#1B1500;color:var(--hl);display:grid;place-items:center}
+.msg .pin-i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html[data-skin="pro"] .gxi{color:#1B2B36}
+html[data-skin="pro"] .msg .ph-t{color:#5C6B77}
+html[data-skin="pro"] .msg .pin{box-shadow:0 4px 12px rgba(15,42,61,.18)}

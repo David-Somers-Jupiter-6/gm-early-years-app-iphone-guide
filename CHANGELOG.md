@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.93 (mock-up) – 14 Dec 2026
+David: “The Activation link page shows an example, before explaining what was being shown. Do you think that looks professional? If not, could you review and implement a professional design?” Before you sign in, Part 4 Activation Link (from 5.92; nothing else changes):
+- Review: after the two points, the text message appeared on its own (with typing dots), and only afterwards did two labels below it say what it was, both with arrows pointing at the whole card rather than at the link. It showed first and explained after.
+- Now it says what it is first, then shows it, then points at the link. A line is typed first, as the points are: “Look in **Messages** for a text from **GMCA**. It looks like this:”. Then the text appears as the iPhone's Messages app shows it (GMCA in the middle at the top, “Text Message · Today 09:41”, the grey bubble), with no typing dots, because a text message never shows them. Then the link is highlighted and a yellow label pointing up at it says “This is your Activation Link”.
+- The line keeps its full size on every iPhone. Only the message shrinks, if it has to, to fit on the iPhone SE. It is sized to the screen as it is when it starts, because the first fit was measured on the opening screen, whose bar is shorter, and on the iPhone SE the message ran 6 px under the bar.
+- Built by `scripts/make593.py` (`scripts/present593/example.css`). Checked in Chromium: the example at the iPhone SE, iPhone 11 and 16 Pro Max in both looks (it fits; the line is 21–24 px); every question and example in Before you sign in fits on the SE and the iPhone 11; `check_bar_bys_hsi` (17/17), `check_next_back` (27/27), `check_headings`, `check_iphone_sizes` (1,600 checks, 0 problems), the Help me sign in journey (13/13), `check_javascript`, `validate_site`. Trial (5.89) and live (5.63) unchanged.
+
 ## 5.92 (mock-up) – 14 Dec 2026
 David: “Show me a mock-up of the done tick.” (From the 5.91 review: GOV.UK services show a list of tasks, each marked Done once finished.) From 5.91:
 - When Before you sign in is finished, Help me sign in shows Stage 1 as Done: a green tick in place of the 1, a green Done label and “All 5 checks done. Tap to go through them again.” Stage 2 is marked Up next. The words above become “The checks are done. Now sign in, one step at a time.”, the line under the heading says “Next: how to sign in”, and the line at the bottom fills half way in green. Next then opens How to sign in.
