@@ -1,4 +1,4 @@
-# Heading check (from 5.70; capitals from 5.72; Support Contacts from 5.73): every heading on every screen of all nine presentations at 16 iPhone sizes: capitals, the same size in every presentation on a phone, one line, clear of the line under it and the top-right button, that line fixed.
+# Heading check (from 5.70; capitals from 5.72; Support Contacts from 5.73; Help me sign in from 5.90): every heading on every screen of all nine presentations at 16 iPhone sizes: capitals, the same size in every presentation on a phone, one line, clear of the line under it and the top-right button, that line fixed.
 # usage: python3 scripts/check_headings.py http://127.0.0.1:PORT/preview/mockup-X.XX.html out.json [size indexes, e.g. 0,1,2]
 import asyncio, json, sys
 from playwright.async_api import async_playwright
@@ -28,7 +28,7 @@ async def main():
             async def meas(name,f):
                 await pg.wait_for_timeout(250); r=await f.evaluate(M)
                 if r: res.setdefault(f'{w}x{h}',{}).setdefault(name,[]).append(r)
-            for page,title in (('intro','Welcome'),('s4','Troubleshooting'),('s5','Support Contacts'),('s4-nhs','Help with NHS login'),('step-a','Check your NHS login'),('s5-gmdp','App Support')):
+            for page,title in (('intro','Welcome'),('s4','Troubleshooting'),('s5','Support Contacts'),('s4-nhs','Help with NHS login'),('step-a','Check your NHS login'),('s5-gmdp','App Support'),('signin','Help me sign in')):
                 await go(page); f=await frt(title)
                 for i in range(12):
                     try: await f.evaluate(f'PRES.show({i})')

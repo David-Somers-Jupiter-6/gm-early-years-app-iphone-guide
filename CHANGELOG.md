@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.90 (mock-up) – 14 Dec 2026
+David: “The Help Me Sign In page doesn’t follow the new design … it’s dark, so it doesn’t follow one design or the other … come up with something that looks professional and maybe is a little more helpful and intuitive.”
+- Help me sign in is now a presentation screen like the pages either side of it (Your Health Visiting team before it, Before you sign in after it): the same heading in capitals with its ring, the Contents button at the top right, the same background and the one bar (Back · Contents · Next). It follows the look chosen in Settings, Dark cinema or Professional; it was a dark card on a light page in both.
+- What it says: why we check first (“Most sign-in problems come from a few simple things. So we check those first.”), then the two stages in order as numbered cards joined by a line: 1 Before you sign in, marked Start here (5 quick checks, with five small bars), and 2 How to sign in (a short video for each step, with six small bars), then “Stuck at any point? We’ll show you what to do, and who can help.”
+- Next, or tapping Stage 1, opens Before you sign in; tapping Stage 2 opens How to sign in (for someone who has already done the checks); Back goes to Your Health Visiting team. The cards come in one after the other. Taller iPhones get more room between them; on the iPhone SE the small bars are left out so everything fits.
+- The curtain between presentations now also covers moves to and from Your Health Visiting team and Help me sign in, so the guide page underneath is never seen.
+- Built by `scripts/make590.py` (`scripts/present590/`: words and styles). Checked in Chromium: the page at 16 iPhone sizes in both looks, every heading the same size as the other presentations (`check_headings.py`, now including Help me sign in), `check_iphone_sizes` (1,600 checks, 0 problems), `check_next_back` (27/27), `check_bar_bys_hsi` (17/17), `validate_site`, `check_javascript`, and every way in and out of the page (13/13). Trial (5.89) and live (5.63) unchanged.
+
 ## 5.89 (trial) – 14 Dec 2026
 - Trial of mock-ups 5.86 to 5.88: the old page order back with the new Help me sign in page; one How to sign in page, which opens from every route; its first screen marks the big step. The live guide stays at 5.63.
 

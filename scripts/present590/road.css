@@ -1,0 +1,54 @@
+/* ===== 5.90: Help me sign in is a presentation screen: the road map of the two stages (Before you sign in, then How to sign in).
+   Dark cinema first, then the Professional look (html[data-skin="pro"]). Sizes are the same in both looks. ===== */
+.road .rd-lead{margin:0 2px 2px}
+.rd-list{gap:0;padding-top:16px}
+.hc.rd{align-items:flex-start;gap:14px;min-height:0;padding:14px 13px 14px 13px}
+.rd-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding-top:1px;
+ font:800 19px/1 Montserrat,sans-serif;color:#fff;background:rgba(var(--c-rgb),.2);box-shadow:inset 0 0 0 2px var(--c)}
+.hc.rd .hc-t{padding-top:1px}
+.hc.rd .hc-t b{font-size:19px;line-height:1.2}
+.hc.rd .hc-t small{margin-top:3px}
+.hc.rd .hc-a{align-self:center}
+.rd-p{display:flex;gap:5px;margin-top:10px}
+.rd-p i{display:block;width:22px;height:5px;border-radius:3px;background:var(--c)}
+/* the line from 1 to 2: in the gap between the cards, under the numbers */
+.rd-ln{display:block;width:2px;height:18px;margin-left:34px;border-radius:1px;background:linear-gradient(#36C891,#4FA6F2);opacity:.85}
+/* help is there at every step: a quiet panel under the cards */
+.rd-help{display:flex;gap:11px;align-items:center;margin:16px 0 0;padding:11px 14px 11px 12px;border-radius:16px;
+ background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:17px;line-height:1.3;color:#DCE6EE}
+.rd-help svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--teal);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* the cards come in one after the other, the line joins them, then the small bars light up */
+.scr.on.anim.road .rd-lead{animation:fIn .35s ease both}
+.scr.on.anim.road .hc.rd{animation:rdUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i)*.34s)}
+.scr.on.anim.road .rd-ln{animation:rdLn .3s ease both;animation-delay:.45s;transform-origin:50% 0}
+.scr.on.anim.road .rd-p i{animation:rdPip .3s ease both;animation-delay:calc(.75s + var(--i)*.3s + var(--k)*.06s)}
+.scr.on.anim.road .rd-help{animation:fIn .45s ease both;animation-delay:1.25s}
+@keyframes rdUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes rdLn{from{transform:scaleY(0)}}
+@keyframes rdPip{from{opacity:0;transform:scaleX(.2)}}
+/* taller screens: more room between the stages (only when it all still fits) */
+.road.roomy .rd-lead{margin-bottom:6px}
+.road.roomy .rd-list{padding-top:18px}
+.road.roomy .hc.rd{padding:18px 14px 17px 14px}
+.road.roomy .rd-ln{height:28px;margin-left:35px}
+.road.roomy .rd-help{margin-top:24px}
+/* smaller screens: closer together, then no small bars, then no help line (the cards and their words always stay) */
+.road.tight .rd-list{padding-top:14px}
+.road.tight .hc.rd{padding-top:11px;padding-bottom:11px}
+.road.tight .rd-ln{height:12px}
+.road.tight .rd-help{margin-top:12px;padding-top:9px;padding-bottom:9px}
+.road.tight .rd-p{margin-top:8px}
+.road.tight2 .hc.rd{padding:10px 12px 10px 12px;gap:12px}
+.road.tight2 .hc-a{display:grid}
+.road.tight2 .rd-p{display:none}
+.road.tight3 .hc-t small{display:block}
+.road.tight3 .rd-help{display:none}
+
+/* Professional: white cards as the guide's own, navy words */
+html[data-skin="pro"] .rd-n{color:#0F2A3D;background:rgba(var(--c-rgb),.16);box-shadow:inset 0 0 0 2px var(--c)}
+html[data-skin="pro"] .hc.rd.rec .rd-n{background:#fff}
+html[data-skin="pro"] .rd-ln{opacity:1}
+html[data-skin="pro"] .rd-help{color:#2D4150;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(15,42,61,.08)}
+
+/* the bar at the bottom: this page comes before both stages, so its line stays empty every time it is shown */
+#pg .bars i b{transform:scaleX(0)!important}
