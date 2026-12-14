@@ -1,0 +1,56 @@
+{
+ "title": "NHS login Support",
+ "start": "main",
+ "parts": [
+  {
+   "tk": "Support Contacts",
+   "title": "NHS login Support",
+   "sub": "Help with NHS login",
+   "bar": "Support Contacts",
+   "ans": true,
+   "pts": [],
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "ri": "nhs"
+  }
+ ],
+ "answers": {
+  "main": {
+   "sub": "Help with NHS login",
+   "ok": "NHS login has its own Help Centre and support team.",
+   "steps": [
+    "Each link below opens the NHS login website."
+   ],
+   "warn": "The GMDP Support Team can’t see or change NHS login accounts.",
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk",
+     "ic": "what",
+     "t": "NHS login Help Centre",
+     "d": "Answers to common problems"
+    },
+    {
+     "href": "https://help.login.nhs.uk/contact",
+     "ic": "help",
+     "t": "Contact NHS login",
+     "d": "If the Help Centre can’t help"
+    },
+    {
+     "href": "https://settings.login.nhs.uk/",
+     "ic": "idcard",
+     "t": "Change email or mobile",
+     "d": "In your NHS login settings"
+    },
+    {
+     "href": "https://help.login.nhs.uk/setupnhslogin",
+     "ic": "plus",
+     "t": "Set up an NHS login",
+     "d": "If you don’t have one yet"
+    }
+   ]
+  }
+ }
+}

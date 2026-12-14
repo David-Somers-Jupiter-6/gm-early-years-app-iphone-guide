@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.94 (mock-up) – 14 Dec 2026
+David: “Update the NHS login Support team page.” (page `s5-2`, from 5.93; nothing else changes)
+- The page was still in the old style (title box, a line of text, a list of four links). Its partner, GM Early Years App Support, has been a presentation since 5.66. Now NHS login Support is one too, in the same design and both looks: heading NHS LOGIN SUPPORT with its ring, small line “Help with NHS login”, Contents at the top right, and the one bar (Back · Contents · Done).
+- One card, as on GM Early Years App Support's answers: “NHS login has its own Help Centre and support team.” / “Each link below opens the NHS login website.” / “The GMDP Support Team can’t see or change NHS login accounts.” Then four tiles: NHS login Help Centre (Answers to common problems), Contact NHS login (If the Help Centre can’t help), Change email or mobile (In your NHS login settings), Set up an NHS login (If you don’t have one yet). The same four NHS login web addresses as before, in the order NHS login advises: Help Centre first, then contact.
+- Done and Back go back to where you came from (Support Contacts, Help with NHS login or GM Early Years App Support, at the same answer). Smaller iPhones: closer together, then without the website line, then without the first line. The four links always stay, with their descriptions. A link only shows a focus ring when a keyboard is used.
+- Built by `scripts/make594.py` (`scripts/present594/`: `words-nls.json`, `nls.css`); `check_headings.py` now includes it. Checked in Chromium: 16 sizes in both looks (all fit, least room 18 px), headings the same size as every presentation, every way in and out (11/11 in each look), the Help me sign in journey (13/13), `check_next_back` (27/27), `check_bar_bys_hsi` (17/17), `check_iphone_sizes` (1,600 checks, 0 problems), `check_javascript`, `validate_site`. The file is 4.91 MB; the publishing check stops at 5 MB. Trial (5.89) and live (5.63) unchanged.
+
 ## 5.93 (mock-up) – 14 Dec 2026
 David: “The Activation link page shows an example, before explaining what was being shown. Do you think that looks professional? If not, could you review and implement a professional design?” Before you sign in, Part 4 Activation Link (from 5.92; nothing else changes):
 - Review: after the two points, the text message appeared on its own (with typing dots), and only afterwards did two labels below it say what it was, both with arrows pointing at the whole card rather than at the link. It showed first and explained after.

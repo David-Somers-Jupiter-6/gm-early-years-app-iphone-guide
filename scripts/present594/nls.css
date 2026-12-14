@@ -1,0 +1,11 @@
+/* ===== 5.94: NHS login Support is a presentation screen: one card that says who can help, that the links open the NHS login
+   website and that the GMDP Support Team can't see NHS login accounts, then the four links. Smaller iPhones: closer together,
+   then without the line about the website, then without the first line, then the links' titles only. ===== */
+.an-st:empty{display:none}
+.nost .an-st{display:none}
+.nost .an-w{margin-top:12px}
+.nook .an-ok{display:none}
+.nook .an-w{margin-top:2px}
+/* a link only shows a ring when a keyboard is used (html.kb); the first link is focused as the page opens, for VoiceOver */
+.tile:focus-visible{outline:none}
+html.kb .tile:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
