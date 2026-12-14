@@ -2,6 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.88 (mock-up) – 14 Dec 2026
+- How to sign in now opens from Contents too. Contents changes page without changing the address, so 5.87 missed it and showed the old page. The old page's content is never shown now.
+- The first screen marks the big step. It says "You're ready to sign in" in green with a tick (darker green in Professional, for contrast), puts the heading in capitals like the other presentations, and says "This is the big step. Watch each short video, then do the same on your phone."
+
 ## 5.87 (mock-up) – 14 Dec 2026
 - There is now one How to sign in page, the presentation's own. Reaching How to sign in (from Next, Contents, Search or a link) opens the step-by-step presentation straight away, behind the curtain like the other presentation pages.
 - Back from its first screen goes to Before you sign in. The old page (parts, Watch the whole sign-in, You will need, Begin) is no longer shown.
