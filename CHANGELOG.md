@@ -2,6 +2,9 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.89 (trial) – 14 Dec 2026
+- Trial of mock-ups 5.86 to 5.88: the old page order back with the new Help me sign in page; one How to sign in page, which opens from every route; its first screen marks the big step. The live guide stays at 5.63.
+
 ## 5.88 (mock-up) – 14 Dec 2026
 - How to sign in now opens from Contents too. Contents changes page without changing the address, so 5.87 missed it and showed the old page. The old page's content is never shown now.
 - The first screen marks the big step. It says "You're ready to sign in" in green with a tick (darker green in Professional, for contrast), puts the heading in capitals like the other presentations, and says "This is the big step. Watch each short video, then do the same on your phone."

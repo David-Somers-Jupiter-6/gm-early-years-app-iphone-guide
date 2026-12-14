@@ -64,6 +64,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make586.py | 5.86 mock-up: old order back (Welcome, Handy tip → Your HV team → new Help me sign in page #signin → Before you sign in); Welcome loses How can we help?; counters 53 |
 | make587.py | 5.87 mock-up: one How to sign in page: #s3 opens the hsi presentation at once (PRESPAGE s3), hsi close on #s3 goes to #bys |
 | make588.py | 5.88 mock-up: #s3 opens hsi when shown by any route (MutationObserver), old page hidden; hsi first screen: You're ready to sign in, caps heading; hsi skin is html[data-skin=pro] |
+| make589.py | 5.89 trial = mock-up 5.88; mock-up rows 5.86-5.88 become one 5.89 row; writes preview/index.html |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |
