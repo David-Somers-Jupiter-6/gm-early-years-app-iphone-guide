@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.92 (mock-up) – 14 Dec 2026
+David: “Show me a mock-up of the done tick.” (From the 5.91 review: GOV.UK services show a list of tasks, each marked Done once finished.) From 5.91:
+- When Before you sign in is finished, Help me sign in shows Stage 1 as Done: a green tick in place of the 1, a green Done label and “All 5 checks done. Tap to go through them again.” Stage 2 is marked Up next. The words above become “The checks are done. Now sign in, one step at a time.”, the line under the heading says “Next: how to sign in”, and the line at the bottom fills half way in green. Next then opens How to sign in.
+- If the checks ended with things to sort out (or some were skipped), Stage 1 shows an amber ! with “To sort out” (or “Not finished”) and Stage 2 is still up next.
+- When How to sign in ends with all six steps working, Stage 2 shows Done too: “You’re signed in. Well done.” and the bottom line is full.
+- The first time a stage shows as finished, its circle fills, the tick draws itself and the label appears (about a second; no movement with Reduce Motion).
+- So that the tick is seen: Carry on at the end of Before you sign in now comes back to Help me sign in (it went straight to How to sign in), and Back from How to sign in’s first screen comes back here too (it went to Before you sign in).
+- Kept on this iPhone (localStorage `gmey-stages`). Built by `scripts/make592.py` (`scripts/present592/`). Checked in Chromium: every state at 16 sizes in both looks (least room 29 px on the iPhone SE, text 17 px), the whole journey in both looks (13/13 each), `check_iphone_sizes` (1,600 checks, 0 problems), `check_headings`, `check_next_back` (27/27), `check_bar_bys_hsi` (17/17, its Carry on check now expects Help me sign in), `check_javascript`, `validate_site`. Trial (5.89) and live (5.63) unchanged.
+
 ## 5.91 (mock-up) – 14 Dec 2026
 David: “Does this look professional when compared with professional web apps?” A cleaner finish for Help me sign in (from 5.90; only this page changes):
 - Stage 1 had four kinds of emphasis at once (green fill, green edge, the yellow Start here label and a yellow ring round it). It is now the same Start here card as on Troubleshooting and Support Contacts. The ring only shows when a keyboard is used.

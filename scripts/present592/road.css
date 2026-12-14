@@ -1,0 +1,73 @@
+/* ===== 5.90/5.91: Help me sign in is a presentation screen: why we check first, then the two stages in order (Before you sign in,
+   then How to sign in), then a line saying help is there at every step. Dark cinema first, then Professional
+   (html[data-skin="pro"]). Sizes are the same in both looks.
+   5.91 (professional finish): one emphasis on Stage 1 (the guide's own Start here card, no extra yellow ring); no small bars
+   (they read as progress already made) and no joining line; the help line is plain words, not a box that looks tappable. ===== */
+.road .rd-lead{margin:0 2px 2px}
+.rd-list{gap:14px;padding-top:16px}
+.hc.rd{align-items:center;gap:14px;min-height:0;padding:15px 13px 15px 13px}
+.rd-n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding-top:1px;
+ font:800 19px/1 Montserrat,sans-serif;color:#fff;background:rgba(var(--c-rgb),.2);box-shadow:inset 0 0 0 2px var(--c)}
+.hc.rd .hc-t b{font-size:19px;line-height:1.2}
+.hc.rd .hc-t small{margin-top:3px}
+.rd-p,.rd-ln{display:none}
+/* keyboard focus: shown only once a keyboard is used (html.kb), as a soft ring in the card's own colour. The card is focused when
+   the page opens so VoiceOver starts there; a tap never shows a ring (the yellow one doubled the Start here card's edge). */
+.hc.rd:focus-visible{outline:none}
+html.kb .hc.rd:focus-visible{outline:2px solid rgba(var(--c-rgb),.65);outline-offset:3px}
+/* help is there at every step: plain words under the cards */
+.rd-help{display:flex;gap:10px;align-items:flex-start;margin:20px 2px 0;font-size:17px;line-height:1.32;color:#C9D6E0}
+.rd-help svg{flex:none;width:22px;height:22px;margin-top:0;fill:none;stroke:var(--teal);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+/* the cards come in one after the other */
+.scr.on.anim.road .rd-lead{animation:fIn .35s ease both}
+.scr.on.anim.road .hc.rd{animation:rdUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--i)*.3s)}
+.scr.on.anim.road .rd-help{animation:fIn .45s ease both;animation-delay:.9s}
+@keyframes rdUp{from{opacity:0;transform:translateY(14px)}}
+/* taller screens: more room (only when it all still fits) */
+.road.roomy .rd-lead{margin-bottom:6px}
+.road.roomy .rd-list{gap:18px;padding-top:18px}
+.road.roomy .hc.rd{padding:19px 14px 19px 14px}
+.road.roomy .rd-help{margin-top:26px}
+/* smaller screens: closer together, then no help line (the cards and their words always stay) */
+.road.tight .rd-list{gap:12px;padding-top:14px}
+.road.tight .hc.rd{padding-top:11px;padding-bottom:11px}
+.road.tight .rd-help{margin-top:14px}
+.road.tight2 .hc.rd{padding:10px 12px 10px 12px;gap:12px}
+.road.tight2 .hc-a{display:grid}
+.road.tight3 .hc-t small{display:block}
+.road.tight3 .rd-help{display:none}
+/* the bar at the bottom: empty until a stage is done, half when one is, full when both are (5.92) */
+#pg .bars i b,#pg .bars i:nth-child(1) b{transform:scaleX(var(--rdp,0))!important;background:#36C891;transition:transform .5s ease .5s}
+
+/* ===== 5.92: a finished stage. Done: a green tick in place of its number and a green Done label. Finished with things to
+   sort out (Stage 1 only): an amber ! and an amber label. The stage still opens when tapped, to go through it again. ===== */
+.rd-n{position:relative}
+.rd-n svg{display:none;width:24px;height:24px;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rd-n .rd-ok{stroke:#04231A}
+.rd-n .rd-wn{stroke:#2A1A00}
+.hc.rd.st-done .rd-n,.hc.rd.st-issue .rd-n,.hc.rd.st-todo .rd-n{box-shadow:none}
+.hc.rd.st-done .rd-n{background:#36C891}
+.hc.rd.st-issue .rd-n,.hc.rd.st-todo .rd-n{background:#FFB547}
+.hc.rd[class*="st-"] .rd-num{display:none}
+.hc.rd.st-done .rd-ok,.hc.rd.st-issue .rd-wn,.hc.rd.st-todo .rd-wn{display:block}
+.rd-tag{display:none;position:absolute;right:12px;top:-10px;align-items:center;gap:4px;padding:5px 8px 4px 7px;border-radius:9px;
+ font:800 11px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#36C891;color:#04231A}
+.rd-tag svg{width:11px;height:11px;margin-top:-1px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.hc.rd.st-issue .rd-tag,.hc.rd.st-todo .rd-tag{background:#FFB547;color:#2A1A00}
+.hc.rd.st-issue .rd-tag svg,.hc.rd.st-todo .rd-tag svg{display:none}
+.hc.rd[class*="st-"] .rd-tag{display:inline-flex}
+/* the moment a stage has just been finished: the circle fills, the tick draws itself, then the label appears */
+.hc.rd.just .rd-n{animation:rdPop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.4s}
+.hc.rd.just .rd-ok path{stroke-dasharray:1;animation:rdTick .45s ease both;animation-delay:.7s}
+.hc.rd.just .rd-tag{animation:fIn .3s ease both;animation-delay:1s}
+@keyframes rdPop{0%{transform:scale(.55);background:transparent}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes rdTick{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hc.rd.just .rd-n,.hc.rd.just .rd-ok path,.hc.rd.just .rd-tag{animation:none}#pg .bars i b{transition:none}}
+html[data-skin="pro"] .hc.rd.st-done .rd-n{background:#36C891}
+html[data-skin="pro"] .hc.rd.st-issue .rd-n,html[data-skin="pro"] .hc.rd.st-todo .rd-n{background:#FFB547}
+
+/* Professional: white cards as the guide's own, navy words */
+html[data-skin="pro"] .rd-n{color:#0F2A3D;background:rgba(var(--c-rgb),.16);box-shadow:inset 0 0 0 2px var(--c)}
+html[data-skin="pro"] .hc.rd.rec .rd-n{background:#fff}
+html[data-skin="pro"] .rd-help{color:#3D4D59}
+html.kb[data-skin="pro"] .hc.rd:focus-visible{outline-color:rgba(14,97,133,.5)}

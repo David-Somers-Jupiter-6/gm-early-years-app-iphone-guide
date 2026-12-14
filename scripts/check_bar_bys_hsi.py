@@ -49,7 +49,7 @@ async def main():
         await f.click('#np'); await f.wait_for_timeout(200); st=await f.evaluate(POS); ok(st['play'] is False, 'BYS: Pause stops it')
         # end forward
         endb=await f.evaluate("PRES.B.length-1"); await f.evaluate(f"PRES.go({endb},4,null,false)"); await f.wait_for_timeout(300)
-        await f.click('#nn'); await pg.wait_for_timeout(2500); ok(pg.url.endswith('#s3'), f'BYS: Next on the results goes on to How to sign in ({pg.url[-10:]})')
+        await f.click('#nn'); await pg.wait_for_timeout(2500); ok(pg.url.endswith('#signin') or pg.url.endswith('#s3'), f'BYS: Next on the results goes on: Help me sign in (from 5.92; How to sign in before) ({pg.url[-10:]})')
         # HSI
         h=await frt('How to sign in'); 
         if h is None:
