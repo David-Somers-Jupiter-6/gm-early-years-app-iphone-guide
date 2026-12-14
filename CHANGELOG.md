@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.91 (mock-up) – 14 Dec 2026
+David: “Does this look professional when compared with professional web apps?” A cleaner finish for Help me sign in (from 5.90; only this page changes):
+- Stage 1 had four kinds of emphasis at once (green fill, green edge, the yellow Start here label and a yellow ring round it). It is now the same Start here card as on Troubleshooting and Support Contacts. The ring only shows when a keyboard is used.
+- The small coloured bars are gone: five full bars looked like “5 of 5 done”. The counts are in the words instead: “5 quick checks, so signing in works first time” and “6 short steps. Watch each one, then do the same.”
+- The short line joining the cards is gone (it looked like a stray mark); the numbers 1 and 2 show the order.
+- The help line is plain words, not a box that looked like a button.
+- Everything now fits the iPhone SE without leaving anything out. Built by `scripts/make591.py` (`scripts/present591/`). Checked in Chromium: 16 sizes in both looks, `check_headings` (same size as every presentation), `check_iphone_sizes` (1,600 checks, 0 problems), `check_next_back` (27/27), every way in and out (13/13 in each look), `check_javascript`, `validate_site`. Trial (5.89) and live (5.63) unchanged.
+
 ## 5.90 (mock-up) – 14 Dec 2026
 David: “The Help Me Sign In page doesn’t follow the new design … it’s dark, so it doesn’t follow one design or the other … come up with something that looks professional and maybe is a little more helpful and intuitive.”
 - Help me sign in is now a presentation screen like the pages either side of it (Your Health Visiting team before it, Before you sign in after it): the same heading in capitals with its ring, the Contents button at the top right, the same background and the one bar (Back · Contents · Next). It follows the look chosen in Settings, Dark cinema or Professional; it was a dark card on a light page in both.

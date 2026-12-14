@@ -66,6 +66,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make588.py | 5.88 mock-up: #s3 opens hsi when shown by any route (MutationObserver), old page hidden; hsi first screen: You're ready to sign in, caps heading; hsi skin is html[data-skin=pro] |
 | make589.py | 5.89 trial = mock-up 5.88; mock-up rows 5.86-5.88 become one 5.89 row; writes preview/index.html |
 | make590.py, `scripts/present590/` | 5.90 mock-up: Help me sign in (#signin) is a presentation: doc `#sig-doc` (from `#tsh-doc` + `words-signin.json` + `road.css`; a part with `road` = lead, two numbered stage cards `.hc.rd` with a line `.rd-ln` and small bars `.rd-p`, help panel `.rd-help`; levels `roomy` / `tight` / `tight2` / `tight3`), overlay `#sig-ov`, `html.sig-pres`, `chooser({sec:'signin',go:['bys','s3'],next:'bys'})`; PRESPAGE gains `hv` and `signin` |
+| make591.py, `scripts/present591/` | 5.91 mock-up (from 5.90): only `#sig-doc`: new words and `road.css` (no small bars or joining line, plain help line, keyboard ring only under `html.kb`) |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |

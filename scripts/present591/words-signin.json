@@ -1,0 +1,43 @@
+{
+ "title": "Help me sign in",
+ "parts": [
+  {
+   "tk": "Help me sign in",
+   "title": "Help me sign in",
+   "sub": "Here’s what happens",
+   "bar": "Stages 1 and 2",
+   "ask": true,
+   "road": true,
+   "pts": [],
+   "rec": "Start here",
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3,
+   "ri": "signin",
+   "lead": "Most sign-in problems come from a few simple things. So [we check those first].",
+   "help": "Stuck at any point? We’ll show you what to do, and who can help.",
+   "opts": [
+    {
+     "go": "bys",
+     "k": "Stage 1",
+     "c": "#36C891",
+     "rgb": "54,200,145",
+     "t": "Before you sign in",
+     "d": "5 quick checks, so signing in works first time.",
+     "n": 0
+    },
+    {
+     "go": "s3",
+     "k": "Stage 2",
+     "c": "#4FA6F2",
+     "rgb": "79,166,242",
+     "t": "How to sign in",
+     "d": "6 short steps. Watch each one, then do the same.",
+     "n": 0
+    }
+   ]
+  }
+ ]
+}
