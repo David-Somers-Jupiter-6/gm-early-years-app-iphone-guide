@@ -2,6 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.95 (trial) – 14 Dec 2026
+- David: “Add updates to the trial.” The trial is now mock-ups 5.90 to 5.94: Help me sign in in the new design, with the Done tick (Before you sign in comes back to it at the end, and How to sign in's Back too); the Activation Link example says what it is first; NHS login Support in the new design. The five mock-up rows in the revision history become one row. The live guide stays at 5.63.
+- Built by `scripts/make595.py` from 5.94. Checked on the trial page: `validate_site` (25/25), `check_javascript`, `check_iphone_sizes` (1,600 checks, 0 problems), `check_headings` (0 problems), `check_next_back` (27/27), `check_bar_bys_hsi` (17/17), the Help me sign in journeys (13/13 in each look) and NHS login Support's ways in and out (11/11 in each look). The real-Safari screenshots run after this push.
+
 ## 5.94 (mock-up) – 14 Dec 2026
 David: “Update the NHS login Support team page.” (page `s5-2`, from 5.93; nothing else changes)
 - The page was still in the old style (title box, a line of text, a list of four links). Its partner, GM Early Years App Support, has been a presentation since 5.66. Now NHS login Support is one too, in the same design and both looks: heading NHS LOGIN SUPPORT with its ring, small line “Help with NHS login”, Contents at the top right, and the one bar (Back · Contents · Done).
