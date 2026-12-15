@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.09 (mock-up) – 15 Dec 2026
+David: "is there any way we could … have another option in settings for the previous format, as in the early years app title boxes and the rest of it, the icons and everything else? … See if it's feasible. See how we would do it." (from 6.08)
+- Settings > Look has a third choice, **Classic pages** ("Pages with title boxes"), kept on the iPhone like the other two (`gmey-skin` = `classic`, `<html data-skin="classic">`). The page now says "Choose how the guide looks."
+- In Classic pages, reaching a page shows the guide's own page (title box, icons, list) instead of opening its presentation: Introduction, How this guide works, Your Health Visiting team (both), Let's sign in, Troubleshooting, NHS login problems, Check your NHS login, App problems (the old list and its problem pages), Support Contacts, NHS login Support team, GM Early Years App Support.
+- Before you sign in, How to sign in and Find your team have no old pages with their content (their pages always opened them), so in Classic pages they show their page with its Start/Begin card, and open when it is tapped, in the light look.
+- Switching look takes effect at once, without reloading. Dark cinema and Professional are unchanged.
+- On the iPhone SE the three looks are a little closer together so Settings still fits.
+- Built by `scripts/make609.py`. Checked in Chromium: Classic pages journeys (`scripts/check_classic_pages.py`, 31/31: every presentation page shows its own page with nothing opening, no curtain left, the team card opens Find your team in the light look, App problems → Partner's details used, Start the checks opens Before you sign in, back to Dark cinema opens the presentations again, Start the guide → Introduction → Your Health Visiting team → Let's sign in → Before you sign in → How to sign in); the 15 pages in Classic pages fit at all 16 iPhone sizes; 1,600 iPhone-size screens (0 problems); Help with the App 34/34; Next and Back 20/20; the bar 17/17; the team card 21/21; Done ticks 8/8; Let's sign in 13/13; NHS login Support 11/11.
+
 ## 6.08 (mock-up) – 15 Dec 2026
 David, with Help with the App's "Partner's details used" beside the old page: "I prefer the older format … split up into the issue, who can help, what to do. That works far better … And for problems, that I think works a lot better. So can you change it to that kind of format?" (from 6.07)
 - Help with the App's answers (Part 3 What to do) are set out as on the old problem pages, in both looks: the reassuring line above the card ("Your team can put this right.", with the old "i" sign), then one card with three labelled rows, each with its own sign: **The issue** (slate), **Who can help** (magenta, the name in bold), **What to do** (green tick), with thin lines between; then the way forward, Your Health Visiting team (Find their number). No Activation Link keeps "Don't set up another App account while you wait."
