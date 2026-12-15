@@ -1,0 +1,199 @@
+{
+ "title": "Help with the App",
+ "parts": [
+  {
+   "tk": "Part 1",
+   "title": "The App",
+   "sub": "3 things to know",
+   "bar": "Part 1 of 3",
+   "carry": "Carry on",
+   "acc": [
+    "#A68CF6",
+    "166,140,246"
+   ],
+   "bg": 2,
+   "pts": [
+    [
+     "app",
+     "Your [Health Visiting team] sets up your GM Early Years App account."
+    ],
+    [
+     "idcard",
+     "The account is for the [account holder]: the child’s mother or primary carer."
+    ],
+    [
+     "quick",
+     "Most App problems are [quick to put right]. Let’s find yours."
+    ]
+   ]
+  },
+  {
+   "tk": "Part 2",
+   "title": "What’s happening?",
+   "sub": "Choose one",
+   "bar": "Part 2 of 3",
+   "ask": true,
+   "pts": [],
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "qs": {
+    "main": {
+     "sub": "Choose one",
+     "opts": [
+      {
+       "q": "holder",
+       "ic": "idcard",
+       "c": "#A68CF6",
+       "t": "It’s about the account holder",
+       "d": "The wrong person, or someone else’s details."
+      },
+      {
+       "a": "nomatch",
+       "ic": "swap",
+       "c": "#4FA6F2",
+       "t": "My details don’t match",
+       "d": "The App and NHS login are different."
+      },
+      {
+       "a": "activation",
+       "ic": "sms",
+       "c": "#36C891",
+       "t": "No Activation Link",
+       "d": "The text hasn’t arrived."
+      }
+     ],
+     "setup": {
+      "h": "Getting set up",
+      "items": [
+       {
+        "go": "inst",
+        "ic": "install",
+        "t": "Install the App"
+       },
+       {
+        "go": "a2hs",
+        "ic": "homeadd",
+        "t": "Add to Home Screen"
+       }
+      ]
+     }
+    },
+    "holder": {
+     "sub": "The account holder",
+     "opts": [
+      {
+       "a": "who",
+       "ic": "people",
+       "c": "#A68CF6",
+       "t": "It’s for the wrong person",
+       "d": "It was set up in someone else’s name."
+      },
+      {
+       "a": "partner",
+       "ic": "mobile",
+       "c": "#4FA6F2",
+       "t": "A partner’s details were used",
+       "d": "Their email address or mobile number."
+      },
+      {
+       "a": "someone",
+       "ic": "family",
+       "c": "#36C891",
+       "t": "Someone else wants to sign in",
+       "d": "For example, a partner or grandparent."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tk": "Part 3",
+   "title": "What to do",
+   "sub": "",
+   "bar": "Part 3 of 3",
+   "ans": true,
+   "pts": [],
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3
+  }
+ ],
+ "answers": {
+  "who": {
+   "sub": "Wrong account holder",
+   "ok": "Your team can put this right.",
+   "issue": "Your App account was set up for the wrong person.",
+   "who": "Your Health Visiting team",
+   "todo": "Ask the team to set it up for the [account holder]: the child’s mother or primary carer.",
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "partner": {
+   "sub": "Partner’s details used",
+   "ok": "Your team can put this right.",
+   "issue": "Your App account was set up with your partner’s email address or mobile number, not your own.",
+   "who": "Your Health Visiting team",
+   "todo": "Ask the team to change your App account to [your own] email address and mobile number.",
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "someone": {
+   "sub": "Someone else signing in",
+   "ok": "Here’s how it works.",
+   "issue": "Only the account holder can sign in. A partner or relative can’t sign in for them.",
+   "who": "Your Health Visiting team",
+   "todo": "The account holder signs in with [their own] NHS login.",
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "nomatch": {
+   "sub": "Details don’t match",
+   "ok": "Your team can put this right.",
+   "issue": "Your App account has an email address or mobile number that doesn’t match your NHS login.",
+   "who": "Your Health Visiting team",
+   "todo": "Ask the team to update your App account so it [matches your NHS login].",
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "activation": {
+   "sub": "No Activation Link",
+   "ok": "A new link can be sent to you.",
+   "issue": "Your Activation Link hasn’t arrived.",
+   "who": "Your Health Visiting team",
+   "todo": "Check your [texts], and that the link went to [your own] mobile number. Still no link? Ask the team to send a new one.",
+   "warn": "Don’t set up another App account while you wait.",
+   "tiles": [
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  }
+ }
+}

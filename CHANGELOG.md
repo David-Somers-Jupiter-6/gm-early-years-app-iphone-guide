@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.08 (mock-up) – 15 Dec 2026
+David, with Help with the App's "Partner's details used" beside the old page: "I prefer the older format … split up into the issue, who can help, what to do. That works far better … And for problems, that I think works a lot better. So can you change it to that kind of format?" (from 6.07)
+- Help with the App's answers (Part 3 What to do) are set out as on the old problem pages, in both looks: the reassuring line above the card ("Your team can put this right.", with the old "i" sign), then one card with three labelled rows, each with its own sign: **The issue** (slate), **Who can help** (magenta, the name in bold), **What to do** (green tick), with thin lines between; then the way forward, Your Health Visiting team (Find their number). No Activation Link keeps "Don't set up another App account while you wait."
+- Words from the old pages, with two issues made into real issues: "Your App account was set up for the wrong person." and "Your Activation Link hasn't arrived." (What to do starts "Check your texts").
+- On small screens the rows close up, then the line above the card goes, then the small line on the tile (`tightr`, `nook`, `nosm`, `tightr2`).
+- Only Help with the App changes; Help with NHS login keeps its numbered steps for now.
+- Built by `scripts/make608.py` (words `scripts/present608/words-app.json`). Checked in Chromium: every answer fits at all 16 iPhone sizes in both looks (least room 21 px; No Activation Link on the iPhone SE in Safari 27 px); Help with the App's ways in and out 34/34; 1,600 iPhone-size screens (0 problems); headings (0 problems); Next and Back 20/20; the bar 17/17; the team card 21/21; Done ticks this visit only 8/8; JavaScript passes.
+
 ## 6.07 (mock-up) – 15 Dec 2026
 David: “Update Find your team in contacts to be the same as find your team in the before you start section.” (from 6.06)
 - Your Health Visiting team opened from Support Contacts (page `s5-hv`) now shows the same card as from the start of the guide (page `hv`): the line under the heading says “Here if you need them” (was “Call them for help”); the extra line “Say you need help signing in to the GM Early Years App.” has gone, so long team names are no longer shortened to make room; and above the buttons, the same kind of line says what to do next, **“When you’re ready, tap Done to go back.”**, with the same yellow ring, here on the green Done (the start keeps “When you’re ready, tap Next to sign in.” on Next).
