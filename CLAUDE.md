@@ -79,6 +79,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make601.py | 6.01 mock-up (from 6.00): `#hvt-doc` card: `.tile .k` kickers (`W_.kcall` Tap to call, `W_.kmaps` Tap to open in Maps); Maps tile = `.mp` drawn map (`MAPART`, pin `.pn` drops, `.pl` pulse) + `.mr` row (map sign `MAPSIGN` in `.ci`, `.th` square map `THUMB` under `nomap`, address, `.go`); `.can` They can + 3 ticks (`W_.can`, `[x]` = bold) after `.cd`; `.tap` hidden; LV = tightc, mapm, shortn (index 3), nogo, cdS, nomap, adS, canc, sayS (`W_.sayS`); hint fades in at 1.5 s, ring at 2.2 s |
 | make602.py | 6.02 mock-up (from 6.01): `MAPART`/`THUMB` redrawn in stronger colours (yellow main road, parks, river, larger red pin `#D7263D`; pulse `.pl` a red ring, `vector-effect`); `MAPSIGN` filled white map (inline styles) on `#1F78D1` |
 | make603.py | 6.03 trial = mock-up 6.02; mock-up rows 5.99–6.02 become one 6.03 row; writes preview/index.html. Live is 5.63 |
+| make604.py | 6.04 mock-up (from the 6.03 trial): `gmey-stages` in **sessionStorage** (this visit only; the guide's writer and `#sig-doc` `stages()`; localStorage copy removed on load). Check: `scripts/check_stages_visit.py URL`. `#a2hs` under `html.ah-home`: `.ah-done` (“already on your Home Screen … how it was done”) plus `.ah-steps` |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |

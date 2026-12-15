@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.04 (mock-up) – 15 Dec 2026
+David, with a screenshot of Let’s sign in showing All done on a new visit: “it’s saving what you’ve done from previous instances rather than the current instance … I really like the fact that it updates … But … when you first go in there, you don’t want it to do that … because it’s not accurate.” And: “add to home screen … once you’ve added it, it doesn’t show the information. I want it to show the information anyway, because you don’t know what you don’t know.” (from the 6.03 trial)
+- **Done ticks are for this visit only.** They were kept on the iPhone for good (since 5.92). Now they are kept only while the guide is open: a new Safari tab, or the Home Screen app opened afresh, starts with no ticks. Within a visit the ticks stay as you move around and come back to Let’s sign in. The old lasting ticks are removed when the guide opens.
+- **Add to Home Screen shows its steps from the Home Screen too.** A green line at the top says the guide is already on the Home Screen, “Here is how it was done, if you ever need it again.”, then the same steps as in Safari. It fits on every iPhone size.
+- Built by `scripts/make604.py`. New check `scripts/check_stages_visit.py` (an older version’s lasting ticks are ignored and removed; a tick shows within the visit; a new tab starts clean), both looks 8/8; it fails on 6.03, as it should. Done ticks journey 13/13. JavaScript (34 pass).
+
 ## 6.03 (trial) – 15 Dec 2026
 David, asked whether to put 6.02 on the trial: “Yes please”.
 - The trial is now mock-ups 5.99 to 6.02: Your Health Visiting team finds your team first; its card reads top to bottom (the team, Tap to call, Tap to open in Maps with a small map in clear colours, what they can do), then “When you’re ready, tap Next to sign in.” with Next ringed; Help me sign in is called Let’s sign in and starts “You’re ready to sign in.” The four mock-up rows in the revision history are one 6.03 row.
