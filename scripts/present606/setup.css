@@ -1,0 +1,23 @@
+/* 6.06: Help with the App: under the problems, a separate row for the two set-up guides (Install the App, Add to Home Screen) */
+.su{margin-top:20px}
+.su-h{display:flex;align-items:center;gap:10px;margin:0 2px 9px;font:800 12.5px/1 Montserrat,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.su-h::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+.su-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile.su-t{min-height:58px;padding:8px 10px 8px 8px;gap:9px;border-radius:15px;background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16);color:#fff}
+.tile.su-t:active{background:rgba(255,255,255,.14)}
+.tile.su-t .ci{width:38px;height:38px;background:rgba(255,255,255,.13);color:#fff}
+.tile.su-t .ci svg{width:21px;height:21px}
+.tile.su-t b{font:700 16px/1.2 'Source Sans 3',system-ui,sans-serif}
+.ask.tight .su{margin-top:14px}.ask.tight2 .su{margin-top:10px}.ask.tight2 .su-h{margin-bottom:7px}.ask.tight2 .tile.su-t{min-height:48px;padding-top:5px;padding-bottom:5px}
+.ask.tight2 .tile.su-t .ci{width:34px;height:34px}
+.scr.on.anim .su{animation:fIn .3s ease both;animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.scr.on.anim .su{animation:none}}
+html.kb .tile.su-t:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+html[data-skin="pro"] .su-h{color:#4A5E6B}
+html[data-skin="pro"] .su-h::after{background:rgba(15,42,61,.14)}
+html[data-skin="pro"] .tile.su-t{background:#fff;box-shadow:0 1px 2px rgba(15,42,61,.08),inset 0 0 0 1.5px rgba(15,42,61,.12);color:#0F2A3D}
+html[data-skin="pro"] .tile.su-t:active{background:#EEF4F8}
+html[data-skin="pro"] .tile.su-t .ci{background:#E7F1F6;color:#0E6185}
+/* a choice only shows a ring when a keyboard is used (html.kb), as in NHS login Support (5.94); the first choice is still focused for VoiceOver */
+.hc:focus-visible,.tile:focus-visible{outline:none}
+html.kb .hc:focus-visible,html.kb .tile:focus-visible{outline:3px solid var(--hl);outline-offset:3px}

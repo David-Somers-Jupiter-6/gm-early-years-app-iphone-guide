@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.06 (mock-up) – 15 Dec 2026
+David, on Stage 3 Troubleshooting, App problems: “How can we do that in the current format? … there’s an awful lot of options … Maybe it needs separating out … two there which are like additions rather than problems: How to install the App and Add to Home Screen … easy to use and polished and professional.” (from 6.05)
+- App problems (page `s4-gm`) was an old-style list of seven links. It is now **Help with the App**, a presentation in the same design as Help with NHS login, in both looks:
+  - **Part 1 The App** (3 things to know): your Health Visiting team sets up your account; it is for the account holder, the child’s mother or primary carer; most App problems are quick to put right.
+  - **Part 2 What’s happening?** Three choices, not seven: *It’s about the account holder* (then: it’s for the wrong person / a partner’s details were used / someone else wants to sign in), *My details don’t match*, *No Activation Link*. Under them, set apart under its own heading **Getting set up**, two smaller tiles: *Install the App* and *Add to Home Screen* (the existing step pages; coming back opens the question again).
+  - **Part 3 What to do**: the answer, in the words of the old problem page, with your Health Visiting team as the way forward. No Activation Link also says “Don’t set up another App account while you wait.” (from While you wait).
+- Back from an answer goes back to its question and forgets the answer, so coming back from a page chosen on the question opens the question, not an old answer.
+- The old problem pages stay for Contents, Search and other links. Every presentation’s heading list gains “The App” (no size change).
+- Built by `scripts/make606.py` (words `scripts/present606/words-app.json`, style `setup.css`); new doc `#app-doc` from `#nhs-doc`, with its fonts from the guide (6.05). The guide is 3.95 MB.
+- Checked in Chromium: the ways in and out (`scripts/check_app_help.py`: Troubleshooting → Help with the App, the choices and answers, the team tile and back, Getting set up → Add to Home Screen and Install the App and back, Done → Troubleshooting), both looks 34/34; every screen fits at all 16 iPhone sizes (least room 19 px, iPhone SE); 1,600 iPhone-size screens (0 problems); headings on 73 screens (0 problems); Next and Back 20/20; the bar 17/17; the team card 20/20; Done ticks this visit only 8/8; the buttons lesson 68/68; Let’s sign in, Done ticks and NHS login Support journeys 13/13, 13/13, 11/11; JavaScript (35 pass).
+
 ## 6.05 (mock-up) – 15 Dec 2026
 Housekeeping needed for David’s next request (App problems as a presentation); nothing on screen changes.
 - Each of the eleven presentations carried its own copy of the guide’s two fonts (Source Sans 3 and Montserrat, about 100 KB). The guide was 4.96 MB, and `validate_site.py` stops at 5 MB, so one more presentation would have been too big.
