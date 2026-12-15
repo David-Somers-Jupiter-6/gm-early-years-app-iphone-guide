@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.00 (mock-up) – 15 Dec 2026
+David, on the team’s card: “If there’s a pause … when your team information is displayed, then the user needs to know to click next … If they don’t know they’ve got to select next, they won’t do it. They’ll get frustrated.” And: walk through every update to check it is logical and easy to use.
+- Walk-through of the journey from the Handy tip: Find your team moves on by itself (Next counts down); the area and team screens ask a question; Let’s sign in has a big Before you sign in card marked Start here. The team’s card was the one screen that simply waited, with nothing on it saying what to do. In 5.99 the only clue was a small “Up next  Let’s sign in” label.
+- On that card (from the start of the guide), the line above the buttons now says **“When you’re ready, tap Next to sign in.”**, with Next highlighted. It is larger and darker than the part labels and sits in the room of the label and the three progress lines (25 px either way, so nothing moves).
+- 1.2 seconds after the card appears (time to read the team’s name), **Next gets the yellow ring** the Welcome uses to teach the buttons, gently breathing (still with Reduce Motion). VoiceOver reads the same sentence at the end of the card.
+- From Support Contacts the card is as before (Done, no ring).
+- Version 6.00 follows 5.99, as 4.00 followed 3.99.
+- Built by `scripts/make600.py`. New check `scripts/check_team_card_next.py`: ring and line at 320, 375, 414 and 440 wide (20/20). Checked in Chromium: the journey Find your team → card → Next → Let’s sign in (both looks, SE and iPhone 11), 1,600 iPhone-size screens (0 problems), headings (0 problems), Next and Back 20/20, the bar 17/17, JavaScript (34 pass), Let’s sign in / Done ticks journeys 13/13 in both looks.
+
 ## 5.99 (mock-up) – 15 Dec 2026
 David, on what comes after Your Health Visiting team: “I'm trying to get away from it just being a problem rather than just being this is how you do it … Are you ready to sign into your account? … really professional, really clear and easy to use.” Then: “mock-up the new changes.” (from the 5.98 trial)
 - Your Health Visiting team finds the team first. Part 1 is now **Find your team**, with two lines: “First, let’s find your Health Visiting team. They set up your account.” and “Choose your area, then your team. We’ll show you how to contact them.” (It had four lines about what the team can do, before you had chosen a team.)
