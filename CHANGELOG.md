@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.03 (trial) – 15 Dec 2026
+David, asked whether to put 6.02 on the trial: “Yes please”.
+- The trial is now mock-ups 5.99 to 6.02: Your Health Visiting team finds your team first; its card reads top to bottom (the team, Tap to call, Tap to open in Maps with a small map in clear colours, what they can do), then “When you’re ready, tap Next to sign in.” with Next ringed; Help me sign in is called Let’s sign in and starts “You’re ready to sign in.” The four mock-up rows in the revision history are one 6.03 row.
+- Built by `scripts/make603.py` (writes `preview/index.html`). Live stays 5.63.
+- Checked in Chromium: 1,600 iPhone-size screens (0 problems), every team’s card on the iPhone SE and iPhone 11 from the start and from Support Contacts, the ring and the line 20/20, the buttons lesson 68/68, Next and Back 20/20, the bar 17/17, headings (0 problems), JavaScript (34 pass), site checks 25/25, Let’s sign in / Done ticks / NHS login Support journeys in both looks (13/13, 13/13, 11/11).
+
 ## 6.02 (mock-up) – 15 Dec 2026
 David, with a screenshot of the team’s card on his iPhone: “Can you make the map icon / image any clearer, or use less washed out colours”.
 - The drawn map (across the top of the Maps tile, and the small square map on smaller iPhones) is redrawn in clearer, stronger colours, like a real map: a yellow main road with an orange edge, white side roads with grey edges, green parks, a blue river and grey buildings. They sit in the middle of the picture, so they still show when the map is low (52 px).
