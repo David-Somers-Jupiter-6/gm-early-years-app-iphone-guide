@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.98 (trial) – 15 Dec 2026
+David: “Add 5.97 to the trial.”
+- The trial is now mock-ups 5.96 and 5.97: Pause is a round button and Paused is plain to see; the Welcome has a part of its own for the buttons, Using this guide. The two mock-up rows in the revision history are one 5.98 row.
+- Built by `scripts/make598.py` (writes `preview/index.html`). Live stays 5.63.
+- Checked in Chromium: 1,600 iPhone-size screens (0 problems), the buttons lesson 68/68 (SE and iPhone 11, both looks), Next and Back 24/24, the bar in Before you sign in and How to sign in 17/17, headings (0 problems), JavaScript (34 pass), site checks 25/25, Help me sign in / Done ticks / NHS login Support journeys.
+
 ## 5.97 (mock-up) – 15 Dec 2026
 David, on the Welcome: “Make it a lot more professional … it goes through the controls, but it doesn't do it very well. Since it's really important to get that information over and it's clear, easy to understand … see if you can make it a lot better.” (from mock-up 5.96)
 - Review: the buttons were one crowded sentence at the end of Part 1 (“Tap ⏸ to pause, ← to go back or → to go on”) with small symbols inside the words. Each button lit up for a moment as its symbol was typed, so the lesson was over before it could be read. The labels sat on top of the part's name, and Contents (top right) was never explained.

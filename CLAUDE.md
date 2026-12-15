@@ -73,6 +73,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make595.py | 5.95 trial = mock-up 5.94; mock-up rows 5.90–5.94 become one 5.95 row; writes preview/index.html. Live is 5.63 |
 | make596.py | 5.96 mock-up (from the 5.95 trial): the bar's centre control (#np Pause, #nc Contents) is a round button in all 11 docs (CSS before </body>); paused = filled + Paused label + breathing ring, #pg label hidden via :has; Welcome-style demo(): Pause lit 3.6 s with its own .tipx label (CSS #tip renamed .tipx); lighter Next countdown tint |
 | `scripts/make597.py`, `scripts/present597/` | 5.97 mock-up (from 5.96): the Welcome (`#wel-doc`) has Part 2 Using this guide (`tour:{ids:[np,nb,nn,bx],tags}` in `words-welcome.json`): `tourSpot()` in `drawP` rings the button of the line being read (`.spot`, others .3), its name `.tourtag` (fixed, above; below for `#bx`), all four at the end (`html.tour-all`); `#pg` hidden while `html.touring`; names hidden while paused; the last line holds for its `hold` (`end=last.he+hold` in tour parts); page `how` opens at this part (`HOWP`). Part 1 has two points. Check: `scripts/check_welcome_tour.py URL` |
+| make598.py | 5.98 trial = mock-up 5.97; mock-up rows 5.96–5.97 become one 5.98 row; writes preview/index.html. Live is 5.63 |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |
