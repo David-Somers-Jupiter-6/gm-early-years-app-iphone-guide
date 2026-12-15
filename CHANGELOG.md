@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.02 (mock-up) – 15 Dec 2026
+David, with a screenshot of the team’s card on his iPhone: “Can you make the map icon / image any clearer, or use less washed out colours”.
+- The drawn map (across the top of the Maps tile, and the small square map on smaller iPhones) is redrawn in clearer, stronger colours, like a real map: a yellow main road with an orange edge, white side roads with grey edges, green parks, a blue river and grey buildings. They sit in the middle of the picture, so they still show when the map is low (52 px).
+- The pin is larger and a deeper red, with a darker shadow. Its pulse is a red ring (it was a pale pink disc).
+- The map sign beside “TAP TO OPEN IN MAPS” is a filled white folded map on a stronger blue circle (it was a thin outline on light blue).
+- Nothing else changes. Every team’s card still fits on the iPhone SE, the iPhone 11 Pro size and the iPhone 11, from the start and from Support Contacts.
+- Built by `scripts/make602.py`. Checked in Chromium: 1,600 iPhone-size screens (0 problems), the ring and the line 20/20, JavaScript (34 pass).
+
 ## 6.01 (mock-up) – 15 Dec 2026
 David, on the team’s card: the important information about the team first (name, number, address); make it clear that you tap the number to call and the address to see it in Maps, “maybe a little map icon”; give Maps more impact (“a really cool feature, not just something tagged along the bottom”); then what they can do as bullet points; then “when you’re ready, tap Next”. “Some kind of flow … clear, professional and calm”, for people who are frustrated because they could not sign in.
 - The card now reads, and appears, top to bottom: the team’s name; the phone tile with **TAP TO CALL** above the number and hours; the Maps tile with a small drawn **map** across the top (the pin drops in, then a soft pulse), a map sign and **TAP TO OPEN IN MAPS** above the address; then, under the card, **They can:** with three ticks: Send you a new **Activation Link** / Change the **email address** in your account / Change the **mobile number** in your account.
