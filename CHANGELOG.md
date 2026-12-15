@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.99 (mock-up) – 15 Dec 2026
+David, on what comes after Your Health Visiting team: “I'm trying to get away from it just being a problem rather than just being this is how you do it … Are you ready to sign into your account? … really professional, really clear and easy to use.” Then: “mock-up the new changes.” (from the 5.98 trial)
+- Your Health Visiting team finds the team first. Part 1 is now **Find your team**, with two lines: “First, let’s find your Health Visiting team. They set up your account.” and “Choose your area, then your team. We’ll show you how to contact them.” (It had four lines about what the team can do, before you had chosen a team.)
+- The team’s card, from the start of the guide: the line under the heading is “Here if you need them” (was “How to contact them”). Above the number, a tick and “They can send you a new Activation Link, or change your email or mobile number.” (was “If you need to call them, tap the number below.”). From Support Contacts the card is as it was.
+- The next step is said plainly: on the card the right button is **Next** (was a green Done), and the line above the buttons says **Up next  Let’s sign in** (it repeated the team’s name).
+- **Help me sign in is called Let’s sign in.** It starts “You’re ready to sign in. It takes two short stages.” (was “Most sign-in problems come from a few simple things. So we check those first.”) and ends “If anything doesn’t work, we’ll show you what to do, and who can help.” (was “Stuck at any point?…”). The two stages are unchanged.
+- Every presentation’s heading list has Find your team and Let’s sign in, so headings stay one size.
+- Built by `scripts/make599.py`. Checked in Chromium: every team’s card on the iPhone SE and iPhone 11 in both looks (all fit; from Support Contacts too), the journey Find your team → area → team → card → Next → Let’s sign in (both looks, SE and iPhone 11), 1,600 iPhone-size screens (0 problems), headings on 71 screens at 4 sizes (0 problems), Next and Back 20/20, the bar 17/17, the buttons lesson 68/68, JavaScript (34 pass), Let’s sign in / Done ticks / NHS login Support journeys 13/13, 13/13, 11/11 in both looks.
+
 ## 5.98 (trial) – 15 Dec 2026
 David: “Add 5.97 to the trial.”
 - The trial is now mock-ups 5.96 and 5.97: Pause is a round button and Paused is plain to see; the Welcome has a part of its own for the buttons, Using this guide. The two mock-up rows in the revision history are one 5.98 row.
