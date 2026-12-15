@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.05 (mock-up) – 15 Dec 2026
+Housekeeping needed for David’s next request (App problems as a presentation); nothing on screen changes.
+- Each of the eleven presentations carried its own copy of the guide’s two fonts (Source Sans 3 and Montserrat, about 100 KB). The guide was 4.96 MB, and `validate_site.py` stops at 5 MB, so one more presentation would have been too big.
+- Now each presentation has a marker where its fonts were, and the guide puts the same two fonts in as the presentation opens, taken once from the guide’s own styles. The guide is **3.84 MB** (was 4.96 MB).
+- Built by `scripts/make605.py`. Checked in Chromium: in every presentation (11 pages, both looks) both fonts load and the screens match 6.04 (`scripts/check_fonts_once.py`, 22/22); heading sizes are exactly the same as in 6.03 on 4 sizes; 1,600 iPhone-size screens (0 problems); Next and Back 20/20; the bar 17/17; the team card 20/20; Done ticks this visit only 8/8; JavaScript (34 pass).
+
 ## 6.04 (mock-up) – 15 Dec 2026
 David, with a screenshot of Let’s sign in showing All done on a new visit: “it’s saving what you’ve done from previous instances rather than the current instance … I really like the fact that it updates … But … when you first go in there, you don’t want it to do that … because it’s not accurate.” And: “add to home screen … once you’ve added it, it doesn’t show the information. I want it to show the information anyway, because you don’t know what you don’t know.” (from the 6.03 trial)
 - **Done ticks are for this visit only.** They were kept on the iPhone for good (since 5.92). Now they are kept only while the guide is open: a new Safari tab, or the Home Screen app opened afresh, starts with no ticks. Within a visit the ticks stay as you move around and come back to Let’s sign in. The old lasting ticks are removed when the guide opens.
