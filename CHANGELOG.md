@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.07 (mock-up) – 15 Dec 2026
+David: “Update Find your team in contacts to be the same as find your team in the before you start section.” (from 6.06)
+- Your Health Visiting team opened from Support Contacts (page `s5-hv`) now shows the same card as from the start of the guide (page `hv`): the line under the heading says “Here if you need them” (was “Call them for help”); the extra line “Say you need help signing in to the GM Early Years App.” has gone, so long team names are no longer shortened to make room; and above the buttons, the same kind of line says what to do next, **“When you’re ready, tap Done to go back.”**, with the same yellow ring, here on the green Done (the start keeps “When you’re ready, tap Next to sign in.” on Next).
+- **Done from Support Contacts now goes back** to where you came from (Support Contacts, or the page you were on for a side trip). It went on to the next page, NHS login Support.
+- Part 1 Find your team and the area and team questions were already the same both ways in.
+- Built by `scripts/make607.py`. Checked in Chromium: every team’s card fits on the iPhone SE, the iPhone 11 Pro size and the iPhone 11, both ways in (the same layout each way); the line and ring at 4 widths both ways in, and Done going back to Support Contacts (`scripts/check_team_card_next.py`, 21/21); 1,600 iPhone-size screens (0 problems); headings (0 problems); Next and Back 20/20; Help with the App 34/34; Done ticks this visit only 8/8; JavaScript (35 pass).
+
 ## 6.06 (mock-up) – 15 Dec 2026
 David, on Stage 3 Troubleshooting, App problems: “How can we do that in the current format? … there’s an awful lot of options … Maybe it needs separating out … two there which are like additions rather than problems: How to install the App and Add to Home Screen … easy to use and polished and professional.” (from 6.05)
 - App problems (page `s4-gm`) was an old-style list of seven links. It is now **Help with the App**, a presentation in the same design as Help with NHS login, in both looks:
