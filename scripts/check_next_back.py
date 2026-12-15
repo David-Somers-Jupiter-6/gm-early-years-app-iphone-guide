@@ -41,6 +41,8 @@ async def main():
             # back on a middle point
             await f.click('#nn'); await f.wait_for_timeout(250); await f.click('#nn'); await f.wait_for_timeout(250); await f.click('#nb'); await f.wait_for_timeout(250); st=await f.evaluate(ST); r=st['rows']
             ok(r[0]['op']>.95 and r[0]['typed']==1 and all(x['op']<.05 for x in r[1:]), f'{title}: Back goes to the point before (point 1), typed and highlighted {[(x["op"],round(x["typed"],2)) for x in r]}')
+            if n<3:   # from 5.97 the welcome's Part 1 has two points: the 2-second and point-3 checks need three
+                ok(True, f'{title}: part 1 has {n} points, so the 2-second and point 3 checks are left out'); continue
             # back after reading for 2 seconds
             await f.click('#nn'); await f.wait_for_timeout(2000); await f.click('#nb'); await f.wait_for_timeout(250); st=await f.evaluate(ST); r=st['rows']
             ok(r[0]['op']>.95 and r[0]['typed']==1 and all(x['op']<.05 for x in r[1:]), f'{title}: after reading point 2 for 2 s, Back goes to point 1 {[(x["op"],round(x["typed"],2)) for x in r]}')

@@ -1,0 +1,19 @@
+/* ===== 5.97: the Welcome's Part 2, Using this guide. One button at a time: its own line of words, the real button ringed in
+   yellow with its name above it (Contents: below it), the other buttons stepped back. At the end all four names show together.
+   While paused, the names make room for "Paused". ===== */
+html.touring #nv>button,html.touring #bx{transition:opacity .35s ease}
+html.touring:not(.tour-all) #nv>button:not(.spot),html.touring:not(.tour-all) #bx:not(.spot){opacity:.3}
+html.touring:not(.tour-all) .spot{outline:3px solid var(--hl);outline-offset:4px;animation:spotP 1.8s ease-in-out infinite}
+@keyframes spotP{50%{outline-offset:7px}}
+html.touring #pg{visibility:hidden}   /* the part's name and progress lines make room for the names (their place is kept) */
+.tourtag{position:fixed;z-index:12;left:0;top:0;pointer-events:none;padding:6px 11px 5px;border-radius:10px;background:var(--hl);color:#1B1500;
+ font:800 14px/1 Montserrat,sans-serif;letter-spacing:.02em;white-space:nowrap;opacity:0;transform:translateY(5px);
+ transition:opacity .3s ease,transform .3s ease;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tourtag.dn{transform:translateY(-5px)}
+.tourtag.on{opacity:1;transform:none}
+.tourtag::after{content:'';position:absolute;left:var(--ax,50%);margin-left:-6px;border:6px solid transparent}
+.tourtag.up::after{top:100%;border-bottom:0;border-top-color:var(--hl)}
+.tourtag.dn::after{bottom:100%;border-top:0;border-bottom-color:var(--hl)}
+#app:has(#np.pl) .tourtag{opacity:0}
+html[data-skin="pro"] .tourtag{box-shadow:0 4px 12px rgba(15,42,61,.22)}
+@media (prefers-reduced-motion:reduce){html.touring .spot{animation:none}.tourtag{transition:none}}

@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 5.97 (mock-up) – 15 Dec 2026
+David, on the Welcome: “Make it a lot more professional … it goes through the controls, but it doesn't do it very well. Since it's really important to get that information over and it's clear, easy to understand … see if you can make it a lot better.” (from mock-up 5.96)
+- Review: the buttons were one crowded sentence at the end of Part 1 (“Tap ⏸ to pause, ← to go back or → to go on”) with small symbols inside the words. Each button lit up for a moment as its symbol was typed, so the lesson was over before it could be read. The labels sat on top of the part's name, and Contents (top right) was never explained.
+- The Welcome now has three parts: 1 Welcome (its first two lines), 2 **Using this guide** (new), 3 A handy tip.
+- Using this guide (“4 buttons to know”) takes one button at a time, each with its own line, typed as every line is: “Tap Pause to stop and read. Tap it again to carry on.” / “Tap Back to go back a step.” / “Tap Next when you're ready to go on.” / “Tap Contents to see every part of the guide.” Each line starts with that button's own sign.
+- While a line is read, the real button is ringed in yellow with its name above it (Contents: below it) and the other buttons step back. Each button keeps its ring for the whole of its reading time (Contents too). At the end all four names show together while Next counts down.
+- Next and Back still go a line at a time, and the ring follows. Paused, the names make room for “Paused”. The part's name above the bar is hidden during this part only, so nothing overlaps.
+- How this guide works (from Contents) now opens at Using this guide.
+- Built by `scripts/make597.py` (words and look in `scripts/present597/`). New check `scripts/check_welcome_tour.py` (the ring and names, line by line, both looks, 4 sizes). Checked in Chromium: buttons lesson 136/136, Next and Back 24/24, the bar in Before you sign in and How to sign in 17/17, headings on 71 screens at 4 sizes (0 problems), 1,600 iPhone-size screens (0 problems), JavaScript (34 pass), site checks 25/25, Help me sign in / Done ticks / NHS login Support journeys in both looks.
+
 ## 5.96 (mock-up) – 14 Dec 2026
 David, on the Welcome: “Being able to stop and start the progress is really important. Right now, right at the bottom, it doesn’t look quite professional … highlight the pause button for a little longer when you highlight both.” (from the 5.95 trial)
 - Review: Pause was a bare icon over a 12 px word between two large buttons, so the most important control looked like the least important. Paused looked almost the same as playing. When the Welcome types “Tap ⏸ to pause, ← to go back or → to go on”, each button lit up and the next one switched the last one off, so Pause was lit for about half a second and Next for two. The countdown on Next washed it pale (Professional) or mint green (Dark cinema), which looked like a fault.

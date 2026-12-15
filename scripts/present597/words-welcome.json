@@ -1,0 +1,47 @@
+{
+ "title": "Welcome",
+ "parts": [
+  {
+   "tk": "Part 1",
+   "title": "Welcome",
+   "sub": "You’re in good hands",
+   "bar": "Part 1 of 3",
+   "carry": "Carry on",
+   "pts": [
+    ["guide", "This guide will help you [sign in to the GM Early Years App] on your iPhone."],
+    ["steps", "We’ll guide you [step by step], with help whenever you need it."]
+   ]
+  },
+  {
+   "tk": "Part 2",
+   "title": "Using this guide",
+   "sub": "4 buttons to know",
+   "bar": "Part 2 of 3",
+   "carry": "Carry on",
+   "acc": ["#A68CF6", "166,140,246"],
+   "bg": 2,
+   "tour": {"ids": ["np", "nb", "nn", "bx"], "tags": ["Pause", "Back", "Next", "Contents"]},
+   "pts": [
+    ["bpause", "Tap [Pause] to stop and read. Tap it again to carry on."],
+    ["bback", "Tap [Back] to go back a step."],
+    ["bnext", "Tap [Next] when you’re ready to go on."],
+    ["bmenu", "Tap [Contents] to see every part of the guide."]
+   ]
+  },
+  {
+   "tk": "Part 3",
+   "title": "A handy tip",
+   "sub": "Before you start",
+   "bar": "Part 3 of 3",
+   "carry": "Carry on",
+   "acc": ["#4FA6F2", "79,166,242"],
+   "bg": 1,
+   "pts": [
+    ["screens", "If you can, [read this guide on another screen]."],
+    ["family", "For example, [a family member’s phone], a computer or a printed copy."],
+    ["login", "Then sign in on [your own iPhone], one step at a time."],
+    ["book", "Only have your iPhone? That’s fine. [Read each step, then do it]."]
+   ]
+  }
+ ]
+}
