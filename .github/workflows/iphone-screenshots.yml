@@ -55,6 +55,8 @@ jobs:
           sparse-checkout: scripts/iphone_sim
 
       - name: Take the screenshots in Safari
+        # Stops before the job does, so the screenshots already taken are still saved and published.
+        timeout-minutes: 110
         env:
           PAGES: ${{ github.event.inputs.pages || 'all' }}
           APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
@@ -62,7 +64,7 @@ jobs:
         run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: shots-${{ env.SITE }}
@@ -77,7 +79,9 @@ jobs:
     if: ${{ !cancelled() && needs.shots.result != 'success' && needs.shots.result != 'skipped' }}
     name: Try again on an Intel Mac
     runs-on: macos-15-intel
-    timeout-minutes: 150
+    # The Intel Mac takes about 30 minutes a device (15 Dec 2026: 27 and 35 minutes), so five devices do not fit in
+    # 150 minutes. The job had run out of time twice, and then nothing at all was kept.
+    timeout-minutes: 240
     steps:
       - name: Get the screenshot scripts (only this folder, not the whole repository)
         uses: actions/checkout@v6
@@ -85,6 +89,8 @@ jobs:
           sparse-checkout: scripts/iphone_sim
 
       - name: Take the screenshots in Safari
+        # Stops before the job does, so the screenshots already taken are still saved and published.
+        timeout-minutes: 225
         env:
           PAGES: ${{ github.event.inputs.pages || 'all' }}
           APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
@@ -92,7 +98,7 @@ jobs:
         run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: shots-${{ env.SITE }}

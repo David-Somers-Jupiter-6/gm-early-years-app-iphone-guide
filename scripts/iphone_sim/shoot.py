@@ -140,11 +140,31 @@ def main():
     open_url(udid, a.url + '#' + ids[0])
     time.sleep(a.wait + 2)
     rows = []; missed = []
+    in_row = 0; restarted = False; gave_up = False
     for n, pid in enumerate(ids, 1):
         fname = f'{n:02d}-{pid}.png'
+        if gave_up:
+            missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (the Simulator stopped answering) |'); continue
         if n > 1:
             if not open_url(udid, a.url + '#' + pid, tries=3):
-                missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (Safari did not open it) |'); continue
+                missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (Safari did not open it) |')
+                in_row += 1
+                # 15 Dec 2026: on GitHub's Intel Mac a Simulator can stop answering, and every page after that waited
+                # about 2.5 minutes for nothing, until the whole job ran out of time and no screenshots were kept at all.
+                # So after 3 pages in a row: restart this iPhone once; if it still does not answer, go on to the next device.
+                if in_row >= 3 and not restarted:
+                    print('  Safari stopped answering: restarting this iPhone once', flush=True)
+                    restarted = True; in_row = 0
+                    run(['xcrun', 'simctl', 'shutdown', udid], check=False)
+                    run(['xcrun', 'simctl', 'boot', udid], check=False)
+                    run(['xcrun', 'simctl', 'bootstatus', udid, '-b'], check=False)
+                    run(['xcrun', 'simctl', 'launch', udid, 'com.apple.mobilesafari'], check=False)
+                    time.sleep(20)
+                elif in_row >= 3:
+                    print('  Safari still does not answer: leaving this device', flush=True)
+                    gave_up = True
+                continue
+            in_row = 0
             time.sleep(a.wait)
         run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', os.path.join(a.out, fname)], quiet=True)
         print(f'  {fname}', flush=True)
