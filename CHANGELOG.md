@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.01 (mock-up) – 15 Dec 2026
+David, on the team’s card: the important information about the team first (name, number, address); make it clear that you tap the number to call and the address to see it in Maps, “maybe a little map icon”; give Maps more impact (“a really cool feature, not just something tagged along the bottom”); then what they can do as bullet points; then “when you’re ready, tap Next”. “Some kind of flow … clear, professional and calm”, for people who are frustrated because they could not sign in.
+- The card now reads, and appears, top to bottom: the team’s name; the phone tile with **TAP TO CALL** above the number and hours; the Maps tile with a small drawn **map** across the top (the pin drops in, then a soft pulse), a map sign and **TAP TO OPEN IN MAPS** above the address; then, under the card, **They can:** with three ticks: Send you a new **Activation Link** / Change the **email address** in your account / Change the **mobile number** in your account.
+- Then, from the start of the guide, “When you’re ready, tap Next to sign in.” fades in above the buttons (1.5 s), and Next’s yellow ring follows (2.2 s, was 1.2 s), once the rest has appeared.
+- The line above the number (5.99–6.00) has gone: the tiles now say what tapping them does. From Support Contacts the card is the same, with “Say you need help signing in to the GM Early Years App.” under the phone tile, and Done.
+- Smaller iPhones, only as far as needed: tighter spacing, a lower map (52 px), the team’s short name, no arrows, no box round the card, then a **small square map** beside the address in place of the wide one, then 16 px address and ticks, then (Support Contacts only) “Say you need help signing in.” Nothing is left out. Every team fits on the iPhone SE (from the start and from Support Contacts), the standard iPhone and the iPhone 11.
+- VoiceOver reads the card in the same order, ending with what to do next.
+- Built by `scripts/make601.py`. Checked in Chromium: every team’s card on the iPhone SE, standard iPhone and iPhone 11, both looks and both ways in; the card arriving step by step; 1,600 iPhone-size screens (0 problems); the ring and the line at 4 widths 20/20; headings (0 problems); Next and Back 20/20; the bar 17/17; JavaScript (34 pass); Let’s sign in and Done ticks journeys 13/13.
+
 ## 6.00 (mock-up) – 15 Dec 2026
 David, on the team’s card: “If there’s a pause … when your team information is displayed, then the user needs to know to click next … If they don’t know they’ve got to select next, they won’t do it. They’ll get frustrated.” And: walk through every update to check it is logical and easy to use.
 - Walk-through of the journey from the Handy tip: Find your team moves on by itself (Next counts down); the area and team screens ask a question; Let’s sign in has a big Before you sign in card marked Start here. The team’s card was the one screen that simply waited, with nothing on it saying what to do. In 5.99 the only clue was a small “Up next  Let’s sign in” label.

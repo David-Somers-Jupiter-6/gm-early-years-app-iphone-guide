@@ -1,5 +1,5 @@
 # usage: python3 scripts/check_team_card_next.py http://127.0.0.1:PORT/preview/mockup-X.XX.html (served over http)
-# 6.00: the ring on Next and the line above the buttons: card from the start only; gone when the card is left; Support Contacts unchanged.
+# 6.00 (6.01: after 2.2 s): the ring on Next and the line above the buttons: card from the start only; gone when the card is left; Support Contacts unchanged.
 import sys, asyncio
 from playwright.async_api import async_playwright
 URL=sys.argv[1]; res=[]
@@ -16,7 +16,7 @@ async def main():
             hv=[x for x in pg.frames if x.url=='about:srcdoc' and 'Health Visiting' in (await x.evaluate('document.title'))][0]
             await hv.evaluate("PRES.show('area')"); await pg.wait_for_timeout(300); a=await hv.evaluate(ST)
             await hv.evaluate("PRES.show('card','Stockport',2)"); await pg.wait_for_timeout(400); s0=await hv.evaluate(ST)
-            await pg.wait_for_timeout(1200); s1=await hv.evaluate(ST)
+            await pg.wait_for_timeout(2400); s1=await hv.evaluate(ST)   # from 6.01 the ring comes 2.2 s after the card
             ok(not s0['cue'] and s1['cue'], f'{sz}: Next is ringed a moment after the card appears')
             ok(s1['up'] and s1['txt']=='When you’re ready, tap Next to sign in.' and s1['w']<=s1['cw'] and s1['bars']=='none' and s1['nn']=='Next', f'{sz}: the line says what to do, on one line ({s1["w"]}/{s1["cw"]} px), Next not Done')
             ok(abs(s1['pgh']-a['pgh'])<.5 and abs(s1['nvt']-a['nvt'])<.5, f'{sz}: nothing moves (label room {a["pgh"]} -> {s1["pgh"]}, buttons {a["nvt"]} -> {s1["nvt"]})')
