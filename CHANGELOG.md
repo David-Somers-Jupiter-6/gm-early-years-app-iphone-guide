@@ -2,6 +2,19 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.18 and 6.19 (mock-ups, for comparing) – 18 Dec 2026
+- Both are made from 6.17. Neither is on the trial.
+- Both have two changes:
+  - **Support Contacts:** the four boxes are now all the same size, the size of the biggest.
+  - **Troubleshooting:** the page is bigger, like Support Contacts. It has four separate boxes, all the same size, with 48 px icons, 19 px titles and 17 px descriptions. They get smaller on short screens.
+- **6.18, squares (recommended):** every icon in the body is a rounded square, as on the guide's own pages and in iPhone's Settings. In the presentations the icons keep their part colours, white symbol and raised look, without the fine ring. The title ring, the round buttons and the numbered step markers stay round.
+- **6.19, circles:** every icon in the body is round. The presentations are as in 6.17, and the icons on the guide's own pages become round too. The pages' title boxes keep their square icon.
+- Built by `scripts/make618.py`. Checked in Chromium:
+  - 1,600 iPhone-size screens for each mock-up, with 0 problems.
+  - Support Contacts, the Welcome's Using this guide and the team card at all 16 sizes, with nothing running into the buttons.
+  - Troubleshooting 28/28 for each.
+  - JavaScript and site checks pass.
+
 ## 6.17 (mock-up) – 18 Dec 2026
 - Built from 6.13 (6.14–6.16 were icon pictures for comparing). Three changes, in all eight presentations. The title rings are not changed.
 - **The same start line.** Every screen now starts just under the line below the title. Before, the Welcome, Find your team and Before you sign in points sat in the middle of the screen. How to sign in's steps (the list and the phone) also sat in the middle. Now they start in the same place as the question and answer screens. Any spare room is at the bottom.
