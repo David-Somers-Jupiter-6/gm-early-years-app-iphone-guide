@@ -15,6 +15,15 @@ Changes to the published website. The guide's own revision history is on its las
 - Mock-ups 6.14–6.16 and 6.19 were pictures for comparing and are not included.
 - In the revision history, the rows for mock-ups 6.12, 6.13, 6.17 and 6.18 become one 6.20 row.
 - Built by `scripts/make620.py`. Live stays at 5.63.
+- Checked in Chromium:
+  - Welcome tour 136/136, Next and Back 20/20, headings (0 problems), the bar 17/17, the way into How to sign in 28/28, the team card 21/21, Classic pages 29/29, Troubleshooting 28/28, Done ticks 8/8.
+  - 224 presentation screens at 16 sizes, with nothing running into the buttons.
+  - 1,600 iPhone-size screens (0 problems).
+  - JavaScript and site checks pass.
+- Checked in real Safari (run 50313795789; the first Mac failed, and the backup Intel Mac took all 5 devices at 6.20):
+  - Welcome, Let's sign in, How to sign in, Troubleshooting, Support Contacts, App Support and NHS login Support fit on the iPhone SE and iPhone 11.
+  - Some presentations were caught still loading or part-way through.
+  - On the iPhone 11 and Pro Max, Before you sign in showed the first quick check's two answers over the points. This could not be made to happen in Chromium, so it needs a check on a real iPhone.
 
 ## 6.18 and 6.19 (mock-ups, for comparing) – 18 Dec 2026
 - Both are made from 6.17. Neither is on the trial.
