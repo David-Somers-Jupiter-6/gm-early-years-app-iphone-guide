@@ -47,7 +47,7 @@ async def main():
         p2=await c2.new_page(); await p2.route('**/*google*/**',lambda r:r.abort())
         await p2.goto(URL+'#cover'); await p2.wait_for_timeout(1000)
         await p2.click('#cover .bnav .nav-next'); await p2.wait_for_timeout(700); ok(await cur(p2)=='intro' and await ovon(p2)=='','Start the guide → Introduction page')
-        for exp in ['hv','signin','bys','s3']:
+        for exp in ['hv','s3']:   # 6.13: Find your team, then How to sign in
             await p2.click('#'+(await cur(p2))+' .bnav .nav-next'); await p2.wait_for_timeout(700)
             ok(await cur(p2)==exp and await ovon(p2)=='', f'Next → #{exp} page')
         ok(not errs, f'no script errors {errs}')
