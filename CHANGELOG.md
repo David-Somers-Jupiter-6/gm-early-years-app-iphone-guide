@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## Version 5 archive – 18 Dec 2026
+David: "I do not want to update older versions. I just want to save them as they are static. So yes, please create version 5, which is 5.63."
+- The live guide 5.63 is saved at https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v5/ (folder `v5/`), as version 4 is at `/v4/`. It is never changed again.
+- It has its own copy of the 21 videos and pictures it uses (so later recordings never change it), its own icons and Home Screen details ("EY Guide 5.63"), and a small note at the top: "Earlier version of this guide (5.63). Open the current guide", closed with its cross. The note floats over the page, so nothing moves. No offline copy: it needs a signal.
+- Made by `scripts/make_v5_archive.py`; published by `deploy-pages.yml`; git tag `design-v5`. The guide's own version numbers are not changed by this.
+- Checked in Chromium on the iPhone SE and iPhone 11 sizes: it shows Version 5.63, the note closes and stays closed for the visit, the install videos come from `v5/clips/`, no script errors.
+
 ## 6.11 (trial) – 18 Dec 2026
 David: "Add the mock-up to trial." Mock-up 6.10 on the trial (`preview/index.html`), as version 6.11. Live stays at 5.63.
 - In the trial since 6.03: the Done ticks on Let's sign in are for this visit only (6.04); Add to Home Screen always shows its steps (6.04); the presentations' fonts are kept once (6.05); App problems is the presentation Help with the App, with Getting set up apart from the problems (6.06); Find your team from Support Contacts is the same as from the start, and Done goes back (6.07); Help with the App's and Help with NHS login's answers are set out as The issue, Who can help, What to do (6.08, 6.10); Settings has a third look, Classic pages (6.09).

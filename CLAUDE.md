@@ -12,6 +12,7 @@ A screen-by-screen website that helps parents and carers who cannot sign in to t
 | Trial guide | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/preview/ |
 | Simple guide (live / trial) | `.../simple/` and `.../simple/preview/` |
 | Version 4 design archive (4.16) | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v4/ (folder `v4/`, git tag `design-v4`; never change it) |
+| Version 5 archive (5.63) | https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v5/ (folder `v5/`, own clips and icons, an "Earlier version" note; made by `scripts/make_v5_archive.py`, git tag `design-v5`; never change it) |
 | Repository | https://github.com/David-Somers-Jupiter-6/gm-early-years-app-iphone-guide |
 
 David tests on an **iPhone 11** in Safari. The guide must also work on the smallest iPhones (iPhone SE) and the largest.
@@ -87,6 +88,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make609.py | 6.09 mock-up (from 6.08): Settings third look **Classic pages** (`gmey-skin` = `classic`, `<html data-skin="classic">`, `window.gmClassic()`): the `X-pres` hiding rules are `html.X-pres:not([data-skin="classic"]) #app …`; chooser `open()`, the welcome `open()`, hvt's open on arrival, bys `arrive()` and How to sign in's two openers return in Classic (hvt still opens from the page's `[data-hvt]` card, bys/hsi from Start/Begin); the curtain ignores PRESPAGE in Classic; `gmSkin()` gives presentations the light look in Classic; the guide's own `html[data-skin="pro"]` rules became `html:is([data-skin="pro"],[data-skin="classic"])`. **Any new presentation's opener must check `gmClassic()`, and its hiding rule must carry the `:not()`.** |
 | make610.py, `scripts/present610/` | 6.10 mock-up (from 6.09): `#nhs-doc` answers as The issue / Who can help / What to do, as 6.08's `#app-doc` (`issue`, `who`, `whoD` → `.an-wd`, `whoI:'nhs'` → the NHS sign `.an-nhs` on `#005EB8`, `todo` a string or a list → numbered `.an-tn`); fitAns levels tighta, tightr, nook, nosm, tightr2, nowd (no `whoD`), tl44 (46 px tiles). Check: `scripts/check_nhs_answers.py URL` |
 | make611.py | 6.11 trial = mock-up 6.10; mock-up rows 6.04–6.10 become one 6.11 row; writes preview/index.html. Live is 5.63 |
+| `scripts/make_v5_archive.py` | 18 Dec 2026: `v5/` = live 5.63 saved as it is (David keeps old versions static; a version is archived as `vN/` when the next major version goes live). Only changes: `"../clips/"` → `"clips/"` (its own videos in `v5/clips/`) and the floating `#v5-note` (Earlier version of this guide (5.63) · Open the current guide, closed per visit). `deploy-pages.yml` copies `v5/`. |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |
