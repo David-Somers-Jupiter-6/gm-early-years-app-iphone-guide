@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.20 (trial) – 18 Dec 2026
+- Mock-up 6.18 (square icons) is now on the trial. David: "square boxes are more professional please update the trial".
+- The trial now has everything from mock-ups 6.12, 6.13, 6.17 and 6.18:
+  - Troubleshooting is made of clear fixed pages again, with the Sign-in troubleshooter at the top.
+  - Find your team goes straight to How to sign in, which opens with a short introduction.
+  - Every screen starts just under the title.
+  - Icons are raised rounded squares in each part's colour, with a white symbol. The title ring stays round.
+  - Using this guide shows the real buttons.
+  - Support Contacts' boxes are all the same size.
+  - Troubleshooting is bigger.
+- Mock-ups 6.14–6.16 and 6.19 were pictures for comparing and are not included.
+- In the revision history, the rows for mock-ups 6.12, 6.13, 6.17 and 6.18 become one 6.20 row.
+- Built by `scripts/make620.py`. Live stays at 5.63.
+
 ## 6.18 and 6.19 (mock-ups, for comparing) – 18 Dec 2026
 - Both are made from 6.17. Neither is on the trial.
 - Both have two changes:
