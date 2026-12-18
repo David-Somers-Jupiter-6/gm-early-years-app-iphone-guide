@@ -2,6 +2,11 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.21 (mock-up) – 18 Dec 2026
+- Built from the 6.20 trial. David asked whether Back and Next should be square too. Claude's view was to keep them with round ends, as iPhone's own large buttons are. On the fixed pages they were only slightly rounded (14 px corners), so this mock-up makes them match the presentations.
+- On every fixed page's bottom bar, Back, Next, Done and Start the guide now have fully round ends. So does the Contents button on the cover. Sizes, colours, places and words do not change, and the presentations are not changed.
+- Built by `scripts/make621.py`. Checked in Chromium: 1,600 iPhone-size screens with 0 problems; JavaScript and site checks pass. Not yet checked in real Safari, because only the trial is photographed.
+
 ## 6.20 (trial) – 18 Dec 2026
 - Mock-up 6.18 (square icons) is now on the trial. David: "square boxes are more professional please update the trial".
 - The trial now has everything from mock-ups 6.12, 6.13, 6.17 and 6.18:
