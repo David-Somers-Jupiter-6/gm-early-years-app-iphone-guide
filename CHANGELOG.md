@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.10 (mock-up) – 18 Dec 2026
+David, "Yes, please" to giving Help with NHS login's answers the same layout as Help with the App (6.08). (from 6.09)
+- Help with NHS login's answers (Part 3 What to do) are set out as on the old NHS login problem pages, in both looks: the reassuring line above the card (with the old "i" sign), then **The issue**, **Who can help** (the NHS sign on NHS blue: **NHS login Support team**, "Only they can see or change your NHS login account.") and **What to do** (green tick), then the way forward as before.
+- Where there are two things to do (Can't open your email, Mobile number changed, Name has changed) they are numbered 1 and 2, as on the old pages.
+- Each issue is one short line, e.g. "You can't open your NHS login email.", "Your mobile number has changed.", "Your name has changed.", so the answers with two ways forward fit the iPhone SE.
+- On the smallest screens the rows close up, then the line above the card, the small lines on the tiles and the "Only they can…" line go, and the tiles become 46 px high (`tightr`, `nook`, `nosm`, `tightr2`, `nowd`, `tl44`).
+- Built by `scripts/make610.py` (words `scripts/present610/words-nhs.json`). Checked in Chromium: every answer fits at all 16 iPhone sizes in both looks (least room 18 px; on the iPhone SE in Safari 25 px); `scripts/check_nhs_answers.py` 20/20 (all seven answers in both looks, NHS login Support → NHS login Support team, Your Health Visiting team → Find your team); 1,600 iPhone-size screens (0 problems); headings (0 problems); Help with the App 34/34; Classic pages 31/31; Next and Back 20/20; the bar 17/17; the team card 21/21; Done ticks 8/8; Let's sign in 13/13; NHS login Support 11/11.
+
 ## 6.09 (mock-up) – 15 Dec 2026
 David: "is there any way we could … have another option in settings for the previous format, as in the early years app title boxes and the rest of it, the icons and everything else? … See if it's feasible. See how we would do it." (from 6.08)
 - Settings > Look has a third choice, **Classic pages** ("Pages with title boxes"), kept on the iPhone like the other two (`gmey-skin` = `classic`, `<html data-skin="classic">`). The page now says "Choose how the guide looks."

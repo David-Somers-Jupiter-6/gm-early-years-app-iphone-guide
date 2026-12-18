@@ -1,0 +1,286 @@
+{
+ "title": "Help with NHS login",
+ "parts": [
+  {
+   "tk": "Part 1",
+   "title": "NHS login",
+   "sub": "3 things to know",
+   "bar": "Part 1 of 3",
+   "carry": "Carry on",
+   "acc": [
+    "#4FA6F2",
+    "79,166,242"
+   ],
+   "bg": 1,
+   "pts": [
+    [
+     "nhs",
+     "You use your [NHS login] to sign in to the GM Early Years App."
+    ],
+    [
+     "shield",
+     "NHS login is [run by the NHS]. Only NHS login Support can see or change it."
+    ],
+    [
+     "quick",
+     "Most NHS login problems are [quick to fix]. Let’s find yours."
+    ]
+   ]
+  },
+  {
+   "tk": "Part 2",
+   "title": "What’s happening?",
+   "sub": "Choose one",
+   "bar": "Part 2 of 3",
+   "ask": true,
+   "pts": [],
+   "acc": [
+    "#A68CF6",
+    "166,140,246"
+   ],
+   "bg": 2,
+   "qs": {
+    "main": {
+     "sub": "Choose one",
+     "opts": [
+      {
+       "q": "signin",
+       "ic": "lock",
+       "c": "#4FA6F2",
+       "t": "I can’t sign in",
+       "d": "Password, security code or something else."
+      },
+      {
+       "q": "changed",
+       "ic": "swap",
+       "c": "#A68CF6",
+       "t": "Something has changed",
+       "d": "Your email, mobile number or name."
+      },
+      {
+       "a": "setup",
+       "ic": "plus",
+       "c": "#36C891",
+       "t": "I don’t have an NHS login",
+       "d": "We’ll show you how to set one up."
+      },
+      {
+       "go": "step-a",
+       "ic": "checks",
+       "c": "#FFB547",
+       "t": "Check my NHS login details",
+       "d": "Make sure they match your App account."
+      }
+     ]
+    },
+    "signin": {
+     "sub": "Can’t sign in",
+     "opts": [
+      {
+       "a": "pw",
+       "ic": "nhs",
+       "c": "#4FA6F2",
+       "t": "I’ve forgotten my password",
+       "d": "You can reset it."
+      },
+      {
+       "a": "code",
+       "ic": "sms",
+       "c": "#36C891",
+       "t": "My security code hasn’t come",
+       "d": "The text with your 6-digit code."
+      },
+      {
+       "a": "cannot",
+       "ic": "what",
+       "c": "#A68CF6",
+       "t": "Something else",
+       "d": "Any other problem signing in."
+      }
+     ]
+    },
+    "changed": {
+     "sub": "Something has changed",
+     "opts": [
+      {
+       "a": "email",
+       "ic": "mail",
+       "c": "#4FA6F2",
+       "t": "I can’t open my email",
+       "d": "The email you use for NHS login."
+      },
+      {
+       "a": "mobile",
+       "ic": "mobile",
+       "c": "#36C891",
+       "t": "My mobile number has changed",
+       "d": "Or you no longer have that phone."
+      },
+      {
+       "a": "name",
+       "ic": "idcard",
+       "c": "#A68CF6",
+       "t": "My name has changed",
+       "d": "It needs updating on NHS login."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tk": "Part 3",
+   "title": "What to do",
+   "sub": "",
+   "bar": "Part 3 of 3",
+   "ans": true,
+   "pts": [],
+   "acc": [
+    "#36C891",
+    "54,200,145"
+   ],
+   "bg": 3
+  }
+ ],
+ "answers": {
+  "setup": {
+   "sub": "No NHS login yet",
+   "ok": "Here’s how to get started.",
+   "issue": "You need an NHS login to use the GM Early Years App.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": "Set up an NHS login. The NHS login guide explains what you need and how to set it up.",
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk/setupnhslogin",
+     "t": "Set up an NHS login"
+    }
+   ]
+  },
+  "cannot": {
+   "sub": "Can’t sign in",
+   "ok": "This is common, and it can be fixed.",
+   "issue": "You can’t sign in to your NHS login.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": "Use the NHS login Help Centre. If you still can’t sign in, contact NHS login Support.",
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk",
+     "t": "NHS login Help Centre"
+    },
+    {
+     "go": "s5-2",
+     "t": "NHS login Support",
+     "d": "How to contact them"
+    }
+   ]
+  },
+  "pw": {
+   "sub": "Forgotten password",
+   "ok": "This is common, and easy to fix.",
+   "issue": "You’ve forgotten your NHS login password.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": "Reset your password using the NHS login guide.",
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk/manage/passwords/",
+     "t": "Reset your password"
+    }
+   ]
+  },
+  "code": {
+   "sub": "No security code",
+   "ok": "This is common, and it can be fixed.",
+   "issue": "Your security code hasn’t arrived.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": "Follow the NHS login guide on security codes. If the code still doesn’t arrive, contact NHS login Support.",
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk/error-messages-support",
+     "t": "Security code help"
+    },
+    {
+     "go": "s5-2",
+     "t": "NHS login Support",
+     "d": "How to contact them"
+    }
+   ]
+  },
+  "email": {
+   "sub": "Can’t open your email",
+   "ok": "There’s a way round this.",
+   "issue": "You can’t open your NHS login email.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": [
+    "Set up a new NHS login with an email you can open.",
+    "Ask your Health Visiting team to update your App account."
+   ],
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk/manage/emailaddresses/",
+     "t": "Lost access to your email"
+    },
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "mobile": {
+   "sub": "Mobile number changed",
+   "ok": "Your number can be updated.",
+   "issue": "Your mobile number has changed.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": [
+    "Update your number with NHS login.",
+    "Ask your Health Visiting team to update your App account."
+   ],
+   "tiles": [
+    {
+     "href": "https://help.login.nhs.uk/manage/mobile-phone",
+     "t": "Mobile number help"
+    },
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  },
+  "name": {
+   "sub": "Name has changed",
+   "ok": "Your name can be updated.",
+   "issue": "Your name has changed.",
+   "who": "NHS login Support team",
+   "whoD": "Only they can see or change your NHS login account.",
+   "whoI": "nhs",
+   "todo": [
+    "Ask NHS login Support to update your name.",
+    "Ask your Health Visiting team to update your App account."
+   ],
+   "tiles": [
+    {
+     "go": "s5-2",
+     "t": "NHS login Support",
+     "d": "How to contact them"
+    },
+    {
+     "go": "s5-hv",
+     "t": "Your Health Visiting team",
+     "d": "Find their number"
+    }
+   ]
+  }
+ }
+}
