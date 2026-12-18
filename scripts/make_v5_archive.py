@@ -11,7 +11,7 @@ https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v5/ , l
  - v5/clips/: the 21 videos and pictures 5.63 uses (about 18 MB).
  - v5/manifest.webmanifest and v5/icons/: so it can be added to a Home Screen on its own (named "EY Guide 5.63").
    No offline copy (no sw.js in v5/): it needs a signal, like v4.
-The publishing workflow copies v5/ (deploy-pages.yml). Git tag design-v5 marks the commit that adds it.
+The publishing workflow copies v5/ (deploy-pages.yml). 5.63 itself is also kept in releases/.
 usage: python3 scripts/make_v5_archive.py"""
 import json, re, shutil
 from pathlib import Path
