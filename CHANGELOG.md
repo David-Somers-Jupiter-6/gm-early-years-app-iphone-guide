@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.14, 6.15 and 6.16 (icon mock-ups, for comparing only) – 18 Dec 2026
+- Three versions of the body icons, all made from 6.13 and the same as 6.13 in every other way. Not for the trial. The title rings do not change.
+- Every body icon (the points, the choice cards, the call / Maps / team tiles, How to sign in's introduction) gets a white sign, raised a little: a soft shadow under it and a faint light edge on top.
+- 6.14 Original guide: rounded tiles, all in the GM Early Years App colour (#D4306C to #A3124F), as on the old pages. The call and Maps tiles keep green and blue.
+- 6.15 Part colours, tiles: rounded tiles in each part's own colour, made deeper so the white sign stands out.
+- 6.16 Part colours, circles: as 6.15, but round, the same shape as the title ring.
+- Built by `scripts/make614.py` (one style block before `</head>` of the eight presentations). Icon sizes and places are unchanged, so nothing moves. JavaScript and site checks pass. Pictures: `shots/Body icons - 6.13 now and mock-ups 6.14 6.15 6.16 - Professional.jpg` and `- Dark cinema.jpg`.
+
 ## 6.13 (mock-up) – 18 Dec 2026
 David: "after the find your health visitor, I want it to go directly to … how to sign in … you will need to have a preamble that explains how the sign-in page works … Currently, it says how to sign in, but it doesn't use the title that the other pages do … I actually quite like that how to sign in design, but it just doesn't match … make it look professional and polished. If you've got to change some of the text for the preamble, please do … clear for somebody who doesn't know what they're doing." (from 6.12)
 - The way through: **Find your team → How to sign in.** Find your team's Next (on its card: "When you're ready, tap Next to sign in.") now goes straight to How to sign in. Before you sign in and Let's sign in stay in Troubleshooting, under the Sign-in troubleshooter.
