@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.22 (trial) – 18 Dec 2026
+- The 6.20 trial plus one fix. David: in How to sign in, all of a step's tasks were done but the last one had no green tick.
+- Cause: each tick appears over 0.25 s starting at its task's end, and the last task's end was the end of the video. Next stops at the end of the video and waits there, so after tapping Next the last circle stayed empty.
+- Fix: the last task of each step now ends 0.45 s before its video ends, so the tick is complete when the video finishes. All six steps were checked: every video already shows the finished result by then.
+- Mock-up 6.21 (round buttons on the pages) is not included.
+- Built by `scripts/make622.py`. Checked in Chromium:
+  - Every step's last tick shows at the end of the video.
+  - The bar 17/17, the way into How to sign in 28/28, Done ticks 8/8.
+  - 1,600 iPhone-size screens (0 problems).
+  - JavaScript and site checks pass.
+
 ## 6.21 (mock-up) – 18 Dec 2026
 - Built from the 6.20 trial. David asked whether Back and Next should be square too. Claude's view was to keep them with round ends, as iPhone's own large buttons are. On the fixed pages they were only slightly rounded (14 px corners), so this mock-up makes them match the presentations.
 - On every fixed page's bottom bar, Back, Next, Done and Start the guide now have fully round ends. So does the Contents button on the cover. Sizes, colours, places and words do not change, and the presentations are not changed.
