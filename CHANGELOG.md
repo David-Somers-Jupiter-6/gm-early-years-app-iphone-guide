@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.17 (mock-up) – 18 Dec 2026
+- Built from 6.13 (6.14–6.16 were icon pictures for comparing). Three changes, in all eight presentations. The title rings are not changed.
+- **The same start line.** Every screen now starts just under the line below the title. Before, the Welcome, Find your team and Before you sign in points sat in the middle of the screen. How to sign in's steps (the list and the phone) also sat in the middle. Now they start in the same place as the question and answer screens. Any spare room is at the bottom.
+- **Icons in keeping with the title.** Every icon in the body is round, in the part's own colour (the title ring's colour), with a white sign. It is raised a little, with a light top edge and a soft shadow, and has a fine ring round it like the title's ring. Cards keep their own colours. The call, Maps and team tiles get the same raised look, without the ring, because they are buttons.
+- **The buttons as they really look.** The Welcome's "Using this guide" shows Pause, Back and Next as they look at the bottom of the screen, and Contents as it looks at the top. This works in both looks. Before, they were purple round icons.
+- Also fixed:
+  - Each presentation sizes itself again once its fonts have loaded. The first sizing could use a stand-in font, which made Before you sign in's points about 14 px too tall on the iPhone SE in Safari. That was hidden while they sat in the middle.
+  - A part that is still too tall at 17 px gets smaller gaps between its points. The words stay at 17 px.
+- Built by `scripts/make617.py`. Checks are listed in the hand-over.
+
 ## 6.14, 6.15 and 6.16 (icon mock-ups, for comparing only) – 18 Dec 2026
 - Three versions of the body icons, all made from 6.13 and the same as 6.13 in every other way. Not for the trial. The title rings do not change.
 - Every body icon (the points, the choice cards, the call / Maps / team tiles, How to sign in's introduction) gets a white sign, raised a little: a soft shadow under it and a faint light edge on top.
