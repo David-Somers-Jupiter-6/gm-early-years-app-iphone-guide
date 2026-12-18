@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.11 (trial) – 18 Dec 2026
+David: "Add the mock-up to trial." Mock-up 6.10 on the trial (`preview/index.html`), as version 6.11. Live stays at 5.63.
+- In the trial since 6.03: the Done ticks on Let's sign in are for this visit only (6.04); Add to Home Screen always shows its steps (6.04); the presentations' fonts are kept once (6.05); App problems is the presentation Help with the App, with Getting set up apart from the problems (6.06); Find your team from Support Contacts is the same as from the start, and Done goes back (6.07); Help with the App's and Help with NHS login's answers are set out as The issue, Who can help, What to do (6.08, 6.10); Settings has a third look, Classic pages (6.09).
+- The seven "Mock-up" rows (6.04 to 6.10) in the revision history are one 6.11 row.
+- Built by `scripts/make611.py`.
+
 ## 6.10 (mock-up) – 18 Dec 2026
 David, "Yes, please" to giving Help with NHS login's answers the same layout as Help with the App (6.08). (from 6.09)
 - Help with NHS login's answers (Part 3 What to do) are set out as on the old NHS login problem pages, in both looks: the reassuring line above the card (with the old "i" sign), then **The issue**, **Who can help** (the NHS sign on NHS blue: **NHS login Support team**, "Only they can see or change your NHS login account.") and **What to do** (green tick), then the way forward as before.
