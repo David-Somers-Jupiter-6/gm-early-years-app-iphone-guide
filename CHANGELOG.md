@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.12 (mock-up) – 18 Dec 2026
+David: "the old format for the help pages was a lot clearer. The new format … is so busy, I don't think you can see the wood for the trees … I want to keep them the way they were previously … static … the issue, who can help, what to do next … both the NHS login page, the GM Early Years app page, and it should be GM Early Years app, not just app … the selection at the top … before you check, and the sign in page." His answers: the top row is the **Sign-in troubleshooter**; Check your NHS login also goes back to its step pages; the App page is called **GM Early Years App**. (from the 6.11 trial)
+- Troubleshooting is clear fixed pages again, whatever the look in Settings: Troubleshooting, NHS login problems, GM Early Years App and Check your NHS login (its seven step pages). No presentation opens on them. Every problem page is set out as The issue / Who can help / What to do, as before.
+- Troubleshooting's list: **Sign-in troubleshooter** ("5 quick checks, then sign in step by step"; opens Let's sign in with its two stages, and Back comes back) at the top, then NHS login problems, **GM Early Years App** ("Account, Activation Link, installing"), Still need help? ("Contact GM Early Years App Support").
+- App problems is called **GM Early Years App**: its title box, the stage line on its eight help pages ("Stage 3 · GM Early Years App") and Contents ("NHS login and GM Early Years App").
+- Still need help? names **GM Early Years App Support**, as Support Contacts does ("Email GM Early Years App Support").
+- The four presentations these pages used are taken out (the guide is 3.19 MB, was 3.96 MB). Support Contacts, Find your team, Let's sign in, Before you sign in and How to sign in are unchanged, and so is Classic pages in Settings.
+- Built by `scripts/make612.py`. Checked in Chromium: `scripts/check_troubleshooting_pages.py` 28/28 (Dark cinema and Professional: each page is its own page with nothing opening; the four rows; Sign-in troubleshooter → Let's sign in and back; NHS login problems → Forgotten password → Done back; Check your NHS login's steps to the end → Done back to NHS login problems; GM Early Years App → Partner's details used → Find your Health Visiting team; Still need help?); 1,600 iPhone-size screens (0 problems); headings (0 problems); Classic pages 31/31; Next and Back 20/20; the bar 17/17; the team card 21/21; Done ticks 8/8; the Welcome 136/136; Let's sign in 13/13; NHS login Support 11/11 (now reached from Check your NHS login's step 6); the Done tick flow 13/13; JavaScript and site checks pass.
+
 ## Version 5 archive – 18 Dec 2026
 David: "I do not want to update older versions. I just want to save them as they are static. So yes, please create version 5, which is 5.63."
 - The live guide 5.63 is saved at https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/v5/ (folder `v5/`), as version 4 is at `/v4/`. It is never changed again.

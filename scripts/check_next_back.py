@@ -18,7 +18,7 @@ async def main():
                         if sub in await f.evaluate('document.title'): return f
                     except Exception: pass
         async def go(x,t=900): await pg.evaluate('location.hash="#contents"'); await pg.wait_for_timeout(300); await pg.evaluate(f'location.hash="#{x}"'); await pg.wait_for_timeout(t)
-        for page,title,team in (('intro','Welcome',False),('s4','Troubleshooting',False),('s5-hv','Health Visiting',True)):
+        for page,title,team in (('intro','Welcome',False),('s5','Support Contacts',False),('s5-hv','Health Visiting',True)):   # 6.12: Troubleshooting is a fixed page
             await go(page); f=await frt(title); await f.wait_for_timeout(300)
             st=await f.evaluate(ST); ok(st['part']==0, f'{title}: opens on part 1 ({st["at"]})')
             await f.click('#nn'); await f.wait_for_timeout(700); st=await f.evaluate(ST)

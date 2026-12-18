@@ -30,7 +30,7 @@ async def main():
         await pg.evaluate("location.hash='#s4-gm'"); await pg.wait_for_timeout(900)
         ok(await ovon(pg)=='','leaving closes it')
         await pg.click('#s4-gm a[href="#s4-1b"]'); await pg.wait_for_timeout(700)
-        ok(await cur(pg)=='s4-1b','App problems → Partner’s details used (old page)')
+        ok(await cur(pg)=='s4-1b','GM Early Years App → Partner’s details used (old page)')
         # Before you sign in: Begin opens the checks
         await pg.evaluate("location.hash='#bys'"); await pg.wait_for_timeout(700)
         ok(await ovon(pg)=='','bys: nothing opens by itself')
@@ -38,8 +38,8 @@ async def main():
         # back to Dark cinema: presentations open again, without reloading
         await pg.evaluate("location.hash='#settings'"); await pg.wait_for_timeout(900)
         await pg.click('#settings .set-o[data-look=""]'); await pg.wait_for_timeout(300)
-        await pg.evaluate("location.hash='#s4-gm'"); await pg.wait_for_timeout(1800)
-        ok(await ovon(pg)=='app-ov','Dark cinema again: App problems opens Help with the App')
+        await pg.evaluate("location.hash='#s5-gmdp'"); await pg.wait_for_timeout(1800)
+        ok(await ovon(pg)=='gmd-ov','Dark cinema again: GM Early Years App Support opens')
         await pg.evaluate("location.hash='#s5'"); await pg.wait_for_timeout(1800)
         ok(await ovon(pg)=='sup-ov','Dark cinema again: Support Contacts opens')
         # a fresh visit in Classic pages starts on the old pages

@@ -28,7 +28,7 @@ async def main():
             async def meas(name,f):
                 await pg.wait_for_timeout(250); r=await f.evaluate(M)
                 if r: res.setdefault(f'{w}x{h}',{}).setdefault(name,[]).append(r)
-            for page,title in (('intro','Welcome'),('s4','Troubleshooting'),('s5','Support Contacts'),('s4-nhs','Help with NHS login'),('step-a','Check your NHS login'),('s5-gmdp','App Support'),('signin','Let’s sign in'),('s5-2','NHS login Support'),('s4-gm','Help with the App')):
+            for page,title in (('intro','Welcome'),('s5','Support Contacts'),('s5-gmdp','App Support'),('signin','Let’s sign in'),('s5-2','NHS login Support')):   # 6.12: Troubleshooting's pages are fixed pages
                 await go(page); f=await frt(title)
                 for i in range(12):
                     try: await f.evaluate(f'PRES.show({i})')
