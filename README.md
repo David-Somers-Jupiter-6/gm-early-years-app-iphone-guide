@@ -6,8 +6,8 @@ A screen-by-screen guide for parents and primary carers who are having trouble s
 
 | | |
 |---|---|
-| Current version | 5.63 (iPhone edition) |
-| Pages | 53: Welcome (cover, contents; Start the guide opens a welcome presentation that ends with How can we help?), Your Health Visiting team, then the guide in 4 stages: 1 Before you sign in (five checks, as a presentation), 2 How to sign in (six steps, as a presentation), 3 Troubleshooting and 4 Support and contacts (each a presentation that asks what you need); then About this guide |
+| Current version | 6.22 (iPhone edition) |
+| Pages | 55: Welcome (cover, contents; Start the guide opens the Welcome presentation), Find your team, then the guide in 4 stages: 1 Before you sign in (five checks) and 2 How to sign in (six steps with videos), both presentations reached from Let’s sign in; 3 Troubleshooting (fixed pages: Sign-in troubleshooter, NHS login problems, GM Early Years App, Still need help?) and 4 Support Contacts (a presentation); then About this guide, Search and Settings |
 | Owner | GMDP Support Team, GMCA |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
@@ -21,6 +21,7 @@ The guide is one self-contained file, `index.html`, plus short video clips in `c
 |---|---|
 | `index.html` | The published guide |
 | `preview/` (when present) | A trial version for review, published at `/preview/`. Not the live guide. |
+| `v5/` | Archive of version 5 (5.63, live until 18 Dec 2026), with its own copy of the clips and icons, published at `/v5/`. Do not change it. |
 | `v4/` | Archive of the version 4 design (4.16, the last version before the new design), with its own copy of the clips and icons, published at `/v4/`. Do not change it. Git tag `design-v4`. |
 | `clips/` | Short guided clips (Installing the App, Signing in); made-up details only |
 | `404.html` | "Page not found" page that points back to the guide |

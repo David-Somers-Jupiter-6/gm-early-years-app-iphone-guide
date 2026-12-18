@@ -97,6 +97,7 @@ David tests on an **iPhone 11** in Safari. The guide must also work on the small
 | make620.py | 6.20 trial = mock-up 6.18 (squares); mock-up rows 6.12, 6.13, 6.17, 6.18 become one 6.20 row; writes preview/index.html. Live is 5.63 |
 | make621.py | 6.21 mock-up (from the 6.20 trial): the fixed pages’ bottom-bar buttons have round ends: `#app#app#app .stage>.screen>nav.bnav .nav-btn` and the cover’s `#cover.screen>nav.bnav .menu-btn` `border-radius:999px` (were 14 px) |
 | make622.py | 6.22 trial = 6.20 + fix: `#hsi-doc` last task of each step `end=VL+P.total-.45` (was the video end, where Next stops and waits, so its tick never showed); writes preview/index.html. 6.21 not included. Live is 5.63 |
+| (go live) | 18 Dec 2026: **6.22 is live** (David: "Update live with the trial"): `index.html` = `releases/…v6.22.html`, `sw.js` CACHE `ey-guide-v6.22`, README 6.22 (55 pages). 5.63 archived at `/v5/`. When the next major version (7) goes live, archive 6.x as `v6/` the same way |
 | `scripts/iphone_sim/shoot.py` + `.github/workflows/iphone-screenshots.yml` | Screenshots every page in **real Safari** on Apple's iPhone/iPad Simulator |
 | `CHANGELOG.md` | One entry per version |
 | `notes/` | Working notes, e.g. `overflow-to-fix.md` |

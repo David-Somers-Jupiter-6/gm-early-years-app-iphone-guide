@@ -2,6 +2,11 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.22 (live) – 18 Dec 2026
+- David: "Update live with the trial." The live guide (`index.html`) is now a copy of `releases/GM_Early_Years_App_iPhone_v6.22.html`, the same as the trial. The offline cache (`sw.js`) is `ey-guide-v6.22`, and README says 6.22. Version 5.63 stays at /v5/.
+- What 6.22 brings to the live guide since 5.63 is in the entries below: 5.64–6.11, 6.12–6.20 and 6.22. Mock-up 6.21 (round-ended page buttons) is not live.
+- Checked: the site checks pass on the live and trial files (55 pages), the JavaScript check passes, and 1,600 iPhone-size screens show 0 problems. Real Safari: the trial 6.20 run checked the same pages on all 5 devices.
+
 ## 6.22 (trial) – 18 Dec 2026
 - The 6.20 trial plus one fix. David: in How to sign in, all of a step's tasks were done but the last one had no green tick.
 - Cause: each tick appears over 0.25 s starting at its task's end, and the last task's end was the end of the video. Next stops at the end of the video and waits there, so after tapping Next the last circle stayed empty.
