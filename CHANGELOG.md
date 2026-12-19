@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.27 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.26. NHS login problems and GM Early Years App are set out like Contents: a short line about who runs the service, then white blocks with a small label above each one.
+  - NHS login problems: the line now reads "NHS login is run by the NHS. Only the NHS login Support team can see or change your account." PROBLEMS above the 8 problems, and a new SUPPORT CONTACTS block with one row, NHS login Support team.
+  - GM Early Years App: a new line, "The GM Early Years App is run by the GMCA. Its Support team is the Greater Manchester Digital Platform Support team (GMDP Support)." The single block is split into PROBLEMS (5) and HOW TO (2), plus a SUPPORT CONTACTS block with GM Early Years App Support.
+  - The contacts rows use the same logo, name and page as on Support Contacts. Back (and NHS login Support's Done) brings you back to the page you came from.
+- The two pages have their own fitter. Everything shows when there is room; on shorter screens, step by step: the row descriptions go, the spacing closes up, the labels get smaller, the line becomes a short version (also when the long one would take 4 lines), the rows go from 44 to 42 px, NHS loses its PROBLEMS label, and only on the iPhone SE in Safari the line goes.
+- Built by `scripts/make627.py`. Checked in Chromium: 1,600 iPhone-size screens (0 problems), JavaScript checks pass, both contacts rows open the right page and come back. Subtitles and hints unchanged.
+
 ## 6.26 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.25. After 6.25 the only box-shaped buttons left were the buttons inside the fixed pages. They now have round ends too, so every button in the guide is round-ended or round:
   - the blue buttons inside pages (Reset your password, settings.login.nhs.uk, Find your Health Visiting team, NHS login Help Centre and others; 17 on 14 pages);
