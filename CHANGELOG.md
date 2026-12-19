@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.28 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.27, with David's corrections to Troubleshooting.
+  - GM Early Years App: the line now reads "The GM Early Years App is managed by Health Visiting teams. Your Health Visiting team can help with the following problems." (short version on small screens: the second sentence). The HOW TO block has gone. SUPPORT CONTACTS now has Your Health Visiting team ("Find your team and call them") in place of GM Early Years App Support.
+  - New page **Getting set up** (page 29): a line, HOW TO with How to install the App and Add to Home Screen, and SUPPORT CONTACTS with GM Early Years App Support. How to install the App and Add to Home Screen now go back to it (Back, Done, and the stage line in Classic).
+  - Troubleshooting has a fifth box, Getting set up ("Installing the App, Home Screen"), before Still need help?. The GM Early Years App box now says "Account details, Activation Link". On shorter screens the five boxes get smaller step by step and stay the same size (on the iPhone SE in Safari the first one is taller).
+- The pages after Getting set up move up one: 54 pages.
+- Built by `scripts/make628.py`. Checked in Chromium: 1,616 iPhone-size screens (0 problems), JavaScript checks pass, and the journeys: Getting set up → install steps → Done → Getting set up; Add to Home Screen → Done/Back → Getting set up; GM Early Years App → Your Health Visiting team → Back; Getting set up → GM Early Years App Support → Back.
+
 ## 6.27 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.26. NHS login problems and GM Early Years App are set out like Contents: a short line about who runs the service, then white blocks with a small label above each one.
   - NHS login problems: the line now reads "NHS login is run by the NHS. Only the NHS login Support team can see or change your account." PROBLEMS above the 8 problems, and a new SUPPORT CONTACTS block with one row, NHS login Support team.
