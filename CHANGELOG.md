@@ -2,6 +2,28 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.26 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.25. After 6.25 the only box-shaped buttons left were the buttons inside the fixed pages. They now have round ends too, so every button in the guide is round-ended or round:
+  - the blue buttons inside pages (Reset your password, settings.login.nhs.uk, Find your Health Visiting team, NHS login Help Centre and others; 17 on 14 pages);
+  - the white Still stuck? buttons (Contact NHS login, Get help; 12);
+  - Open the guide in Safari on Add to Home Screen.
+- Only the corners change. Cards and rows that open something (with an arrow) and the Settings choices stay rectangles, as in iPhone Settings. Classic pages unchanged.
+- Built by `scripts/make626.py`. Checked in Chromium: 1,600 iPhone-size screens (0 problems); JavaScript checks pass.
+
+## 6.25 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.24. David: "there is still a combination of pill and box navigation buttons. Does this look professional?" Claude: no.
+- The fixed pages' bottom bar is now the presentations' bar, measured from them, in every look but Classic:
+  - Back, Next, Done and Begin have round ends, are 112 × 50 px (46 px high on the iPhone SE in Safari) and use Montserrat extra bold 17 px. Back is white with a soft ring; Next, Done and Begin are blue.
+  - They sit in the same places: 16 px from the bottom (9 px on the iPhone SE in Safari), 18 px from the sides (22 px from 414 px wide), at most 380 px across.
+  - The frosted panel is gone. The hint ("Tap Done to go back to the list") sits where the presentations have their part line, left-aligned, without its "i" sign. It is still left out on short screens.
+  - 12 px is kept clear between the page and the bar.
+- The cover's Contents and Start the guide get round ends. Their lettering stays, because Start the guide is too wide in Montserrat.
+- Built by `scripts/make625.py`. Checked in Chromium:
+  - All 44 fixed pages at 12 iPhone sizes: Back and Next exactly where the presentations' are (same size and place), the hint on the presentations' part line, no hint cut short, no page that scrolls.
+  - No button's word wraps (55 pages, 3 sizes).
+  - 1,600 iPhone-size screens (0 problems).
+  - JavaScript checks pass.
+
 ## 6.24 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.23. David: "Perhaps the old title bars should be updated to look like the new title bars … can we shorten what's there to fit on one line … a title at the top and then a subtitle below … as close as possible and slick as the other pages … give before and after shots."
 - **Every fixed page's title (44 pages) now looks like the presentations' title**, in Professional and Dark cinema (the fixed pages are light in both). Classic pages keeps the old title box.
