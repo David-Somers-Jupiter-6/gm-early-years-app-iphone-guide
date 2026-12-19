@@ -2,6 +2,23 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.24 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.23. David: "Perhaps the old title bars should be updated to look like the new title bars … can we shorten what's there to fit on one line … a title at the top and then a subtitle below … as close as possible and slick as the other pages … give before and after shots."
+- **Every fixed page's title (44 pages) now looks like the presentations' title**, in Professional and Dark cinema (the fixed pages are light in both). Classic pages keeps the old title box.
+  - No box. A round ring in the page's colour (NHS blue, the App's pink, or slate for About this guide, Settings and Search) holds the page's sign, the official NHS sign, or the step number on step pages.
+  - The title is in capitals on one line, with a short subtitle under it, then a fine line. Sizes and places match the presentations at every iPhone size, measured from them (the line sits at 71 px on the iPhone SE in Safari and at 75–79 px on the others).
+  - On step pages the line under the title is the step progress, and the subtitle says STEP n OF N.
+  - The "Stage 3 · …" line and the Step label are gone; the subtitle says where the page belongs (for example NHS LOGIN PROBLEMS).
+  - Contents sits at the top right, as on the presentations. On the Contents page, Settings and Search sit there instead, as round buttons with their words.
+- **13 titles are shortened** to fit one line on the iPhone SE: Check NHS login, Security code, Find the code, Enter the code, Details differ, Forgot password, Can't open email, Mobile changed, Install the App, Account holder, Details don't match, Partner's details, Someone else, plus Accessibility and Feedback on the statement pages. The others keep their words. A title that is only a little too long is up to 9% smaller (never below 18.5 px) so it stays on one line.
+- Presentations: the word under Contents is 11 px and 2 px under the button, so it stays clear of the line on the iPhone SE. The Welcome lesson's list draws Contents round.
+- The rows in the Troubleshooting lists and Contents still use the old names; they would change to match if David agrees the titles.
+- Built by `scripts/make624.py`. Checked in Chromium:
+  - All 44 titles at 12 iPhone sizes: every title on one line, nothing under the Contents button or its word, and the line in the same place as the presentations' line.
+  - 1,600 iPhone-size screens: 0 problems (6.22 also 0).
+  - JavaScript checks pass.
+  - Classic pages still shows the old title box with the full titles.
+
 ## 6.23 (mock-up) – 19 Dec 2026
 - Built from the 6.22 trial, after the bottom-navigation review. David: keep the media-player transport (Back · Pause · Next) and put Contents beside the title; a greyed-out button would only make people ask why. "If the contents button causes a problem for some of the pages … let's create mock-ups so we understand what would be the problem, what would be the impact."
 - **Fixed pages:** a round Contents button with the word Contents under it, at the top right of the title box (not on the Contents page itself). The bottom bar's middle Contents is hidden but keeps its place, so Back and Next do not move. The cover keeps its own Contents button.
