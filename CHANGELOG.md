@@ -2,6 +2,18 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.32 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.29 (not 6.30/6.31, so it can be judged on its own). How to sign in: each step now names the screen its video ends on, with the GM Early Years App icon or the NHS logo, and the question then asks about that same screen.
+  - Step 1: "This is the GM Early Years App sign-in page." → Can you see the GM Early Years App sign-in page?
+  - Step 2: "This is the NHS login page, Log in to GM Identity." → Can you see the Log in to GM Identity page?
+  - Step 3: "This is the NHS login page, Enter the security code." → Can you see the Enter the security code page?
+  - Step 4: after task 3, "This is the NHS login page, Trust this device."; at the end, "This is the GM Early Years App, with Send Code." → Can you see the Send Code button?
+  - Step 5: "The GM Early Years App opens, with a message on top." → Has the GM Early Years App opened?
+  - Step 6: "This is your My details page. You're signed in." → Can you see the My details page?
+  - The answers that went with the old questions changed to match (for example "Yes, I can see it" / "No, I can't").
+  - Each line appears at the moment the screen appears in the video (timed from the clips).
+- Built by `scripts/make632.py`. Checked in Chromium: room for every step's instructions and question at 6 sizes (SE in Safari to Pro Max), 1,616 iPhone-size screens (0 problems), JavaScript checks pass, How to sign in's Next/Back check 17/17.
+
 ## 6.30 and 6.31 (mock-ups for comparing) – 19 Dec 2026
 - Both built from mock-up 6.29. David prefers the Contents page's layout but finds it a little small.
   - Contents keeps its layout, bigger. The About row stays as it is.
