@@ -2,6 +2,22 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.34 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.32 (6.33 was the first build of this, shown to David as pictures and not published). **Check your NHS login** (Troubleshooting → NHS login problems → Check your NHS login) is now step by step with short videos, in the same design as How to sign in. It opens full screen in Dark cinema and Professional; Classic keeps the old pages.
+  - The opening says what it is for: sign in to NHS login on its own website, in Safari, to see that it works and check the details it holds.
+  - Six steps, each with a short video from David's recording of 19 Dec (NHS login + contact details), with the gold highlight box and the tapping hand, like How to sign in:
+    1. Open NHS login: the website opens. The question screen has an **Open NHS login** button (settings.login.nhs.uk, opens in Safari).
+    2. Enter credentials: email, password, Continue.
+    3. Security code: the guide's own security-code video (this recording has no keyboard on that page).
+    4. Trust this device: Not now, then the check.
+    5. Your details: name, date of birth, NHS number. If they differ: your Health Visiting team.
+    6. Contact details: email address and mobile number.
+  - Each step ends with "This is the NHS login page, …" and asks about that screen, then the results; Done goes back to NHS login problems.
+  - Every video uses Charlotte Somers' made-up details only, the same contact details as in How to sign in's videos (c.somers@example.com, mobile ending 0123), NHS number 123 456 7890, date of birth 14 March 1990, a 9:41 status bar, no password manager. Every second frame was read by OCR: none of David's details.
+- The old Check your details picture (page step-h, Classic look) showed a real date of birth; it now shows Charlotte's made-up one, 14 March 1990. (The live guide 6.22 keeps the old picture until a version is made live.)
+- New files: `clips/g-nhs-1…6.mp4` and `.jpg` (6.9 MB, they only download when a step is opened). How they were made: `scripts/assets/nhscheck/` (the recording itself is not in the repository).
+- Built by `scripts/make634.py`. Checked in Chromium: `scripts/check_check_nhs.py` 22/22 (opening, Next through all six steps, the button, Done, an answer's link and back, Back, Classic, room at 9 iPhone sizes from the SE in Safari), 1,616 iPhone-size screens (0 problems), JavaScript checks pass.
+
 ## 6.32 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.29 (not 6.30/6.31, so it can be judged on its own). How to sign in: each step now names the screen its video ends on, with the GM Early Years App icon or the NHS logo, and the question then asks about that same screen.
   - Step 1: "This is the GM Early Years App sign-in page." → Can you see the GM Early Years App sign-in page?

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 94 114">
+  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/><feOffset dx="2" dy="3" result="o"/><feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g filter="url(#s)" stroke="#102636" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#FFFFFF" stroke-width="5.2" d="M26,70 V12 A9,9 0 0 1 44,12 V40 A7,7 0 0 1 58,40 V43 A6.5,6.5 0 0 1 71,43 V49 A5.5,5.5 0 0 1 82,49 V74 C82,90 72,100 58,100 H44 C36,100 30,97 25,91 L4,64 A7,7 0 0 1 15,55 L26,70 Z"/>
+    <path fill="none" stroke-width="3" d="M44,40 V57 M58,43 V58 M71,49 V60"/>
+  </g>
+</svg>
