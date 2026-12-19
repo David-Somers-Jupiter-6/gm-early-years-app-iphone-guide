@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.29 (mock-up) – 19 Dec 2026
+- Built from mock-up 6.28.
+  - How to sign in, step 1 (Activation Link): when the video reaches the App's sign-in page, a line appears under the third task: "This is the **GM Early Years App sign-in page**.", with the GM Early Years App icon in the number column.
+  - Support Contacts: NHS login Support shows the NHS logo (white NHS mark on NHS blue), as the NHS login problems box does on Troubleshooting.
+  - Fix: the Troubleshooting menus' fitter (6.27/6.28) kept setting itself off and refitted on every other frame while one of those pages was open. It now runs once when the page is shown (and on rotation or resize).
+- Built by `scripts/make629.py`. Checked in Chromium: 1,616 iPhone-size screens (0 problems), JavaScript checks pass; step 1 photographed at the end of its video on 3 sizes and both looks.
+
 ## 6.28 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.27, with David's corrections to Troubleshooting.
   - GM Early Years App: the line now reads "The GM Early Years App is managed by Health Visiting teams. Your Health Visiting team can help with the following problems." (short version on small screens: the second sentence). The HOW TO block has gone. SUPPORT CONTACTS now has Your Health Visiting team ("Find your team and call them") in place of GM Early Years App Support.
