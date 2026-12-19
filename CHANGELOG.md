@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.30 and 6.31 (mock-ups for comparing) – 19 Dec 2026
+- Both built from mock-up 6.29. David prefers the Contents page's layout but finds it a little small.
+  - Contents keeps its layout, bigger. The About row stays as it is.
+  - Troubleshooting is laid out like Contents: its line, then START HERE (Sign-in troubleshooter), TOPICS (NHS login problems, GM Early Years App, Getting set up) and SUPPORT CONTACTS (Still need help?).
+  - Support Contacts is a page again in every look (its presentation is switched off for the mock-ups), laid out like Contents: its line, WHO TO CONTACT (Your Health Visiting team; NHS login Support team with the NHS logo; GM Early Years App Support with the App icon) and OTHER FORMATS. Its title box now matches the other pages (blue ring with a headset, "Choose who to contact").
+  - The three pages share one size and get smaller step by step only on screens too short for it.
+  - Page subtitles keep clear of the Contents button (they could reach under its label on the iPhone SE).
+- **6.30, a little bigger:** icons 36 px, titles 18 px, rows 56 px (Contents was 30 px, 17 px, 44 to 47 px).
+- **6.31, bigger:** icons 42 px, titles 19 px, rows 64 px. On the iPhone 11 in Safari, Contents steps down slightly (rows 60 px).
+- Built by `scripts/make630.py` (one script, `6.30` or `6.31`). Checked in Chromium: 1,616 iPhone-size screens each (0 problems), JavaScript checks pass, every Support Contacts row opens its page and Back returns (Professional and Classic).
+
 ## 6.29 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.28.
   - How to sign in, step 1 (Activation Link): when the video reaches the App's sign-in page, a line appears under the third task: "This is the **GM Early Years App sign-in page**.", with the GM Early Years App icon in the number column.
