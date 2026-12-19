@@ -2,6 +2,19 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.23 (mock-up) – 19 Dec 2026
+- Built from the 6.22 trial, after the bottom-navigation review. David: keep the media-player transport (Back · Pause · Next) and put Contents beside the title; a greyed-out button would only make people ask why. "If the contents button causes a problem for some of the pages … let's create mock-ups so we understand what would be the problem, what would be the impact."
+- **Fixed pages:** a round Contents button with the word Contents under it, at the top right of the title box (not on the Contents page itself). The bottom bar's middle Contents is hidden but keeps its place, so Back and Next do not move. The cover keeps its own Contents button.
+- **Presentations:** the top-right Contents is round, with the word Contents under it. The middle of the bottom bar is Pause while something plays and empty otherwise (no Contents there any more).
+- Nothing else changes. Not on the trial; trial and live stay 6.22.
+- Built by `scripts/make623.py`. Measured in Chromium, Professional, 12 iPhone sizes, every title box against 6.22:
+  - The new button overlaps nothing, and Back and Next stay where they were.
+  - Titles that now break onto two lines: Mobile number changed and Someone else signing in (every size), Cannot open your email (most sizes, iPhone 11 included), Accessibility statement (smaller sizes). Check your NHS login steps 3 and 5 go from two lines to three on the smaller iPhones. In Classic pages also Your Health Visiting team, NHS login Support team and GM Early Years App Support.
+  - The stage line is cut short ("Stage 3 · NHS login pr…", "Installing th…") on all seven Check your NHS login steps and the install pages, where the Step label, the stage line and Contents share the top line.
+  - The other fixed pages fit as before.
+  - Presentations: no overlaps, but on the iPhone SE the word Contents sits on the line under the title and almost touches "CHOOSE WHO TO CONTACT"; the Welcome's "Using this guide" yellow tag covers the new word, and its list still draws Contents as a square.
+- JavaScript checks pass.
+
 ## 6.22 (live) – 18 Dec 2026
 - David: "Update live with the trial." The live guide (`index.html`) is now a copy of `releases/GM_Early_Years_App_iPhone_v6.22.html`, the same as the trial. The offline cache (`sw.js`) is `ey-guide-v6.22`, and README says 6.22. Version 5.63 stays at /v5/.
 - What 6.22 brings to the live guide since 5.63 is in the entries below: 5.64–6.11, 6.12–6.20 and 6.22. Mock-up 6.21 (round-ended page buttons) is not live.
