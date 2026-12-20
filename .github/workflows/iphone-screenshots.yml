@@ -3,9 +3,14 @@ name: iPhone screenshots (real Safari)
 # Opens the published guide in real Safari on Apple's iPhone and iPad Simulator and screenshots every page.
 # Runs by itself after each successful deployment (trial guide), or by hand from the Actions tab.
 # Free: macOS runners cost nothing in public repositories.
-# All devices are photographed one after another on ONE Mac: GitHub's free Macs are often busy, and
-# asking for five at once left some devices without a machine ("The job was not acquired by Runner").
-# If no Apple-chip Mac takes the job, it runs again on GitHub's Intel Mac (macos-15-intel).
+#
+# From 20 Dec 2026 each device has its own job on its own Mac, ONE AFTER ANOTHER (max-parallel: 1):
+#  - one long job for all five devices kept losing its Mac after about an hour ("The hosted runner lost communication
+#    with the server"), and then nothing at all was saved;
+#  - asking for five Macs at once left some devices without a machine ("The job was not acquired by Runner").
+# The iPhone SE and the iPhone 11 (David's phone) come first, and their pictures go on the iphone-shots branch as
+# soon as they are done. The other three devices follow, then the branch is updated again with everything.
+# Any device that did not get done is tried once more on GitHub's Intel Mac (macos-15-intel).
 
 on:
   workflow_run:
@@ -20,6 +25,10 @@ on:
         default: trial
       pages:
         description: "Pages: all, or page ids separated by commas (e.g. cover,ts1,tsum)"
+        type: string
+        default: all
+      devices:
+        description: "Devices: all, or numbers separated by commas (1 SE, 2 iPhone 11, 3 standard, 4 Pro Max, 5 iPad)"
         type: string
         default: all
       appearance:
@@ -41,83 +50,63 @@ concurrency:
 
 env:
   SITE: ${{ github.event.inputs.site || 'trial' }}
+  PAGES: ${{ github.event.inputs.pages || 'all' }}
+  APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
+  VERSION: ${{ github.event.inputs.version || '' }}
+  DEVICES: ${{ github.event.inputs.devices || 'all' }}
 
 jobs:
-  shots:
+  first:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    name: Photograph every page on 5 devices
+    name: Photograph device ${{ matrix.dev }} (SE and iPhone 11 first)
     runs-on: macos-latest
-    timeout-minutes: 120
-    steps:
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        dev: [1, 2]
+    steps: &device_steps
+      - name: Is this device wanted?
+        id: want
+        run: |
+          if [ "$DEVICES" = "all" ] || echo ",$DEVICES," | tr -d ' ' | grep -q ",${{ matrix.dev }},"; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+
       - name: Get the screenshot scripts (only this folder, not the whole repository)
+        if: steps.want.outputs.yes
         uses: actions/checkout@v6
         with:
           sparse-checkout: scripts/iphone_sim
 
       - name: Take the screenshots in Safari
-        # Stops before the job does, so the screenshots already taken are still saved and published.
-        timeout-minutes: 110
+        if: steps.want.outputs.yes
+        # Stops before the job does, so the screenshots already taken are still saved.
+        timeout-minutes: 42
         env:
-          PAGES: ${{ github.event.inputs.pages || 'all' }}
-          APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
-          VERSION: ${{ github.event.inputs.version || '' }}
+          ONLY: ${{ matrix.dev }}
         run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots
-        if: ${{ always() }}
+        if: ${{ always() && steps.want.outputs.yes }}
         uses: actions/upload-artifact@v7
         with:
-          name: shots-${{ env.SITE }}
+          name: shots-${{ env.SITE }}-dev${{ matrix.dev }}
           path: shots/
           retention-days: 14
           if-no-files-found: warn
           overwrite: true
 
-  shots-intel:
-    # Backup: only when the first job did not get done (usually: no free Apple-chip Mac).
-    needs: shots
-    if: ${{ !cancelled() && needs.shots.result != 'success' && needs.shots.result != 'skipped' }}
-    name: Try again on an Intel Mac
-    runs-on: macos-15-intel
-    # The Intel Mac takes about 30 minutes a device (15 Dec 2026: 27 and 35 minutes), so five devices do not fit in
-    # 150 minutes. The job had run out of time twice, and then nothing at all was kept.
-    timeout-minutes: 240
-    steps:
-      - name: Get the screenshot scripts (only this folder, not the whole repository)
-        uses: actions/checkout@v6
-        with:
-          sparse-checkout: scripts/iphone_sim
-
-      - name: Take the screenshots in Safari
-        # Stops before the job does, so the screenshots already taken are still saved and published.
-        timeout-minutes: 225
-        env:
-          PAGES: ${{ github.event.inputs.pages || 'all' }}
-          APPEARANCE: ${{ github.event.inputs.appearance || 'light' }}
-          VERSION: ${{ github.event.inputs.version || '' }}
-        run: bash scripts/iphone_sim/run_all.sh
-
-      - name: Save the screenshots
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: shots-${{ env.SITE }}
-          path: shots/
-          retention-days: 14
-          if-no-files-found: warn
-          overwrite: true
-
-  publish:
+  publish-first:
     # Small copies of the screenshots on the "iphone-shots" branch, so every Claude session
     # (and David on GitHub, even from the iPhone) can look at them without downloading zips.
-    name: Put the screenshots on the iphone-shots branch
-    needs: [shots, shots-intel]
-    if: ${{ !cancelled() && (needs.shots.result == 'success' || needs.shots.result == 'failure' || needs.shots-intel.result == 'success' || needs.shots-intel.result == 'failure') }}
+    name: Put the first two devices on the iphone-shots branch
+    needs: first
+    if: ${{ !cancelled() && needs.first.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - name: Get the publish script
+    steps: &publish_steps
+      - name: Get the publish scripts
         uses: actions/checkout@v6
         with:
           sparse-checkout: scripts/iphone_sim
@@ -128,7 +117,8 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v7
         with:
-          name: shots-${{ env.SITE }}
+          pattern: shots-${{ env.SITE }}-*
+          merge-multiple: true
           path: raw
 
       - name: Update the iphone-shots branch
@@ -137,16 +127,74 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
-          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
-          git clone --quiet --depth 1 --branch iphone-shots "$url" pub || { mkdir pub && git -C pub init --quiet -b iphone-shots; }
-          bash repo/scripts/iphone_sim/publish.sh "$SITE" raw pub
-          cd pub
-          git config user.name "github-actions[bot]"
-          git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
-          # one commit only, so old pictures don't pile up in the repository
-          git checkout --quiet --orphan fresh
-          git add -A
-          git commit --quiet -m "iPhone screenshots: $SITE ($(date -u '+%Y-%m-%d %H:%M') UTC)"
-          git push --quiet --force "$url" fresh:iphone-shots
-          echo "Screenshots: https://github.com/${REPO}/tree/iphone-shots" >> "$GITHUB_STEP_SUMMARY"
+          ls raw 2>/dev/null | grep -q . || { echo "No screenshots to publish"; exit 0; }
+          bash repo/scripts/iphone_sim/push_branch.sh "$SITE" raw
+
+  rest:
+    name: Photograph device ${{ matrix.dev }}
+    needs: first
+    if: ${{ !cancelled() && needs.first.result != 'skipped' }}
+    runs-on: macos-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        dev: [3, 4, 5]
+    steps: *device_steps
+
+  intel:
+    # Backup: only the devices that did not get done above (usually: no free Apple-chip Mac, or it was lost).
+    name: Try the missing devices again on an Intel Mac
+    needs: [first, rest]
+    if: ${{ !cancelled() && (needs.first.result == 'failure' || needs.rest.result == 'failure') }}
+    runs-on: macos-15-intel
+    # The Intel Mac takes about 30 minutes a device (15 Dec 2026: 27 and 35 minutes).
+    timeout-minutes: 240
+    steps:
+      - name: Get the screenshot scripts (only this folder, not the whole repository)
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/iphone_sim
+
+      - name: See which devices are already done
+        continue-on-error: true
+        uses: actions/download-artifact@v7
+        with:
+          pattern: shots-${{ env.SITE }}-dev*
+          merge-multiple: true
+          path: done
+
+      - name: Take the missing screenshots in Safari
+        # Stops before the job does, so the screenshots already taken are still saved and published.
+        timeout-minutes: 225
+        run: |
+          only=""
+          for d in 1 2 3 4 5; do
+            if [ "$DEVICES" != "all" ] && ! echo ",$DEVICES," | tr -d ' ' | grep -q ",$d,"; then continue; fi
+            # a device counts as done when its folder has its summary (written after the last page)
+            if ls done/shots-"$SITE"-"$d"-*/summary.md >/dev/null 2>&1; then continue; fi
+            only="$only $d"
+          done
+          echo "Devices to photograph on this Mac:${only:- none}"
+          [ -z "$only" ] && exit 0
+          ONLY="$only" bash scripts/iphone_sim/run_all.sh
+
+      - name: Save the screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: shots-${{ env.SITE }}-intel
+          path: shots/
+          retention-days: 14
+          if-no-files-found: warn
+          overwrite: true
+
+  publish:
+    name: Put all the screenshots on the iphone-shots branch
+    needs: [rest, intel]
+    if: ${{ !cancelled() && needs.rest.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps: *publish_steps

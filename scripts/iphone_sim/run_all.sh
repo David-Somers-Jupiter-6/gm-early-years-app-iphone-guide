@@ -2,6 +2,9 @@
 # Photographs the guide on every device, one after another, on this Mac.
 # Used by .github/workflows/iphone-screenshots.yml. Needs SITE, PAGES, APPEARANCE, VERSION
 # and GITHUB_STEP_SUMMARY in the environment. Writes shots/shots-SITE-DEVICE/ folders.
+# ONLY (optional): the devices to photograph, by their number below, e.g. "1" or "1 2" or "3,4,5". Empty = all five.
+# From 20 Dec 2026 the workflow gives each device its own Mac (one after another): one long job for all five
+# kept losing its Mac after about an hour, and then nothing was saved.
 set -uo pipefail
 base="https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/"
 case "$SITE" in
@@ -21,6 +24,7 @@ failed=""
 while IFS= read -r line; do
   line="${line#"${line%%[![:space:]]*}"}"   # trim leading spaces
   slug="${line%%|*}"; list="${line#*|}"
+  if [ -n "${ONLY:-}" ] && ! echo " ${ONLY//,/ } " | grep -q " ${slug%%-*} "; then continue; fi
   out="shots/shots-$SITE-$slug"
   echo "::group::$slug"
   if python3 scripts/iphone_sim/shoot.py "$url" "$out" "$list" \

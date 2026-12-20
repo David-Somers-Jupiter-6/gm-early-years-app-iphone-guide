@@ -149,7 +149,7 @@ So `check_iphone_sizes.py` is a quick first check only. **The real-Safari screen
    ```
    (On Windows use `py`; in the cloud use `python3`.)
 2. Commit and push. The deploy workflow publishes the site in about 2 minutes.
-3. The **iPhone screenshots** workflow then runs by itself on the trial guide. It photographs the five devices one after another on one Mac and takes about an hour (all 68 pages on 5 devices). For a quick check of a few pages, run it by hand with `pages=`. To run it by hand (e.g. for chosen pages, Dark Mode, or the live guide):
+3. The **iPhone screenshots** workflow then runs by itself on the trial guide. From 20 Dec 2026 each device has its own job on its own Mac, one after another (one long job kept losing its Mac after about an hour and nothing was saved). The iPhone SE and iPhone 11 come first and go on the `iphone-shots` branch as soon as they are done (about 45 minutes); the other three follow. A device that fails is tried again on an Intel Mac. By hand you can also choose `devices=1,2` (1 SE, 2 iPhone 11, 3 standard, 4 Pro Max, 5 iPad); a cloud session cannot start it by hand (no permission), only a push can. For a quick check of a few pages, run it by hand with `pages=`. To run it by hand (e.g. for chosen pages, Dark Mode, or the live guide):
    ```
    gh workflow run iphone-screenshots.yml -f site=trial -f pages=all -f version=X.XX
    ```
