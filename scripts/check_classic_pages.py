@@ -37,7 +37,7 @@ async def main():
         await pg.click('#bys-open'); await pg.wait_for_timeout(1500); ok(await ovon(pg)=='bys-ov','bys: Start the checks opens it')
         # back to Dark cinema: presentations open again, without reloading
         await pg.evaluate("location.hash='#settings'"); await pg.wait_for_timeout(900)
-        await pg.click('#settings .set-o[data-look=""]'); await pg.wait_for_timeout(300)
+        await pg.click('#settings .set-o[data-look="dark"]'); await pg.wait_for_timeout(300)
         await pg.evaluate("location.hash='#s5-gmdp'"); await pg.wait_for_timeout(1800)
         ok(await ovon(pg)=='gmd-ov','Dark cinema again: GM Early Years App Support opens')
         await pg.evaluate("location.hash='#s5'"); await pg.wait_for_timeout(1800)
