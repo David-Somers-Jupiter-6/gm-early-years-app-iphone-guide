@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.35 (trial) – 20 Dec 2026
+- Mock-up 6.34 is now the trial (David: "Please fix and add to trial"). The trial now has everything from mock-ups 6.23 to 6.34: page titles and buttons like the presentations; NHS login problems and GM Early Years App set out like Contents, with the new Getting set up page; How to sign in names the screen each step ends on; Check your NHS login step by step with short videos. Mock-ups 6.30/6.31 (bigger lists) are not included.
+- The fix: the push was stopped because two of 6.34's new scripts named some of David's real details (in a privacy check list and a comment). They no longer do; the privacy check now reads what to look for from a file kept outside the repository.
+- The nine mock-up rows in the revision history become one 6.35 row. Built by `scripts/make635.py`. Live stays at 6.22.
+- Checked: check_check_nhs 22/22, JavaScript and site checks pass, 1,616 iPhone-size screens with 0 problems.
+
 ## 6.34 (mock-up) – 19 Dec 2026
 - Built from mock-up 6.32 (6.33 was the first build of this, shown to David as pictures and not published). **Check your NHS login** (Troubleshooting → NHS login problems → Check your NHS login) is now step by step with short videos, in the same design as How to sign in. It opens full screen in Dark cinema and Professional; Classic keeps the old pages.
   - The opening says what it is for: sign in to NHS login on its own website, in Safari, to see that it works and check the details it holds.
