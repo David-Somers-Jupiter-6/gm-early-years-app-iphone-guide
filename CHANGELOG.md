@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.46 (mock-up, `preview/mockup-6.46.html`) – 20 Dec 2026
+- From the 6.43 trial; the trial and the live guide are not changed. 6.44 and 6.45 were pictures only (not in the repository).
+- How to sign in, Check your NHS login, How to install the App: every instruction stays beside the video on every iPhone (the row of ticks with one instruction at a time is gone). The fitting code is unchanged; the list fits because the line naming the screen reached is no longer in the list.
+- That line is a label under the video ("You should see", the service's sign, the screen's name). The video is never made smaller for it: on shorter screens the label loses the words "You should see", and where it still does not fit it sits over the bottom edge of the phone picture (0–19 px; 34 px in Check your NHS login on SE Safari, which is too much).
+- Finished instructions: green tick, darker words. Key words semi-bold.
+- Video widths measured at the 16 sizes (Chromium): How to sign in is the same as live 6.22 on 15 of 16 (SE Home 183, live 168). Not checked in real Safari.
+
 ## 6.43 (trial) – 20 Dec 2026
 - The first build of the fix plan agreed after the review of mock-up 6.37 (`claude/HANDOVER_build_6.43.md` in the Claude Project). Built from mock-up 6.37, so the trial now also has mock-ups 6.36 and 6.37 (How to install the App step by step, with the new videos). Words, labels, the default look and one new page; no layout changes apart from Contents and the new page.
   - **A2** Your privacy: "The guide remembers the look you chose and which steps you have done, on this iPhone only. Nothing is sent to us." Settings has **Clear my answers** (forgets the answers in How to sign in, Check your NHS login and How to install the App, and this visit's Done ticks; the look is kept; the button then reads "Answers cleared").
