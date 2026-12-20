@@ -53,7 +53,7 @@ async def main():
         ok(sorted(set(l[1] for l in log if l[0] == 'vd')) == [0, 1, 2, 3], 'Next goes through all four steps')
         ok(kinds[-1] == 'end', 'Next reaches the results with the questions unanswered')
         vids = await f.evaluate("[...document.querySelectorAll('video')].map(v=>v.getAttribute('src'))")
-        ok(len(vids) == 4 and all(f'g-inst-{i+1}.mp4' in v for i, v in enumerate(vids)), f'four videos g-inst-1…4 ({[v.split("/")[-1] for v in vids]})')
+        ok(len(vids) == 4 and all(f'g-inst2-{i+1}.mp4' in v for i, v in enumerate(vids)), f'four videos g-inst2-1…4 ({[v.split("/")[-1] for v in vids]})')
         # each video's real length is at least the step's total
         lens = await f.evaluate("""Promise.all([...document.querySelectorAll('video')].map(v=>new Promise(r=>{ if(v.readyState>=1) r(v.duration); else { v.preload='metadata'; v.addEventListener('loadedmetadata',()=>r(v.duration),{once:true}); v.load(); setTimeout(()=>r(-1),8000);} })))""")
         print('video lengths', lens)

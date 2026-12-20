@@ -1,7 +1,7 @@
 """Privacy check for the Check your NHS login clips: OCR every second frame and look for real personal details.
 The details to look for are NOT kept in the repository (they would publish them): give a text file kept outside it,
 one regular expression per line (lower case), e.g. the real email, name, NHS number and the last digits of the mobile.
-usage: python3 ocr_check.py OUTDIR PRIVATE_WORDS.txt  -> prints any frame that shows one (exit 1), else 'clean'"""
+usage: python3 ocr_check.py OUTDIR PRIVATE_WORDS.txt [PATTERN, default g-nhs-*.mp4]  -> prints any frame that shows one (exit 1), else 'clean'"""
 import sys, os, glob, subprocess, re
 import numpy as np, pytesseract
 from concurrent.futures import ProcessPoolExecutor
@@ -20,7 +20,7 @@ if __name__ == '__main__':
     BAD[:] = [l.strip() for l in open(sys.argv[2], encoding='utf-8') if l.strip() and not l.startswith('#')]
     assert BAD, 'no words to look for'
     jobs = []
-    for p in sorted(glob.glob(os.path.join(sys.argv[1], 'g-nhs-*.mp4'))):
+    for p in sorted(glob.glob(os.path.join(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else 'g-nhs-*.mp4'))):
         fr = frames(p); jobs += [(os.path.basename(p), i, f, BAD) for i, f in enumerate(fr)]
     bad = 0
     with ProcessPoolExecutor(2) as ex:

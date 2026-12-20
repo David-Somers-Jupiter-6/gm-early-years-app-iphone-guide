@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.37 (mock-up) – 20 Dec 2026
+- Built from the 6.36 mock-up. **How to install the App** has four new videos made from David's new recording (20 Dec), in the same style as How to sign in (status bar 9:41, no personal details on screen, a gold box round what to tap, a white hand that taps it).
+  - 1 Open App Store: the Home Screen, tap the App Store, the App Store opens.
+  - 2 Find the App: tap Search, straight to the Search page (Runway suggestion, as David set it), tap the search box, type "gm early years app" (shown twice as fast), tap search, the results. The CBeebies advert's video is a still picture.
+  - 3 Get the App: tap the cloud, it downloads, the button says Open.
+  - 4 Open the App: tap Open, Allow both notification questions, the sign-in page, then back to the Home Screen, which ends showing just App Store, Messages and Early Years (the messy middle of the recording is left out; Mail's red number and the recording's red time are removed).
+  - Each video is timed to its words: every tap comes just after the line asking for it has been typed. New words: "There may be an advert above it, as here.", "See a cloud instead? Tap the cloud, as here.", "Go back to your Home Screen. Swipe up from the bottom, or press the Home button.", "The App is on your Home Screen, called Early Years." Step 4's question is now "Can you see Early Years on your Home Screen?"
+- Clips built by `scripts/assets/install2/build_install_clips.py` (the recording itself is not in the repository) and checked with `scripts/assets/nhscheck/ocr_check.py` (now takes a file pattern): 910 frames, no personal details. The old `g-inst-1…4` stay for Classic and the /v5/ archive.
+- Built by `scripts/make637.py`. Checked in Chromium: `scripts/check_install_app.py` 23/23 (least room 12 px on the SE in Safari), Check your NHS login 22/22, How to sign in 17/17, 1,616 iPhone-size screens with 0 problems, JavaScript and site checks.
+
 ## 6.36 (mock-up) – 20 Dec 2026
 - Built from the 6.35 trial. **How to install the App** (Troubleshooting → Getting set up → How to install the App) now works like How to sign in (David: an overall explanation, then each step explained while its video plays, then a question to confirm the step worked). It opens full screen in Dark cinema and Professional; Classic keeps the old pages.
   - Opening "Install the App": what it's for, 4 short steps, a question after each step, what you need (Apple ID signed in, internet).
