@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.36 (mock-up) – 20 Dec 2026
+- Built from the 6.35 trial. **How to install the App** (Troubleshooting → Getting set up → How to install the App) now works like How to sign in (David: an overall explanation, then each step explained while its video plays, then a question to confirm the step worked). It opens full screen in Dark cinema and Professional; Classic keeps the old pages.
+  - Opening "Install the App": what it's for, 4 short steps, a question after each step, what you need (Apple ID signed in, internet).
+  - 1 Open App Store, 2 Find the App, 3 Get the App, 4 Open the App: the guide's own install videos with the tasks typed in time with them, clearer wording, short tips (how to find the App Store, not Early Years Training, a cloud instead of Get, Face ID, notifications asked twice), and a line naming the screen reached ("This is the App Store." … "This is the GM Early Years App sign-in page.").
+  - After each step one simple question (Is the App Store open? / Can you see GM Early Years in the results? / Does the button say Open? / Can you see the sign-in page?) with help if not.
+  - Results: The App is installed → **Sign in** opens How to sign in; Get help → GM Early Years App Support.
+- Built by `scripts/make636.py`. Checked in Chromium: `scripts/check_install_app.py` 23/23 (room at 9 iPhone sizes from the SE in Safari), Check your NHS login 22/22, How to sign in 17/17, 1,616 iPhone-size screens with 0 problems, JavaScript and site checks.
+
 ## 6.35 (trial) – 20 Dec 2026
 - Mock-up 6.34 is now the trial (David: "Please fix and add to trial"). The trial now has everything from mock-ups 6.23 to 6.34: page titles and buttons like the presentations; NHS login problems and GM Early Years App set out like Contents, with the new Getting set up page; How to sign in names the screen each step ends on; Check your NHS login step by step with short videos. Mock-ups 6.30/6.31 (bigger lists) are not included.
 - The fix: the push was stopped because two of 6.34's new scripts named some of David's real details (in a privacy check list and a comment). They no longer do; the privacy check now reads what to look for from a file kept outside the repository.
