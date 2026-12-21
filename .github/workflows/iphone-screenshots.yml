@@ -44,8 +44,10 @@ on:
 permissions:
   contents: read
 
+# A push whose commit message contains [no shots] (a mock-up page only: the trial has not changed) does not start the
+# photographs and does not stop a set that is being taken.
 concurrency:
-  group: iphone-screenshots
+  group: iphone-screenshots${{ contains(github.event.workflow_run.head_commit.message || '', '[no shots]') && '-skipped' || '' }}
   cancel-in-progress: true
 
 env:
@@ -57,7 +59,7 @@ env:
 
 jobs:
   first:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && !contains(github.event.workflow_run.head_commit.message || '', '[no shots]'))
     name: Photograph device ${{ matrix.dev }} (SE and iPhone 11 first)
     runs-on: macos-latest
     timeout-minutes: 50

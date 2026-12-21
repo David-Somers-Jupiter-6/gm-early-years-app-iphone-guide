@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.47 (mock-up, `preview/mockup-6.47.html`) – 21 Dec 2026
+- From the 6.43 trial; the trial and the live guide are not changed. As mock-up 6.46 but with no label under the video (David: a title at the bottom does not look professional). The question after each step already asks about that screen.
+- How to sign in, Check your NHS login, How to install the App: every instruction stays beside the video on every iPhone; finished instructions have darker words; key words semi-bold. The fitting code is unchanged.
+- Video widths at the 16 sizes (Chromium): How to sign in is the same as live 6.22 on 15 of 16 (SE Home 183, live 168). Not checked in real Safari.
+- `iphone-screenshots.yml`: a push whose commit message contains `[no shots]` does not start the photographs or stop a set being taken (for mock-up pages).
+
 ## 6.46 (mock-up, `preview/mockup-6.46.html`) – 20 Dec 2026
 - From the 6.43 trial; the trial and the live guide are not changed. 6.44 and 6.45 were pictures only (not in the repository).
 - How to sign in, Check your NHS login, How to install the App: every instruction stays beside the video on every iPhone (the row of ticks with one instruction at a time is gone). The fitting code is unchanged; the list fits because the line naming the screen reached is no longer in the list.
