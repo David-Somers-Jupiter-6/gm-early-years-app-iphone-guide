@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.53 (mock-up, `preview/mockup-6.53.html`) – 21 Dec 2026
+- From mock-up 6.51 (a second design for Bigger; 6.52 kept for comparing). Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
+- David on 6.52: the Bigger button at the top of the video got in the way, and the large view lost Back, Pause and Next.
+- **Bigger is a tab on the bottom edge of the video; Smaller is in the same place on the large video.** The bar (Back, Pause, Next) stays and works while the video is large. Only the Contents button is hidden then.
+- Large sizes (Chromium): iPhone 11 Safari 265 wide (usual 199), 375×676 247 (183), 393×659 240 (192), SE Safari 194 (144). Smaller than 6.52's large view because the bar keeps its room.
+- The video in its usual place is unchanged at 17 sizes (identical to 6.51) and returns to exactly the same place after Smaller. “Tap your answer” kept (David: yes).
+- Not checked in real Safari.
+
 ## 6.52 (mock-up, `preview/mockup-6.52.html`) – 21 Dec 2026
 - From mock-up 6.51. Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
 - **Bigger**: a Bigger button on each step video shows the same video as large as the screen allows, with Pause/Play, the instruction being shown, and a Smaller button. Large sizes (Chromium): iPhone 11 Safari 286 wide (usual 199), 375×676 268 (183), SE Safari 209 (144). The video in its usual place is unchanged at all 16 sizes and returns to exactly the same place after Smaller.
