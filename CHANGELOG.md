@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.52 (mock-up, `preview/mockup-6.52.html`) – 21 Dec 2026
+- From mock-up 6.51. Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
+- **Bigger**: a Bigger button on each step video shows the same video as large as the screen allows, with Pause/Play, the instruction being shown, and a Smaller button. Large sizes (Chromium): iPhone 11 Safari 286 wide (usual 199), 375×676 268 (183), SE Safari 209 (144). The video in its usual place is unchanged at all 16 sizes and returns to exactly the same place after Smaller.
+- **Tap your answer**: the line above Back and Next on a question that is waiting for an answer.
+- Not checked in real Safari (position:fixed and the video carrying on while it is lifted over the page need checking there).
+
 ## 6.51 (mock-up, `preview/mockup-6.51.html`) – 21 Dec 2026
 - From mock-up 6.50. Trial and live not changed. How to install the App only.
 - Step 4 opens with the gold box round the whole Open button (video `clips/g-inst2-4g`, by `get_button.py`). The still part is held 0.2 s longer, which also removes five frames where the CBeebies picture changed as the App opened.
