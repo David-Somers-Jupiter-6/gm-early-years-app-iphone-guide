@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.69 (mock-up, not on the trial) – 21 Dec 2026
+- Built from mock-up 6.68 by `scripts/make669.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- The step line above the small bars ("Step 1 of 7 · Open your Activation Link") now shows all the time. In 6.68 it went missing from the end of one step until the next video started.
+- "Watch step 1 again" sits just above that line, in the gap under the phone, not over it.
+- Checked on the iPhone 11's two sizes only, in Chromium: `scripts/check_demo_669.py`, 23 of 23. On smaller iPhones, where there is no room above the line, the button goes back over it (not yet looked at).
+
 ## 6.68 (mock-up, not on the trial) – 21 Dec 2026
 - Built from mock-up 6.65 by `scripts/make668.py` (6.66 and 6.67 are not used). Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - **One calm page design**, agreed with David from pictures. The separate "Step done" screen of 6.67 is gone.
