@@ -28,7 +28,8 @@ pictures that 3.90 corrected (2 with the email address, 8 with the mobile ending
 Two false alarms cost time on 21 Dec 2026 and are now handled; keep them in mind if you change the matching:
  1. The old scripts hold the made-up replacement next to each real value (the ending 0123). Only the real one counts.
  2. The guide's example person has the same name as the first part of the old address, so the NAME alone is not a
-    hit: the whole address, or its first part followed by @, or any hotmail address, is.
+    hit: the whole address, or its first part followed by @, or any address at a personal email provider, is
+    (the guide's own made-up address is at example.com, so no such address belongs in a picture).
 """
 import argparse, base64, collections, glob, hashlib, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
@@ -37,6 +38,8 @@ OLD_SCRIPTS = ['scripts/review390/example_details_images.py', 'scripts/assets/si
                'scripts/assets/signin/redact.py', 'scripts/assets/signin/newrec.py']
 EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 norm = lambda s: re.sub(r'[^a-z0-9@]', '', s.lower())
+# personal email providers (a general list: it says nothing about which one the old address used)
+PROVIDERS = ('hotmail', 'gmail', 'googlemail', 'outlook', 'yahoo', 'icloud', 'livecom', 'livecouk', 'msn', 'aol', 'btinternet', 'skycom', 'virginmedia', 'talktalk', 'ntlworld', 'mecom')
 N = {'emails': [], 'locals': [], 'mask5': [], 'end4': [], 'extra': []}      # what to look for; filled by needles()
 
 
@@ -57,7 +60,7 @@ def needles(a):
 def hits_in(text):
     """Which kinds of old detail this text shows. Never returns the text itself."""
     n, tl, out = norm(text), text.lower(), []
-    if any(e in n for e in N['emails']) or any(l + '@' in n for l in N['locals']) or (N['emails'] and 'hotmail' in n): out.append('email')
+    if any(e in n for e in N['emails']) or any(l + '@' in n for l in N['locals']) or (N['emails'] and any('@' + p in n or (len(p) >= 7 and p in n) for p in PROVIDERS)): out.append('email')   # a long provider name counts even if the @ was misread
     if any(x in n for x in N['mask5']): out.append('mobile (masked number)')
     if any(re.search(r'(ending in|ends in|xxx-xxx-|xxx xxx)\W{0,3}\w?' + x, tl) or re.search(r'\b' + x + r'\.', tl) for x in N['end4']): out.append('mobile ending')
     if any(re.search(r, tl) or re.search(r, n) for r in N['extra']): out.append('private word')
@@ -73,6 +76,7 @@ def scan_words(files):
     b64 = re.compile(r'base64,[A-Za-z0-9+/=]{200,}'); found = collections.defaultdict(list); n = 0
     for f in files:
         if re.search(r'\.(png|jpe?g|gif|webp|mp4|mov|ico|woff2?|ttf|otf|pdf|zip)$', f, re.I): continue
+        if f == 'scripts/privacy/scan_old_details.py': continue      # this file lists provider names, which would count as a hit
         try: s = open(f, encoding='utf-8', errors='replace').read()
         except Exception: continue
         n += 1
