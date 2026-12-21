@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.58 (mock-up, `preview/mockup-6.58.html`) – 21 Dec 2026
+- From mock-up 6.57. Trial and live not changed. Check your NHS login, step 1 only.
+- David: yes, show how to get to NHS login. The video now opens on the guide's own question screen: the gold box and the hand show **Open NHS login** being tapped, then the login page loads as before. 8.8 s (was 6.5 s).
+- The instruction reads "On the next screen, tap Open NHS login. It opens in Safari."
+- The first two seconds are built from a picture of the guide, not recorded on an iPhone (`scripts/assets/nhscheck/build_nhs1d.py`). If the question screen's design changes, that picture must be taken again.
+- Video size identical to 6.57 at 17 sizes. Step 1 checked at iPhone 11 and SE sizes in Chromium. Not checked in real Safari.
+
 ## 6.57 (mock-up, `preview/mockup-6.57.html`) – 21 Dec 2026
 - From mock-up 6.56. Trial and live not changed. Check your NHS login and How to install the App.
 - David: yes, every step video should end clear. Six videos ended dimmed with a gold box (Check your NHS login steps 1, 5, 6; How to install the App steps 2, 3, 4). Each now fades to the clear screen over its last second. Same length, so no timing changes. The pictures on their questions are clear too.
