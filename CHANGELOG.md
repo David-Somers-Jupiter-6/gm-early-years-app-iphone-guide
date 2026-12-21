@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.61 (mock-up, `preview/mockup-6.61.html`) – 21 Dec 2026
+- From mock-up 6.60. Trial and live not changed. Check your NHS login, step 1 only.
+- David: a new reader was moved to the next screen before they understood what to do. Measured: step 1 moved on by itself 9 seconds after it opened.
+- Step 1 now **waits**. After the video the line above the buttons reads "No rush · Tap Next when you're ready" and Next has a yellow ring. Nothing moves until the carer taps Next.
+- Other steps are unchanged: they still move to their question after the video.
+- Checked in Chromium at iPhone 11 size: step 1 still waiting after 26 s; Next goes to the question; step 2 behaves as before.
+
 ## 6.60 (mock-up, `preview/mockup-6.60.html`) – 21 Dec 2026
 - From mock-up 6.59. Trial and live not changed. Check your NHS login, step 1 only.
 - David: in 6.58 and 6.59 the video showed a screen the carer had not reached, and the instruction spoke of a button they could not see. Fixed his way: **the Open NHS login button is on the step 1 video screen, directly under the instruction** ("Tap Open NHS login. It opens in Safari.").
