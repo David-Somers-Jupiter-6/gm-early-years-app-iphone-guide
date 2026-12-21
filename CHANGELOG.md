@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.60 (mock-up, `preview/mockup-6.60.html`) – 21 Dec 2026
+- From mock-up 6.59. Trial and live not changed. Check your NHS login, step 1 only.
+- David: in 6.58 and 6.59 the video showed a screen the carer had not reached, and the instruction spoke of a button they could not see. Fixed his way: **the Open NHS login button is on the step 1 video screen, directly under the instruction** ("Tap Open NHS login. It opens in Safari.").
+- The video is the earlier one again (6.5 s): it shows what they will see, the NHS login page.
+- The button is no longer on the question screen: one button, in one place.
+- Video size unchanged (iPhone 11 199, 375×676 183, SE 157, 16 Pro Max 213). Checked in Chromium at those four sizes. Not checked in real Safari.
+
 ## 6.59 (mock-up, `preview/mockup-6.59.html`) – 21 Dec 2026
 - From mock-up 6.58. Trial and live not changed. Check your NHS login, step 1 only.
 - The opening of the step 1 video is now David's real recording of the guide's question screen in Safari, with the gold box and hand on **Open NHS login** (it was a built picture in 6.58). Same length, 8.8 s.
