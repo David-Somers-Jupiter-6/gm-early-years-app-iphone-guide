@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.57 (mock-up, `preview/mockup-6.57.html`) – 21 Dec 2026
+- From mock-up 6.56. Trial and live not changed. Check your NHS login and How to install the App.
+- David: yes, every step video should end clear. Six videos ended dimmed with a gold box (Check your NHS login steps 1, 5, 6; How to install the App steps 2, 3, 4). Each now fades to the clear screen over its last second. Same length, so no timing changes. The pictures on their questions are clear too.
+- Made by `scripts/assets/end_clear.py` from the finished clips (new files `…c.mp4`; old ones kept).
+- Checked in Chromium at iPhone 11 size: all six play in the guide at their old lengths, video 199 wide as before, question pictures load. Not checked in real Safari.
+
 ## 6.56 (mock-up, `preview/mockup-6.56.html`) – 21 Dec 2026
 - From mock-up 6.55. Trial and live not changed. Check your NHS login only; words only.
 - David: yes. Step 3 asks "Did your security code work?" (was "Can you see the Trust this device page?"), its picture is titled "You may see this", and its reply says NHS login may ask. Step 4 has the tip "Not asked to trust this device? That's fine. Tap Next."
