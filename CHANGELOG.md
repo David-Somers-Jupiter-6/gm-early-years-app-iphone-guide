@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.68 (mock-up, not on the trial) – 21 Dec 2026
+- Built from mock-up 6.65 by `scripts/make668.py` (6.66 and 6.67 are not used). Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- **One calm page design**, agreed with David from pictures. The separate "Step done" screen of 6.67 is gone.
+- **The opening:** three points (were four) with one highlight each, and one card: "When you're ready, tap Next to start."
+- **Each step, on its own page:** first a card in the left column, level with the phone ("Up next", the step's name, a bar, "Starts in a moment"), with the phone still; then the step plays as before; then the ticks stay and one button, "Watch step 1 again", takes the place of the line above the small bars while Next fills; then the next step's page slides in.
+- The last screen is as in 6.67.
+- Checked on the iPhone 11's two sizes only (Safari 414x715, Home Screen 414x848), in Chromium: `scripts/check_demo_668.py`, 23 of 23. The step video is the same size and place as 6.65. Other iPhone sizes are not checked yet; the older checks that walk How to sign in's questions fail on it by design.
+
 ## 6.67 (mock-up, not on the trial) – 21 Dec 2026
 - Built from mock-up 6.65 by `scripts/make667.py` (6.66 is not used: David found it a step backwards). Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - **How to sign in plays through as a demonstration.** It asks nothing. The seven steps follow on by themselves; Back, Pause and Next are always there.
