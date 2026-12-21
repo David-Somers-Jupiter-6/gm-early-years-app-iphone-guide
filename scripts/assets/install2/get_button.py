@@ -10,6 +10,10 @@ g-inst2-2g.mp4 and g-inst2-3g.mp4 (same length, same timings, same look; the old
 - Step 3: everything up to the tap is drawn again from the clean picture with a gold box that fits the whole button
   (GETBOX), and so is the end, where the button says Open. The tap and the spinner in between are the recording's frames.
 
+- Step 4 (6.51): the gold box round Open at the start fits the whole button too (g-inst2-4g). The still part before the tap
+  is drawn again from the clip's first frame; it is held for 0.2 s longer (to 1.60 s), while the old box would still have
+  been fading over the recording's frames, so the App starts to open five frames into its own animation.
+
 usage: python3 get_button.py CLIPS_DIR"""
 import sys, os
 import numpy as np, cv2
@@ -111,3 +115,22 @@ for i, f in enumerate(F3):
 assert len(out) == len(F3)
 print('step 3: Get until frame', last, f'({last / FPS:.2f} s), Open still from {END3 / FPS:.2f} s')
 write('g-inst2-3g', out)
+
+# ------------------------------------------------------------ step 4: Open the App (the gold box round Open at the start)
+del F2, F3, out                          # the frames of a whole clip take a few GB: read step 4 one frame at a time
+HL4 = [dict(box=GETBOX, t0=0.20, t1=1.60)]; TAP4 = dict(x=636, y=910, t=1.32)
+HELD = int(round(1.60 * FPS))          # the old box has gone from the recording's frames by here
+cap = cv2.VideoCapture(os.path.join(CLIPS, 'g-inst2-4.mp4')); wr = Writer(os.path.join(CLIPS, 'g-inst2-4g.mp4')); i = 0; BASE4 = None
+while True:
+    ok, f = cap.read()
+    if not ok: break
+    f = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
+    if i == 0:
+        BASE4 = f; assert BASE4[1011, 560].min() > 250, 'the first frame is not clear'
+        w = BASE4.astype(int)[940:1080, 600:W]; ox0, oy0, ox1, oy1 = bbox((abs(w[..., 0] - w[..., 1]) < 6) & (w[..., 0] > 222) & (w[..., 0] < 250) & (w[..., 2] > 226))
+        ox0 += 600; ox1 += 600; oy0 += 940; oy1 += 940
+        assert abs(ox0 - px0) <= 2 and abs(ox1 - px1) <= 2 and abs(oy0 - (py0 + dy)) <= 3, ('Open pill', ox0, oy0, ox1, oy1)
+    a = hands(overlay(BASE4, HL4, i / FPS), [TAP4], i / FPS) if i < HELD else f
+    if i == 0: Image.fromarray(a).save(os.path.join(CLIPS, 'g-inst2-4g.jpg'), quality=82)
+    wr.put(a); i += 1
+print('g-inst2-4g', f'{wr.close():.2f} s', i, 'frames')

@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.51 (mock-up, `preview/mockup-6.51.html`) – 21 Dec 2026
+- From mock-up 6.50. Trial and live not changed. How to install the App only.
+- Step 4 opens with the gold box round the whole Open button (video `clips/g-inst2-4g`, by `get_button.py`). The still part is held 0.2 s longer, which also removes five frames where the CBeebies picture changed as the App opened.
+- Step 3's tip "See a cloud instead? Tap the cloud, as here." is now "See a cloud instead? Tap the cloud." (the video shows Get since 6.50). The tip "You may need Face ID or your Apple ID password." was already there and is unchanged.
+- Video width in How to install the App (Chromium, 16 sizes + 375×676): unchanged, except larger where the shorter tip gave room: SE from the Home Screen 168 → 176, 375×676 176 → 183. iPhone 11 199 as before.
+
 ## 6.50 (mock-up, `preview/mockup-6.50.html`) – 21 Dec 2026
 - From mock-up 6.49 (agreed by David on 21 Dec). Trial and live not changed.
 - How to install the App, steps 2 and 3: the results show a **Get** button next to GM Early Years (the recording showed a cloud-with-arrow, because the App had been downloaded on that iPhone before; the instruction says "tap Get"). The gold box now fits the whole button, for Get and for Open. New videos `clips/g-inst2-2g` and `g-inst2-3g`, made from the old ones by `scripts/assets/install2/get_button.py` (the Get button is the real one from the row above on the same screen). Same length and timings; the old videos stay for the trial.
