@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.54 (mock-up, `preview/mockup-6.54.html`) – 21 Dec 2026
+- From mock-up 6.53. Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
+- David: yes to Skip. On a question that is waiting for an answer, the Next button reads **Skip** (a quiet outlined button in the Professional look). Once answered it is Next again.
+- What a skip does is not changed: the guide already left a skipped step unanswered and says so on the results ("Tap Answer next to any step you skipped"). Only the label is new.
+- Checked in Chromium on iPhone 11 Safari and SE Safari sizes, Professional and Dark cinema: the button is the same size and in the same place as Next. Not checked in real Safari.
+
 ## 6.53 (mock-up, `preview/mockup-6.53.html`) – 21 Dec 2026
 - From mock-up 6.51 (a second design for Bigger; 6.52 kept for comparing). Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
 - David on 6.52: the Bigger button at the top of the video got in the way, and the large view lost Back, Pause and Next.
