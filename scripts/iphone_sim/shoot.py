@@ -26,7 +26,7 @@ open in Safari as well, each with the whole guide and its videos loaded. So now:
    that one page is marked "not taken" and the rest carry on;
  - the summary is always written. The device only counts as failed if more than a third of its pages are missing.
 """
-import argparse, json, re, subprocess, sys, time, os
+import argparse, json, re, signal, subprocess, sys, time, os
 
 
 def run(cmd, check=True, quiet=False):
@@ -50,13 +50,28 @@ def fetch(url):
     return run(['curl', '-fsSL', '--retry', '3', url + sep + 'nocache=' + str(int(time.time()))], quiet=True)
 
 
+def note(msg):
+    """A line GitHub keeps even when the Mac is lost and the log with it (21 Dec 2026: the iPhone SE job was stopped
+    after 50 minutes three times with no log at all, so nobody could see how far it had got). GitHub keeps about
+    ten of these for a step, so they are used sparingly: read them on the run's page, or with
+    gh api repos/OWNER/REPO/check-runs/JOB_ID/annotations"""
+    print(f'::notice title=iPhone photographs::{time.strftime("%H:%M:%S", time.gmtime())} UTC {msg}', flush=True)
+
+
 def sim(args, limit=60):
     """Run one Simulator command with a time limit. Returns (worked, last line of what it said)."""
+    # its own process group, so that at the time limit the command AND anything it started are stopped
+    # (stopping xcrun alone can leave simctl running, and waiting for its output would then never end)
+    p = subprocess.Popen(['xcrun', 'simctl'] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
-        p = subprocess.run(['xcrun', 'simctl'] + args, capture_output=True, text=True, timeout=limit)
-        return p.returncode == 0, (p.stderr.strip().splitlines() or [''])[-1]
+        out, err = p.communicate(timeout=limit)
     except subprocess.TimeoutExpired:
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except Exception: pass
+        try: p.communicate(timeout=5)
+        except Exception: pass
         return False, f'no answer after {limit} seconds'
+    return p.returncode == 0, (err.strip().splitlines() or [''])[-1]
 
 
 def open_url(udid, url, tries=4):
@@ -183,16 +198,20 @@ def main():
     # 2. Create and start the simulated iPhone
     udid, device, runtime = create_device([d.strip() for d in a.devices.split('|') if d.strip()], ios_runtimes())
     print(f'Using {device}, iOS {runtime["version"]} ({udid})', flush=True)
-    run(['xcrun', 'simctl', 'boot', udid])
-    run(['xcrun', 'simctl', 'bootstatus', udid, '-b'])
-    run(['xcrun', 'simctl', 'ui', udid, 'appearance', a.appearance], check=False)
+    note(f'{device}, iOS {runtime["version"]}: made, starting it')
+    ok, said = sim(['boot', udid], 180)
+    if not ok: raise SystemExit(f'This iPhone would not start: {said}')
+    ok, said = sim(['bootstatus', udid, '-b'], 420)
+    if not ok: note(f'{device}: slow to start ({said}), carrying on')
+    sim(['ui', udid, 'appearance', a.appearance], 60)
     # A tidy status bar (9:41, full battery), like Apple's own screenshots
-    run(['xcrun', 'simctl', 'status_bar', udid, 'override', '--time', '9:41', '--batteryState', 'charged',
-         '--batteryLevel', '100', '--wifiBars', '3', '--cellularBars', '4'], check=False)
+    sim(['status_bar', udid, 'override', '--time', '9:41', '--batteryState', 'charged',
+         '--batteryLevel', '100', '--wifiBars', '3', '--cellularBars', '4'], 60)
 
     # 3. Open the guide in Safari, then each page in turn, and take a screenshot
+    note(f'{device}: started, opening Safari')
     time.sleep(10)  # let the newly started iPhone settle
-    run(['xcrun', 'simctl', 'launch', udid, 'com.apple.mobilesafari'], check=False)
+    sim(['launch', udid, 'com.apple.mobilesafari'], 120)
     time.sleep(15)  # Safari's first start on a new iPhone is slow
     # Warm-up: Safari shows a one-time tip on its first page, which goes once you move on.
     # So open a different page first, then the first page we photograph.
@@ -203,6 +222,7 @@ def main():
     open_url(udid, a.url + '#' + ids[0])
     time.sleep(a.wait + 2)
     rows = []; missed = []
+    note(f'{device}: Safari has the guide open, {len(ids)} pages to photograph')
     in_row = 0; restarted = False; gave_up = False; shot_fails = 0
     for n, pid in enumerate(ids, 1):
         fname = f'{n:02d}-{pid}.png'
@@ -237,6 +257,7 @@ def main():
             continue
         print(f'  {fname}', flush=True)
         rows.append(f'| {n} | `{pid}` | {fname} |')
+        if n % 10 == 0: note(f'{device}: page {n} of {len(ids)} done ({len(missed)} not taken)')
 
     sim(['shutdown', udid], 120)
     sim(['delete', udid], 120)
@@ -249,6 +270,7 @@ def main():
             f.write(f'**Not taken:** {", ".join(missed)}\n\n')
         f.write('| # | Page id | Screenshot |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
     print('Done.', flush=True)
+    note(f'{device}: finished, {len(ids) - len(missed)} of {len(ids)} pages photographed')
     if len(missed) * 3 > len(ids):
         raise SystemExit(f'{len(missed)} of {len(ids)} pages were not photographed on {device}')
 
