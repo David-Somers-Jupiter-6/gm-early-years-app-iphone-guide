@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.67 (mock-up, not on the trial) – 21 Dec 2026
+- Built from mock-up 6.65 by `scripts/make667.py` (6.66 is not used: David found it a step backwards). Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- **How to sign in plays through as a demonstration.** It asks nothing. The seven steps follow on by themselves; Back, Pause and Next are always there.
+- **After each of steps 1 to 6, a hand-over screen** (where the question was, same layout): a green tick and "Step 1 done", the heading "Now for step 2", a card "Up next · 2 · Sign in with NHS login · Starts in a moment" with a bar that fills, "Watch step 1 again", and the picture of the screen the step ended on ("After step 1"). Next fills over the same 5 seconds, then step 2 slides in. Pause holds it (the card then reads "Tap Next to start step 2").
+- **The last screen:** "That's how to sign in", "Now do the same on your phone.", the seven steps ticked, Watch again, Finish, and a full-width "Still can't sign in? Get help" (Troubleshooting).
+- The opening's third point: "Each step moves on by itself. Tap Pause if you need more time."
+- Every tap lets all seven videos start by themselves (an iPhone rule). The fault found in 6.66 is fixed here too (step 1 never moved on by itself when its video ended; it is on the trial and live).
+- Checked on the iPhone 11's two sizes only, as David asked (Safari 414x715, Home Screen 414x848), in Chromium: `scripts/check_demo_667.py`, 21 of 21. The step video is the same size and place as 6.65. Other iPhone sizes are not checked yet.
+- Not done yet: the older checks that walk through How to sign in's questions fail on this mock-up by design (`check_643`, `check_signin_route`, `check_bar_bys_hsi`, `check_change_answer`, `check_next_back`); update them when a demonstration is agreed for the trial. Search still lists the old questions of How to sign in.
+
 ## 6.66 (mock-up, not on the trial) – 21 Dec 2026
 - Built from mock-up 6.65 by `scripts/make666.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - **David's idea: How to sign in is a demonstration.** It asks nothing. Each step plays its video, then waits on the video's last picture: the title line reads **Do it on your phone**, the line above the bar reads **Then tap Next.**, Next has the yellow ring, and the middle button becomes **Watch again**. Next goes: the opening, steps 1 to 7, the last screen (9 stops; it was 16).
