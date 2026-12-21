@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.63 and 6.64 (mock-ups, not on the trial) – 21 Dec 2026
+- Two mock-ups for David to compare, both built from trial 6.62 by `scripts/make663.py`. The trial is still 6.62 and live is still 6.22.
+- **Fault fixed (it is on the trial and on live 6.22): an answer could not be chosen again.** Tap "No, I can't", then Change answer, and "No, I can't" came back crossed out and locked, so a carer could not get back to the help it led to. Fixed in all four guides with questions (How to sign in, Check your NHS login, How to install the App, Before you sign in; 27 replies).
+  - **6.63:** after Change answer the question is as it first was. Nothing is crossed out.
+  - **6.64:** the answer chosen before keeps its line, but can be tapped again.
+  - In both, the practice question in Before you sign in ("Can a partner sign in on their own phone?") still crosses out its wrong answer after Try again.
+- **The 11 replies that said only "What happened?" now lead the carer** (How to sign in steps 1 to 7, Check your NHS login steps 1 to 4): one line saying what it could be, and under each choice's name one line saying when to pick it. Words agreed by David, written from the page each choice opens. Names and where they go are unchanged.
+  - On the smallest iPhone in Safari (iPhone SE, 375 x 548) there is no room for the lead line, so it is left out there; the lines under the choices stay.
+- Search reads the new lines (`scripts/search_words.py`).
+- New check: `scripts/check_change_answer.py` (54 of 58 lines fail on 6.62; all pass on 6.63, and on 6.64 with `--line`).
+
 ## 6.62 (trial) – 21 Dec 2026
 - **The trial is now 6.62** (it was 6.43). Live is still 6.22. Built by `scripts/make662.py` from mock-up 6.61.
 - **Everything agreed in mock-ups 6.46 to 6.61 is on the trial**: every instruction stays beside the step videos; each question shows a picture of the screen it asks about; a Bigger button on the videos; "Tap your answer" and Skip on questions; every video ends clear; How to sign in has seven steps (Trust this device is its own step, as it is not always shown); How to install the App shows Get; Check your NHS login has the Open NHS login button on step 1, which waits for Next.

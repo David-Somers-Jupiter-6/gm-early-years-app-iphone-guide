@@ -90,7 +90,7 @@ async def main():
         await go(pg, 's3', 3000); f = await fr(pg, 'hsi')
         async def answer_no(block):
             await f.evaluate("b=>PRES.go(b,0,null,true)", block); await pg.wait_for_timeout(3800); await f.evaluate(NO); await pg.wait_for_timeout(2500)
-            return await f.evaluate("()=>[...document.querySelectorAll('a.bt')].filter(a=>getComputedStyle(a).visibility==='visible').map(a=>[a.textContent.trim(),a.getAttribute('href').split('#')[1],(a.querySelector('svg')||{}).innerHTML||''])")
+            return await f.evaluate("()=>[...document.querySelectorAll('a.bt')].filter(a=>getComputedStyle(a).visibility==='visible').map(a=>[(a.querySelector('.bt-l')||a).textContent.trim(),a.getAttribute('href').split('#')[1],(a.querySelector('svg')||{}).innerHTML||''])")
         def plain(x): return 'M5 12h13' in x and 'M14 4h6v6' not in x      # the plain arrow, not the box-and-arrow
         l3 = await answer_no(9)
         ok(len(l3) == 2 and all(plain(x[2]) for x in l3), f'C2 links that stay in the guide have the plain arrow {[x[0] for x in l3]}')

@@ -36,6 +36,7 @@ def js_part(p):
     a = min(x for x in (p.find('pts:['), p.find('tasks:['), len(p)) if x >= 0)
     body = re.sub(r"\bo:\[.*?\]", '', p[a:], flags=re.S)                 # o:[…] = the answers to tap
     out = [sentence(v) for k, v in re.findall(r"\b(t|n|q|p|h)\s*:\s*" + STR, body)]
+    out += [sentence(v) for v in re.findall(r"\['link','[^']*',GUIDE\+'#[\w-]+'," + STR + r"\]", body)]   # 6.63: the line under a choice
     return title, ' '.join(uniq(out))
 SKIPK = ('c', 'rgb', 'acc', 'ic', 'ri', 'go', 'a', 'q', 'href', 'bg', 'ids', 'tags', 'tk', 'bar', 'carry', 'rec', 'k', 'n', 'start', 'whoI')
 KEEP = ('title', 'sub', 'lead', 'help', 't', 'd', 'ok', 'warn', 'issue', 'who', 'whoD', 'todo', 'steps', 'done')
