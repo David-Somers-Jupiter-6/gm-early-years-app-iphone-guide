@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.50 (mock-up, `preview/mockup-6.50.html`) – 21 Dec 2026
+- From mock-up 6.49 (agreed by David on 21 Dec). Trial and live not changed.
+- How to install the App, steps 2 and 3: the results show a **Get** button next to GM Early Years (the recording showed a cloud-with-arrow, because the App had been downloaded on that iPhone before; the instruction says "tap Get"). The gold box now fits the whole button, for Get and for Open. New videos `clips/g-inst2-2g` and `g-inst2-3g`, made from the old ones by `scripts/assets/install2/get_button.py` (the Get button is the real one from the row above on the same screen). Same length and timings; the old videos stay for the trial.
+- Checked in Chromium: the new videos play in the guide, the video size is unchanged (iPhone 11 Safari 199 wide, SE Safari 150), step 2's question picture shows Get. Not checked in real Safari.
+- Not changed: step 4 opens with the old, slightly narrower gold box round Open.
+
 ## 6.49 (mock-up, `preview/mockup-6.49.html`) – 21 Dec 2026
 - From mock-up 6.47 (the agreed step screens: full list beside the video, video the same size as live). Trial and live not changed.
 - The question after each step shows a picture of the screen it asks about (the last frame of that step's video, `clips/<video>-end.jpg`, 16 new files), with the screen's name as the picture's title. Answers on the left, picture on the right where the video was. The picture goes once an answer is chosen.
