@@ -147,6 +147,8 @@ ROW = ('<li><div class="li cmp rv5"><span class="rv5-v">%s</span><span class="tx
        '<span class="rv5-p">Mock-up (from 6·62): after Change answer %s; the “What happened?” replies say what it could be, '
        'with a line under each choice</span></span></div></li>' % ('@@V@@', WHAT))
 out = out[:a] + ROW + out[a:]
+keep = '<span class="rv5-v">6.62</span>'; assert out.count(keep) == 1     # the trial's own row keeps its number
+out = out.replace(keep, '<span class="rv5-v">6·62</span>')
 n = out.count(OLD); out = out.replace(OLD, V).replace('@@V@@', V).replace('6·62', OLD)
 for o in ('preview/mockup-%s.html' % V, 'releases/GM_Early_Years_App_iPhone_v%s.html' % V):
     open(o, 'w', encoding='utf-8').write(out)

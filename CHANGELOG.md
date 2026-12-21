@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.65 (mock-up, not on the trial) – 21 Dec 2026
+- Built from mock-up 6.63 (the design David chose over 6.64) by `scripts/make665.py`. The trial is still 6.62 and live is still 6.22.
+- **David's idea, step one: a "How can we help?" screen.** After the Welcome, Using this guide and A handy tip, the carer chooses where to go: **Show me how to sign in** (marked Start here), **Something went wrong** (Troubleshooting), **Find my Health Visiting team**, and a smaller **Search this guide** row. Before, the Welcome always led on to Find your team and then How to sign in.
+- Next on the screen takes the choice marked Start here. Back from each chosen page returns to this screen.
+- Not changed yet (step two, once the words are agreed): Contents, and where Done leads.
+- New check: `scripts/check_how_can_we_help.py` (fails on 6.63, 18 of 18 pass on 6.65, all 16 iPhone sizes).
+- Corrected in mock-ups 6.63 and 6.64: on their Revision history page the trial's own row read 6.63 or 6.64 instead of 6.62 (one label; nothing else in them changed).
+
 ## 6.63 and 6.64 (mock-ups, not on the trial) – 21 Dec 2026
 - Two mock-ups for David to compare, both built from trial 6.62 by `scripts/make663.py`. The trial is still 6.62 and live is still 6.22.
 - **Fault fixed (it is on the trial and on live 6.22): an answer could not be chosen again.** Tap "No, I can't", then Change answer, and "No, I can't" came back crossed out and locked, so a carer could not get back to the help it led to. Fixed in all four guides with questions (How to sign in, Check your NHS login, How to install the App, Before you sign in; 27 replies).
