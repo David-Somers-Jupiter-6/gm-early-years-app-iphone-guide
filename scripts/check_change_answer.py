@@ -26,13 +26,17 @@ async def main():
         c = await b.new_context(viewport={'width': 414, 'height': 715})
         pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL + '#cover'); await pg.wait_for_timeout(1200)
-        n_change = n_try = 0
+        n_change = n_try = 0; asks_nothing = []
         for d, page, name in GUIDES:
             await pg.evaluate("h=>{location.hash='#'+h}", page); await pg.wait_for_timeout(2600)
             el = await pg.query_selector(f'#{d}-ov iframe')
             if not el: ok(False, f'{name}: opens'); continue
             f = await el.content_frame()
             qbs = await f.evaluate("PRES.B.map((x,i)=>x.k==='q'?i:-1).filter(i=>i>=0)")
+            # from 6.66 How to sign in is a demonstration: it asks nothing (its help screens open already showing their choices; see check_demonstration.py)
+            await f.evaluate(f"PRES.go({qbs[0]},3,null,false)"); await f.wait_for_timeout(450)
+            if await f.evaluate("!!PRES.state.ans"):
+                asks_nothing.append(name); ok(len(await f.evaluate(OPS)) == 0, f'{name}: asks nothing (a demonstration from 6.66), so there is no answer to change'); await pg.evaluate("location.hash='#cover'"); await pg.wait_for_timeout(900); continue
             for qb in qbs:
                 await f.evaluate(f"PRES.go({qb},3,null,false)"); await f.wait_for_timeout(450)
                 ops = await f.evaluate(OPS)
@@ -60,7 +64,8 @@ async def main():
                         if LINE: ok(st and not st['dis'] and st['line'] and st['op'] > .99, f'{what}: keeps its line, full strength, can be tapped ({st})')
                         else: ok(st and not st['dis'] and not st['tried'] and not st['line'] and st['op'] > .99, f'{what}: the question is as it first was, nothing crossed out ({st})')
             await pg.evaluate("location.hash='#cover'"); await pg.wait_for_timeout(900)
-        ok(n_change == 27 and n_try == 1, f'27 Change answer replies and 1 Try again reply were tested ({n_change}, {n_try})')
+        want = 20 if asks_nothing == ['How to sign in'] else 27     # How to sign in had 7
+        ok(n_change == want and n_try == 1 and asks_nothing in ([], ['How to sign in']), f'{want} Change answer replies and 1 Try again reply were tested ({n_change}, {n_try}; asks nothing: {asks_nothing})')
         ok(not errs, f'no script errors ({errs[:2]})')
         await b.close()
     print(f'\n{sum(R)} of {len(R)} passed'); sys.exit(0 if all(R) else 1)

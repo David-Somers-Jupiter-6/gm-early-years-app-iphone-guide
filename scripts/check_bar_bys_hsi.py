@@ -64,9 +64,11 @@ async def main():
             if st['k']=='end': break
         print(log); kinds=[l[0] for l in log]
         ok(kinds[0] in ('ti','vd') and 'vd' in kinds[:2], 'HSI: Next on the opening starts step 1, then the first task')
-        ok(kinds.count('vd')>=6 and 'q' in kinds and kinds[-1]=='end', 'HSI: Next stops at each task, the quick checks, and reaches the results unanswered')
+        demo='q' not in kinds     # from 6.66 How to sign in is a demonstration: Next never stops at a question
+        if demo: ok(kinds.count('vd')>=6 and kinds[-1]=='end', 'HSI: Next stops at each task and reaches the last screen (a demonstration from 6.66: no quick checks)')
+        else: ok(kinds.count('vd')>=6 and 'q' in kinds and kinds[-1]=='end', 'HSI: Next stops at each task, the quick checks, and reaches the results unanswered')
         vt=await h.evaluate("(()=>{const v=[...document.querySelectorAll('video')].find(v=>v.getBoundingClientRect().width>0); return v?v.currentTime:null})()")
-        await h.click('#nb'); await h.wait_for_timeout(400); st=await h.evaluate(POS); ok(st['k']=='q', f'HSI: Back from the results goes to the last quick check ({st["k"]})')
+        await h.click('#nb'); await h.wait_for_timeout(400); st=await h.evaluate(POS); ok(st['k']==('vd' if demo else 'q'), f'HSI: Back from the last screen goes to the last ' + ('step' if demo else 'quick check') + f' ({st["k"]})')
         await b.close()
     n=sum(1 for c,_ in res if c); print(f'{n}/{len(res)} pass')
 asyncio.run(main())

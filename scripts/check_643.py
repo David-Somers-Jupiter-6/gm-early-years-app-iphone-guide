@@ -109,8 +109,8 @@ async def main():
             at = await cur(pg); await pg.click('#s4-appcode .bnav .nav-done'); await pg.wait_for_timeout(2200)
         ok(tgt and at == 's4-appcode' and await cur(pg) == 's3', 'B7 it opens No App code, and Done goes back to the step')
         await f.evaluate("()=>PRES.go(PRES.B.length-1,9,null,false)"); await pg.wait_for_timeout(900)
-        g = await f.evaluate("()=>[...document.querySelectorAll('a')].filter(a=>a.offsetParent&&/^Get help/.test(a.textContent.trim())).map(a=>a.querySelector('svg').innerHTML)")
-        ok(g and all(plain(x) for x in g), f'C2 Get help on the results has the plain arrow ({len(g)} shown)')
+        g = await f.evaluate("()=>[...document.querySelectorAll('a')].filter(a=>a.offsetParent&&/^(Get help|Something went wrong)/.test(a.textContent.trim())).map(a=>a.querySelector('svg').innerHTML)")
+        ok(g and all(plain(x) for x in g), f'C2 Get help on the results (from 6.66: Something went wrong on the last screen) has the plain arrow ({len(g)} shown)')
         # ---- B5: the Check your NHS login video
         await go(pg, 'step-a', 3000); f = await fr(pg, 'cnl'); await f.evaluate("()=>PRES.go(11,2.6,null,false)"); await pg.wait_for_timeout(1500)
         v = await f.evaluate("()=>{var v=[...document.querySelectorAll('video')].filter(v=>/g-nhs-4/.test(v.currentSrc||v.src))[0];return v?[(v.currentSrc||v.src).split('/').pop().split('?')[0],v.readyState,Math.round(v.duration*10)/10]:null}")

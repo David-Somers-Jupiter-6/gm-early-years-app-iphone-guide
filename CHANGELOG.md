@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.66 (mock-up, not on the trial) – 21 Dec 2026
+- Built from mock-up 6.65 by `scripts/make666.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- **David's idea: How to sign in is a demonstration.** It asks nothing. Each step plays its video, then waits on the video's last picture: the title line reads **Do it on your phone**, the line above the bar reads **Then tap Next.**, Next has the yellow ring, and the middle button becomes **Watch again**. Next goes: the opening, steps 1 to 7, the last screen (9 stops; it was 16).
+- **Something went wrong** (a small link above Back, shown while a step waits) opens the help for that step: the agreed "What happened?" words and choices from 6.63, already showing, with **Back to the step**. The choices open the same problem pages as before, and Done on those pages comes back.
+- The last screen asks **How did it go?**: **I'm signed in** (shows You're signed in, the seven steps ticked, Finish) or **Something went wrong** (opens Troubleshooting). It has no Next.
+- Leaving the guide to do a step no longer pauses a step that is waiting. Closing and reopening comes back to the step you were on, waiting.
+- **Fault found and fixed here (it is on the trial and on live):** when step 1's video ended, the guide never moved on by itself (steps 2 to 7 did). Its video is exactly 16.0 seconds long and the clock stopped a hair short of the end.
+- New check: `scripts/check_demonstration.py` (fails on 6.65, 35 of 35 pass on 6.66, including all 16 iPhone sizes). The video is the same size and in the same place as on 6.65 at all 16 sizes. Check your NHS login, How to install the App and Before you sign in are unchanged (1,648 screen states identical).
+- Older checks changed to fit a guide that asks nothing: `check_change_answer.py` (How to sign in has no answer to change), `check_bar_bys_hsi.py`, `check_643.py` (the last screen's link).
+- Not changed yet: Check your NHS login and How to install the App still ask after each step. Search still lists the old "Yes" replies of How to sign in.
+
 ## 6.65 (mock-up, not on the trial) – 21 Dec 2026
 - Built from mock-up 6.63 (the design David chose over 6.64) by `scripts/make665.py`. The trial is still 6.62 and live is still 6.22.
 - **David's idea, step one: a "How can we help?" screen.** After the Welcome, Using this guide and A handy tip, the carer chooses where to go: **Show me how to sign in** (marked Start here), **Something went wrong** (Troubleshooting), **Find my Health Visiting team**, and a smaller **Search this guide** row. Before, the Welcome always led on to Find your team and then How to sign in.
