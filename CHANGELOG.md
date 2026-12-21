@@ -2,6 +2,11 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.56 (mock-up, `preview/mockup-6.56.html`) – 21 Dec 2026
+- From mock-up 6.55. Trial and live not changed. Check your NHS login only; words only.
+- David: yes. Step 3 asks "Did your security code work?" (was "Can you see the Trust this device page?"), its picture is titled "You may see this", and its reply says NHS login may ask. Step 4 has the tip "Not asked to trust this device? That's fine. Tap Next."
+- Video size identical to 6.55 at 17 sizes. Steps 3 and 4 checked at iPhone 11, SE and 375×676 in Chromium. Not checked in real Safari.
+
 ## 6.55 (mock-up, `preview/mockup-6.55.html`) – 21 Dec 2026
 - From mock-up 6.54. Trial and live not changed. How to sign in only.
 - David: split step 4, and remember that Trust this device is not always shown. **How to sign in has seven steps**: 4 Enter the security code (three instructions, 16.5 s), 5 Trust this device (one instruction, 8.4 s), 6 App code, 7 You are signed in. Two shorter videos cut from the existing one; no new recording.
