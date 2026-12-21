@@ -2,6 +2,10 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.48 (mock-up, `preview/mockup-6.48.html`) – 21 Dec 2026
+- From the 6.43 trial, for comparing with 6.47; trial and live not changed. The step screens with the video on top and the instruction being shown underneath at full width (as Google's and IKEA's how-to screens on Mobbin). One instruction at a time, with a row of ticks.
+- **The video is smaller**: How to sign in at 375×676 160 wide (live 183), iPhone 11 Safari 177 (live 199), SE Safari 115 (live 144; too small). Chromium only.
+
 ## 6.47 (mock-up, `preview/mockup-6.47.html`) – 21 Dec 2026
 - From the 6.43 trial; the trial and the live guide are not changed. As mock-up 6.46 but with no label under the video (David: a title at the bottom does not look professional). The question after each step already asks about that screen.
 - How to sign in, Check your NHS login, How to install the App: every instruction stays beside the video on every iPhone; finished instructions have darker words; key words semi-bold. The fitting code is unchanged.
