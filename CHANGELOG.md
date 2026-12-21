@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.49 (mock-up, `preview/mockup-6.49.html`) – 21 Dec 2026
+- From mock-up 6.47 (the agreed step screens: full list beside the video, video the same size as live). Trial and live not changed.
+- The question after each step shows a picture of the screen it asks about (the last frame of that step's video, `clips/<video>-end.jpg`, 16 new files), with the screen's name as the picture's title. Answers on the left, picture on the right where the video was. The picture goes once an answer is chosen.
+- The picture is the same size on every step of a guide (How to sign in: 125 wide at 375×676, 89 on SE Safari). Check your NHS login step 5 asks about the carer's own details and has no picture; its step 1 has none on SE Safari (no room).
+- Checked in Chromium: every question asked and answered at 17 sizes in the three guides fits. Not checked in real Safari.
+
 ## 6.48 (mock-up, `preview/mockup-6.48.html`) – 21 Dec 2026
 - From the 6.43 trial, for comparing with 6.47; trial and live not changed. The step screens with the video on top and the instruction being shown underneath at full width (as Google's and IKEA's how-to screens on Mobbin). One instruction at a time, with a row of ticks.
 - **The video is smaller**: How to sign in at 375×676 160 wide (live 183), iPhone 11 Safari 177 (live 199), SE Safari 115 (live 144; too small). Chromium only.
