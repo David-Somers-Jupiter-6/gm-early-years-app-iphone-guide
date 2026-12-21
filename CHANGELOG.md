@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.55 (mock-up, `preview/mockup-6.55.html`) – 21 Dec 2026
+- From mock-up 6.54. Trial and live not changed. How to sign in only.
+- David: split step 4, and remember that Trust this device is not always shown. **How to sign in has seven steps**: 4 Enter the security code (three instructions, 16.5 s), 5 Trust this device (one instruction, 8.4 s), 6 App code, 7 You are signed in. Two shorter videos cut from the existing one; no new recording.
+- Because NHS login does not always ask: step 4 asks "Did your security code work?" (picture titled "You may see this"); step 5 has the tip "Not asked to trust this device? That's fine. Tap Next." and asks "Can you see the Send Code button?", which is right either way.
+- "6 short steps" is 7 in How to sign in and in Let's sign in. Contents and the How-it-works card no longer give a number (the Classic look still has six fixed step pages).
+- Results screen with seven rows: one more fitting level (`tightest3`) for the iPhone SE in Safari; rows there are 35 px with the Answer button's tap area kept at 44 px.
+- **Video size (measured at 17 sizes against 6.54): the same at 15; larger at two** (SE Safari 144 → 163, 375×635 168 → 183), because the longest list now has three instructions. The words are also a size or two larger on most iPhones.
+- Not checked in real Safari. Not changed: step 5 (App code), the whole-sign-in video, the Classic pages, Check your NHS login (its step 3 still asks "Can you see the Trust this device page?").
+
 ## 6.54 (mock-up, `preview/mockup-6.54.html`) – 21 Dec 2026
 - From mock-up 6.53. Trial and live not changed. How to sign in, Check your NHS login, How to install the App.
 - David: yes to Skip. On a question that is waiting for an answer, the Next button reads **Skip** (a quiet outlined button in the Professional look). Once answered it is Next again.
