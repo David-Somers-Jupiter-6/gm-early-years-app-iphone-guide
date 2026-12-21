@@ -57,7 +57,7 @@ async def main():
         st=await h.evaluate(POS); print('hsi',st)
         ok(st['nv']=='flex' and st['ctl']=='none', 'HSI: one bar shown, media controls gone')
         log=[]; shots=0
-        for n in range(40):
+        for n in range(80):
             await h.click('#nn'); await h.wait_for_timeout(450); st=await h.evaluate(POS); log.append((st['k'],st['p'],st['i'],st['t']))
             if st['k'] in ('vd','q') and st['p']==0 and shots<5:
                 await pg.screenshot(path=f'/tmp/g578-hsi-{shots}.png'); shots+=1

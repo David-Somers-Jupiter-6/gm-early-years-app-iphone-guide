@@ -9,12 +9,18 @@ SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 W, H, FPS = 750, 1624, 30
 EMAIL = 'c.somers@example.com'; NDOTS = 10
 FONT = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/sourcesans3/SourceSans3[wght].ttf', 10)
+def private(name):
+    """The real words the recordings showed (used only to match their size on screen) are NOT kept in this repository.
+    Put them in a JSON file outside it, {"email": ..., "mobile_end": last 4 digits, "mobile_mask": "XXX-XXX-" + last 5 digits},
+    and name that file in the environment variable GMEY_PRIVATE before running this script."""
+    import json, os
+    return json.load(open(os.environ['GMEY_PRIVATE'], encoding='utf-8'))[name]
 def fit_font():
     for sz in range(26, 48):
         f = ImageFont.truetype(FONT.path, sz)
         try: f.set_variation_by_axes([400])
         except Exception: pass
-        if f.getlength('david.somers@hotmail.co.uk') >= 499: return f
+        if f.getlength(private('email')) >= 499: return f
 FONT = fit_font()
 def grab(t):
     p = os.path.join(OUT, f'_f{t}.png')

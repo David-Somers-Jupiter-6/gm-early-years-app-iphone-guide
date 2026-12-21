@@ -1,13 +1,19 @@
 """Signing in clips (28 Nov): replace David's real details in frames of his 21:18 recording with the guide's made-up ones.
 Every function takes and returns a 750 x 1624 RGB numpy array (uint8). Nothing real may reach a published clip:
  - SMS (6.1-10.1 s): "Dear David A," -> "Dear Charlotte,"; the private part of the Activation Link -> a made-up code
- - NHS login code pages: "ending in 9985" -> "0123"; on scrolled pages the top line is replaced by a clean status bar
- - App code pages: "XXX-XXX-29985" -> "XXX-XXX-00123" (found by template matching, any zoom)
+ - NHS login code pages: the real "ending in" number -> "0123"; on scrolled pages the top line is replaced by a clean status bar
+ - App code pages: the real masked number -> "XXX-XXX-00123" (found by template matching, any zoom)
  - My details page and the dialogs over it: the guide's own Charlotte Somers screenshot (step 15) pasted over the details
 """
 import os, io, re, base64, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+def private(name):
+    """The real words the recordings showed (used only to match their size on screen) are NOT kept in this repository.
+    Put them in a JSON file outside it, {"email": ..., "mobile_end": last 4 digits, "mobile_mask": "XXX-XXX-" + last 5 digits},
+    and name that file in the environment variable GMEY_PRIVATE before running this script."""
+    import json, os
+    return json.load(open(os.environ['GMEY_PRIVATE'], encoding='utf-8'))[name]
 HERE = os.path.dirname(os.path.abspath(__file__))
 INTER = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
 ARIAL = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -49,7 +55,7 @@ def sms(a):
         if end: a = draw_text(a, (63 + w + 1, y - fl.getbbox('A')[1]), '.', fl, (0, 0, 0))
     return a
 
-# ---------- NHS login "ending in 9985" ----------
+# ---------- NHS login the real "ending in" number ----------
 def _last_word(a, y0, y1, x0=20, x1=740):
     dark = (a[y0:y1, x0:x1].astype(int).sum(2) < 330).any(0); xs = np.nonzero(dark)[0]
     gaps = np.nonzero(np.diff(xs) > 9)[0]
@@ -58,14 +64,14 @@ def nhs_code_page(a, y0=551, y1=587):
     a = a.copy(); xa, xb = _last_word(a, y0, y1)
     BG = tuple(int(v) for v in a[y0 - 6, 700]); a[y0 - 2:y1 + 3, xa - 2:xb + 4] = BG
     f = ImageFont.truetype(SANSB, 36); f.set_variation_by_axes([700])
-    f = fit(SANSB, '9985.', xb - xa + 2, var=700) or f
+    f = fit(SANSB, private('mobile_end')+'.', xb - xa + 2, var=700) or f
     return draw_text(a, (xa, y0 - f.getbbox('9')[1]), '0123.', f, (33, 43, 50))
 CLEAN_TOP = None
 def nhs_top_band(a):
     """scrolled code page: the line under the status bar shows the number - replace the band with a clean status bar."""
     a = a.copy(); band = CLEAN_TOP.copy(); a[0:66] = band; return a
 
-# ---------- App code page "XXX-XXX-29985" ----------
+# ---------- App code page the real masked number ----------
 TPL = None
 def app_phone(a):
     a = a.copy(); g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)
@@ -78,7 +84,7 @@ def app_phone(a):
     if best[0] < 0.55: return a, best[0]
     (x, y), s, (h, w) = best[1]
     a[y - 3:y + h + 3, x - 4:x + w + 4] = 255
-    f = fit(ARIAL, 'XXX-XXX-29985', w)
+    f = fit(ARIAL, private('mobile_mask'), w)
     cx = x + w / 2; tw = f.getlength('XXX-XXX-00123')
     return draw_text(a, (cx - tw / 2, y - f.getbbox('X')[1] + 1), 'XXX-XXX-00123', f, (34, 34, 34)), best[0]
 
@@ -101,8 +107,8 @@ def setup(src, guide_html):
     global SRC, TPL, GUIDE15, CLEAN_TOP
     SRC = src
     f = grab(141.0); g = cv2.cvtColor(f, cv2.COLOR_RGB2GRAY)
-    # locate "XXX-XXX-29985": the dark text line just above the Send Code button
-    ya, yb = 1054, 1073                                     # "XXX-XXX-29985" line (under "Phone Number") at 141 s
+    # locate the real masked number: the dark text line just above the Send Code button
+    ya, yb = 1054, 1073                                     # the real masked number line (under "Phone Number") at 141 s
     xs = np.nonzero((g[ya:yb + 1, 100:650] < 120).any(0))[0] + 100
     TPL = g[ya - 2:yb + 3, xs[0] - 2:xs[-1] + 3].copy()
     s = open(guide_html, encoding='utf-8').read()

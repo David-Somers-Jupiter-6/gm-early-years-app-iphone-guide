@@ -29,9 +29,9 @@ def RED(key, a):
     if key == 'topbtn':   # the iPhone presses Continue itself once the code is filled in: show the button as it was a moment before
         a = R.nhs_top_band(a); g = R.grab(113.6); a[690:812] = g[1220:1342]; return a
     if key == 'app': return R.app_phone(a)[0]
-    if key == 'n': return N.fix(a)                      # 1 Dec recording: status time like the other clips, "9985" -> "0123"
+    if key == 'n': return N.fix(a)                      # 1 Dec recording: status time like the other clips, the real ending -> "0123"
     if key == 'nk': return N.keyboard(N.fix(a))         # + the keyboard the recording left out, its code from the text (869496)
-    if key == 'na': return R.app_phone(N.fix(a))[0]     # msverify page: "XXX-XXX-29985" -> "XXX-XXX-00123"
+    if key == 'na': return R.app_phone(N.fix(a))[0]     # msverify page: the real masked number -> "XXX-XXX-00123"
     raise KeyError(key)
 def GRAB(t, key=None): return N.grab(t) if (key and key.startswith('n')) else R.grab(t)
 STILL = {'cookie': lambda: COOKIE, 'det': lambda: DET, 'dlgA': lambda: R.dialog(R.grab(186.0), DET), 'dlgI': lambda: R.dialog(R.grab(170.0), DET)}

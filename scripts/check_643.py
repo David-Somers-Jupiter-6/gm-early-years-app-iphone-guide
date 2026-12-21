@@ -1,4 +1,5 @@
 """6.43: one check for each review point in the build. Every line must FAIL on mock-up 6.37 and PASS on 6.43
+(from 6.62 the block numbers follow How to sign in's seven steps, so run it on 6.55 or later)
 (run it on both: python3 scripts/check_643.py URL). Served over http with Range support (the step videos).
 usage: python3 scripts/check_643.py http://127.0.0.1:PORT/preview/index.html"""
 import asyncio, sys
@@ -100,14 +101,14 @@ async def main():
         ok(await cur(pg) == 's3' and await pg.evaluate("!!document.querySelector('#hsi-ov.on')"), 'B4 and Done does go back to the step')
         await go(pg, 's4-nhs', 700); await pg.click('#s4-nhs a[href="#s4-pw"]'); await pg.wait_for_timeout(800)
         ok(await pg.evaluate(T, '#s4-pw .bnav .eyt-hint span') == 'Tap Done to go back to the list' and 'B4' and hint == 'Tap Done to go back to signing in', 'B4 opened from the list, it says back to the list again')
-        await go(pg, 's3', 3000); f = await fr(pg, 'hsi'); l5 = await answer_no(15)
-        ok(['No App code arrived', 's4-appcode'] in [x[:2] for x in l5], f'B7 step 5: No App code arrived {[x[:2] for x in l5]}')
+        await go(pg, 's3', 3000); f = await fr(pg, 'hsi'); l5 = await answer_no(18)   # 6.55: seven steps, the App code question is block 18
+        ok(['No App code arrived', 's4-appcode'] in [x[:2] for x in l5], f'B7 step 6 (App code): No App code arrived {[x[:2] for x in l5]}')
         tgt = [x for x in l5 if x[1] == 's4-appcode']
         if tgt:
             await f.evaluate("()=>{[...document.querySelectorAll('a.bt')].filter(a=>getComputedStyle(a).visibility==='visible'&&/No App code/.test(a.textContent))[0].click()}"); await pg.wait_for_timeout(1500)
             at = await cur(pg); await pg.click('#s4-appcode .bnav .nav-done'); await pg.wait_for_timeout(2200)
-        ok(tgt and at == 's4-appcode' and await cur(pg) == 's3', 'B7 it opens No App code, and Done goes back to step 5')
-        await f.evaluate("()=>PRES.go(19,9,null,false)"); await pg.wait_for_timeout(900)
+        ok(tgt and at == 's4-appcode' and await cur(pg) == 's3', 'B7 it opens No App code, and Done goes back to the step')
+        await f.evaluate("()=>PRES.go(PRES.B.length-1,9,null,false)"); await pg.wait_for_timeout(900)
         g = await f.evaluate("()=>[...document.querySelectorAll('a')].filter(a=>a.offsetParent&&/^Get help/.test(a.textContent.trim())).map(a=>a.querySelector('svg').innerHTML)")
         ok(g and all(plain(x) for x in g), f'C2 Get help on the results has the plain arrow ({len(g)} shown)')
         # ---- B5: the Check your NHS login video

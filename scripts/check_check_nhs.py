@@ -53,9 +53,9 @@ async def main():
         ok(sorted(set(l[1] for l in log if l[0] == 'vd')) == [0, 1, 2, 3, 4, 5], 'Next goes through all six steps')
         ok(kinds[-1] == 'end', 'Next reaches the results with the questions unanswered')
         vids = await f.evaluate("[...document.querySelectorAll('video')].map(v=>v.getAttribute('src'))")
-        ok(len(vids) == 6 and all(f'g-nhs-{i+1}{"b" if i == 3 else ""}.mp4' in v for i, v in enumerate(vids)), f'six videos g-nhs-1…6 (step 4 is g-nhs-4b from 6.43) ({[v.split("/")[-1] for v in vids]})')
-        lk = await f.evaluate("(()=>{const a=[...document.querySelectorAll('.q-lk')]; return a.map(a=>({h:a.getAttribute('href'),t:a.target,x:a.textContent,p:+a.closest('.ps').getAttribute('data-p')}))})()")
-        ok(len(lk) == 1 and lk[0]['h'] == 'https://settings.login.nhs.uk/' and lk[0]['t'] == '_blank' and lk[0]['p'] == 0, f'step 1 has the Open NHS login button (settings.login.nhs.uk, opens in Safari) ({lk})')
+        ok(len(vids) == 6 and all(f'g-nhs-{n}.mp4' in v for n, v in zip(('1c', '2', '3', '4b', '5c', '6c'), vids)), f'six videos g-nhs-1…6 (4b from 6.43; 1c, 5c, 6c end clear from 6.57) ({[v.split("/")[-1] for v in vids]})')
+        lk = await f.evaluate("(()=>{const a=[...document.querySelectorAll('a.t-lk')]; return a.map(a=>({h:a.getAttribute('href'),t:a.target,x:a.textContent,p:+a.closest('.ps').getAttribute('data-p'),q:document.querySelectorAll('.q-lk').length}))})()")   # 6.60: the button is on the video screen, under its instruction; none on a question
+        ok(len(lk) == 1 and lk[0]['h'] == 'https://settings.login.nhs.uk/' and lk[0]['t'] == '_blank' and lk[0]['p'] == 0 and lk[0]['q'] == 0, f'step 1 has the Open NHS login button on its video screen (settings.login.nhs.uk, opens in Safari) ({lk})')
         # each video's real length is at least the step's total
         lens = await f.evaluate("""Promise.all([...document.querySelectorAll('video')].map(v=>new Promise(r=>{ if(v.readyState>=1) r(v.duration); else { v.preload='metadata'; v.addEventListener('loadedmetadata',()=>r(v.duration),{once:true}); v.load(); setTimeout(()=>r(-1),8000);} })))""")
         print('video lengths', lens)

@@ -1,7 +1,7 @@
 """3.90 part 2 – points 9, 11, 13, 14, 15, 16 and 17 of the problems-and-solutions doc (David, 25 Nov).
  9  Help pages: the main action in "What to do" is a full-width solid button (min 44 px); "Still stuck?" is outlined.
  11 One set of example details: the Question 5 example NHS number is 123 456 7890 (as in the step 7 screenshot);
-    the screenshots' email (hotmail) and phone (…9985) are edited to c.somers@example.com / …0123 by
+    the screenshots' real email address and mobile ending are edited to c.somers@example.com / …0123 by
     example_details_images.py.
  13 "Contact your Health Visiting team" becomes "Find your Health Visiting team", with a line saying they don't need
     to call now.

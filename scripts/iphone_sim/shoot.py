@@ -10,8 +10,21 @@ usage: python3 shoot.py SITE_URL OUT_DIR "Device A|Device B|..." [options]
   --appearance light|dark (default light)
   --expect-version X.XX   wait (up to 10 minutes) until the site shows "Version X.XX" first
 
+  --fresh-every N         close and reopen Safari every N pages (default 5; 0 = never)
+
 The device list is tried in order; the first device this Mac's Simulator can create is used.
 Writes OUT_DIR/NN-pageid.png for every page, plus OUT_DIR/summary.md.
+
+21 Dec 2026: on trial 6.43 no device finished. The iPhone 11 stopped at its 11th page and the iPad at its 8th with
+"Timeout waiting for screen surfaces" from `simctl io screenshot`, and the other three hung until GitHub stopped them
+after 50 minutes, so almost nothing was saved. Both stops came just after a presentation with videos had opened
+(How to sign in, Check your NHS login). Every page is opened with `simctl openurl`, which leaves the pages before it
+open in Safari as well, each with the whole guide and its videos loaded. So now:
+ - every Simulator command has a time limit (nothing can hang a whole job);
+ - Safari is closed and reopened every few pages, so the earlier pages are let go;
+ - a screenshot that fails is tried again after reopening Safari, then after restarting the iPhone; if it still fails
+   that one page is marked "not taken" and the rest carry on;
+ - the summary is always written. The device only counts as failed if more than a third of its pages are missing.
 """
 import argparse, json, re, subprocess, sys, time, os
 
@@ -20,7 +33,11 @@ def run(cmd, check=True, quiet=False):
     """Run a command and return its output (text)."""
     if not quiet:
         print('$', ' '.join(cmd), flush=True)
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        if check: raise SystemExit(f'No answer after 10 minutes: {" ".join(cmd)}')
+        return ''
     if check and p.returncode != 0:
         print(p.stdout, p.stderr, file=sys.stderr)
         raise SystemExit(f'Command failed: {" ".join(cmd)}')
@@ -33,16 +50,61 @@ def fetch(url):
     return run(['curl', '-fsSL', '--retry', '3', url + sep + 'nocache=' + str(int(time.time()))], quiet=True)
 
 
+def sim(args, limit=60):
+    """Run one Simulator command with a time limit. Returns (worked, last line of what it said)."""
+    try:
+        p = subprocess.run(['xcrun', 'simctl'] + args, capture_output=True, text=True, timeout=limit)
+        return p.returncode == 0, (p.stderr.strip().splitlines() or [''])[-1]
+    except subprocess.TimeoutExpired:
+        return False, f'no answer after {limit} seconds'
+
+
 def open_url(udid, url, tries=4):
     """Open a web address in the simulated iPhone's Safari. A newly started Simulator can be slow,
     so try a few times, waiting longer each time. Returns True if it opened."""
     for t in range(tries):
-        p = subprocess.run(['xcrun', 'simctl', 'openurl', udid, url], capture_output=True, text=True)
-        if p.returncode == 0:
+        ok, said = sim(['openurl', udid, url], 90)
+        if ok:
             return True
-        print(f'  Safari did not open {url} (try {t + 1} of {tries}): {p.stderr.strip().splitlines()[-1:]}', flush=True)
+        print(f'  Safari did not open {url} (try {t + 1} of {tries}): {said}', flush=True)
         time.sleep(15 * (t + 1))
     return False
+
+
+def fresh_safari(udid, settle=4):
+    """Close Safari and start it again: the pages opened earlier are let go (they come back only if looked at)."""
+    sim(['terminate', udid, 'com.apple.mobilesafari'], 30)
+    time.sleep(2)
+    sim(['launch', udid, 'com.apple.mobilesafari'], 60)
+    time.sleep(settle)
+
+
+def restart_iphone(udid):
+    print('  restarting this iPhone', flush=True)
+    sim(['shutdown', udid], 120); sim(['boot', udid], 120); sim(['bootstatus', udid, '-b'], 300)
+    sim(['launch', udid, 'com.apple.mobilesafari'], 60); time.sleep(20)
+
+
+RESTARTED = [False]   # the iPhone is restarted for a failed picture once per device only (it takes over a minute)
+
+
+def screenshot(udid, path, url, wait):
+    """Take the picture. If the Simulator cannot ("Timeout waiting for screen surfaces"), reopen Safari on this page
+    and try again; then restart the iPhone and try once more. Returns '' if taken, else why not."""
+    said = ''
+    for attempt in range(3):
+        if attempt == 1:
+            print(f'  picture not taken ({said}): reopening Safari on this page', flush=True)
+            fresh_safari(udid); open_url(udid, url, tries=2); time.sleep(wait + 4)
+        if attempt == 2:
+            print(f'  picture still not taken ({said})', flush=True)
+            if RESTARTED[0]: break
+            RESTARTED[0] = True; restart_iphone(udid); open_url(udid, url, tries=2); time.sleep(wait + 8)
+        if os.path.exists(path): os.remove(path)
+        ok, said = sim(['io', udid, 'screenshot', '--type=png', path], 45)
+        if ok and os.path.exists(path) and os.path.getsize(path) > 2000:
+            return ''
+    return said or 'no picture was written'
 
 
 def page_ids(html):
@@ -95,6 +157,7 @@ def main():
     ap.add_argument('--first-wait', type=float, default=20)
     ap.add_argument('--appearance', default='light', choices=['light', 'dark'])
     ap.add_argument('--expect-version', default='')
+    ap.add_argument('--fresh-every', type=int, default=5)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -140,12 +203,15 @@ def main():
     open_url(udid, a.url + '#' + ids[0])
     time.sleep(a.wait + 2)
     rows = []; missed = []
-    in_row = 0; restarted = False; gave_up = False
+    in_row = 0; restarted = False; gave_up = False; shot_fails = 0
     for n, pid in enumerate(ids, 1):
         fname = f'{n:02d}-{pid}.png'
         if gave_up:
             missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (the Simulator stopped answering) |'); continue
         if n > 1:
+            fresh = bool(a.fresh_every) and (n - 1) % a.fresh_every == 0
+            if fresh:
+                fresh_safari(udid)
             if not open_url(udid, a.url + '#' + pid, tries=3):
                 missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (Safari did not open it) |')
                 in_row += 1
@@ -155,23 +221,25 @@ def main():
                 if in_row >= 3 and not restarted:
                     print('  Safari stopped answering: restarting this iPhone once', flush=True)
                     restarted = True; in_row = 0
-                    run(['xcrun', 'simctl', 'shutdown', udid], check=False)
-                    run(['xcrun', 'simctl', 'boot', udid], check=False)
-                    run(['xcrun', 'simctl', 'bootstatus', udid, '-b'], check=False)
-                    run(['xcrun', 'simctl', 'launch', udid, 'com.apple.mobilesafari'], check=False)
-                    time.sleep(20)
+                    restart_iphone(udid)
                 elif in_row >= 3:
                     print('  Safari still does not answer: leaving this device', flush=True)
                     gave_up = True
                 continue
             in_row = 0
-            time.sleep(a.wait)
-        run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', os.path.join(a.out, fname)], quiet=True)
+            time.sleep(a.wait + (4 if fresh else 0))   # a newly opened Safari loads the whole guide again
+        why = screenshot(udid, os.path.join(a.out, fname), a.url + '#' + pid, a.wait)
+        if why:
+            print(f'  {fname}: NOT TAKEN ({why})', flush=True)
+            missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (the Simulator could not take the picture) |'); shot_fails += 1
+            if shot_fails >= 4 and shot_fails > n / 2:
+                print('  most pictures are failing: leaving this device', flush=True); gave_up = True
+            continue
         print(f'  {fname}', flush=True)
         rows.append(f'| {n} | `{pid}` | {fname} |')
 
-    run(['xcrun', 'simctl', 'shutdown', udid], check=False)
-    run(['xcrun', 'simctl', 'delete', udid], check=False)
+    sim(['shutdown', udid], 120)
+    sim(['delete', udid], 120)
 
     # 4. Summary (shown on the workflow run page and saved with the screenshots)
     with open(os.path.join(a.out, 'summary.md'), 'w', encoding='utf-8') as f:
@@ -181,6 +249,8 @@ def main():
             f.write(f'**Not taken:** {", ".join(missed)}\n\n')
         f.write('| # | Page id | Screenshot |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
     print('Done.', flush=True)
+    if len(missed) * 3 > len(ids):
+        raise SystemExit(f'{len(missed)} of {len(ids)} pages were not photographed on {device}')
 
 
 if __name__ == '__main__':

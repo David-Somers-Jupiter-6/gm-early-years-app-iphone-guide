@@ -1,6 +1,6 @@
 """David's 1 Dec recording (ScreenRecording_12-01-2026_08-18-11, 750 x 1624, 60 fps): helpers for the Signing in clips.
  - fix(a): the red status-bar time "08:19" -> the "21:19" of the 28 Nov recording (so the time is the same in every step);
-           "ending in 9985" -> "0123" wherever it is on the screen (template match, page still or moving)
+           the real "ending in" number -> "0123" wherever it is on the screen (template match, page still or moving)
  - keyboard(a): on the NHS login code page the iPhone leaves the keyboard out of screen recordings. Put back the real keyboard from the
            msverify page of the same recording (93.6 s), its suggestion changed to this page's code (869496). It follows the bar above the
            keyboard (^ v and the tick), so it rises and falls with it.
@@ -9,6 +9,12 @@ Nothing from the recording that is private is kept: OCR-check every clip.
 import subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+def private(name):
+    """The real words the recordings showed (used only to match their size on screen) are NOT kept in this repository.
+    Put them in a JSON file outside it, {"email": ..., "mobile_end": last 4 digits, "mobile_mask": "XXX-XXX-" + last 5 digits},
+    and name that file in the environment variable GMEY_PRIVATE before running this script."""
+    import json, os
+    return json.load(open(os.environ['GMEY_PRIVATE'], encoding='utf-8'))[name]
 W, H = 750, 1624
 SRC = None; R = None
 PILL = PILLM = TPL = KB = KBM = None; KB_DY = 0
@@ -45,7 +51,7 @@ def setup(src, redact):
     PILL = (x0, y0, x1, y1, o[y0:y1 + 1, x0:x1 + 1].copy())
     m = Image.new('L', (x1 - x0 + 1, y1 - y0 + 1), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, x1 - x0, y1 - y0), radius=(y1 - y0) // 2, fill=255)
     PILLM = np.asarray(m).astype(np.float32)[..., None] / 255
-    # "9985." on the unscrolled code page (49.9 s)
+    # the real ending on the unscrolled code page (49.9 s)
     g = cv2.cvtColor(grab(49.9), cv2.COLOR_RGB2GRAY)
     ya, yb = 440, 485
     dark = (g[ya:yb, 300:700] < 110)
@@ -96,7 +102,7 @@ def fix(a):
             a[oy0:oy1 + 1, ox0:ox1 + 1] = (reg * (1 - PILLM) + p.astype(np.float32) * PILLM).astype(np.uint8)
     except ValueError:
         pass
-    # "9985." -> "0123."
+    # the real ending -> "0123."
     t, pad = TPL; g = cv2.cvtColor(a, cv2.COLOR_RGB2GRAY)
     res = cv2.matchTemplate(g, t, cv2.TM_CCOEFF_NORMED)
     for _ in range(3):
@@ -106,7 +112,7 @@ def fix(a):
         bg = tuple(int(v) for v in np.median(np.concatenate([a[y:y + th, max(0, x - 8):x].reshape(-1, 3), a[y:y + th, x + tw:x + tw + 8].reshape(-1, 3)]), 0))
         sub = a[y:y + th, x:x + tw].astype(int).sum(2); ink = a[y:y + th, x:x + tw].reshape(-1, 3)[sub.argmin()]
         a[y + 1:y + th - 1, x + 1:x + tw - 1] = bg
-        f = R.fit(R.SANSB, '9985.', tw - 2 * pad + 2, var=700)
+        f = R.fit(R.SANSB, private('mobile_end')+'.', tw - 2 * pad + 2, var=700)
         im = Image.fromarray(a); d = ImageDraw.Draw(im)
         d.text((x + pad, y + pad - f.getbbox('9')[1]), '0123.', font=f, fill=tuple(int(v) for v in ink)); a = np.asarray(im).copy()
         res[max(0, y - 10):y + 10, max(0, x - 20):x + 20] = -1
