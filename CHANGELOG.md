@@ -2,6 +2,19 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.73 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.72 by `scripts/make673.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
+- David on 6.72: the Repeat button above Next sat in leftover space and did not say what it does; he likes "play the previous step" as a thing of its own; a step that cycles must go slowly. He was shown four ideas as pictures (Idea 6.73 A to D) and chose **A**.
+- **Two choices under each "Up next" card** (steps 2 to 7), as one list:
+  - **Repeat step n**: the step just watched plays once more, at its usual speed, without its card, and then the guide carries on.
+  - **Repeat it slowly · again and again**: the step plays slowly (at 0.6 of its speed), again and again, with a 4 second rest between rounds, until you tap Next. The instructions slow down with the video.
+- **While a step repeats**, the step line above the small bars becomes a banner: "Repeating slowly · Tap Next to move on". Next does not fill, and goes on to the next step.
+- The Repeat button above Next has gone. Nothing sits on the video but the Bigger tab.
+- The "Up next" card stays about 5.5 s (was 5), as there are two more lines to read.
+- On a 375-wide iPhone the two choices are set at 16 px (16.5 px on wider ones) so "Repeat it slowly" has room to spare on one line in real Safari.
+- Limits, as told to David: the choices are offered when a step ends, not in the middle of a step; step 7 has no card after it, so it cannot be repeated on its own (Watch again on the last screen starts from step 1).
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_673.py`, 43 of 43; both looks looked at. The video is the same size as in 6.72. Not yet seen in real Safari.
+
 ## 6.72 (mock-up, not on the trial) – 22 Dec 2026
 - Built from 6.71 (the trial) by `scripts/make672.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
 - David: the "Watch again" label on the video is not noticed, watching again matters, and a step should be able to cycle. Agreed with him: one idea, **Repeat**.
