@@ -2,6 +2,19 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.74 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.73 by `scripts/make674.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
+- David on 6.73: the idea works; the box belongs at the end of the step it follows. "At the end of the current step, it then puts up the box on the current step", so that "Repeat step" is about the step whose title is on the page.
+- **A step page starts with the step itself.** No card first: the video starts about a second after the page arrives.
+- **When the step's video ends**, its ticked instructions stay for a moment, then make way, on the same page, for the card: Up next, the next step's name (in that step's colour), the bar, "Starts in a moment". Under it the one list: **Repeat step n** and **Repeat it slowly · again and again**, both for the step just shown. The title and the step line still name that step. Then the page changes to the next step.
+- **A repeat does not leave the page**: the card goes, the video dissolves back to its first picture and the step plays again. Before, it went back a page.
+- **Every step has the card, the last one too** (Up next: Finish · "Finishes in a moment"), so step 7 can be repeated; step 1 can be repeated as well. Before, step 1's card had no choices and step 7 had no card.
+- **The video made Bigger**: the card sits on the large video, which dims, because the page under it is covered. (In 6.71 to 6.73 the card could not be seen at all with the video made Bigger.)
+- A step's small bar is full when its video ends. Next fills while the card's bar fills. Back on the card goes to the step's last instruction.
+- Kept from 6.73: the slow speed (0.6), the 4 second rest between rounds, the banner "Repeating slowly · Tap Next to move on" for as long as a step repeats, Next while repeating.
+- Timings: 1 s, the video, 1.2 s, then 6 s of the card. From the end of one video to the start of the next is about 8.7 s (6.73: about 9 s).
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_674.py`, 45 of 45; both looks looked at. The video is the same size as in 6.73. Not yet seen in real Safari.
+
 ## 6.73 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.72 by `scripts/make673.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
 - David on 6.72: the Repeat button above Next sat in leftover space and did not say what it does; he likes "play the previous step" as a thing of its own; a step that cycles must go slowly. He was shown four ideas as pictures (Idea 6.73 A to D) and chose **A**.
