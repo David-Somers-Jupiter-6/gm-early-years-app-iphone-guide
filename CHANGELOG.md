@@ -2,7 +2,8 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
-## 6.71 (mock-up, not on the trial) – 22 Dec 2026
+## 6.71 (mock-up; on the trial from 22 Dec 2026) – 22 Dec 2026
+- **22 Dec 2026: 6.71 is the trial**, as it is (David: "add 671 to the trial. It's not a milestone. Yet"). `preview/index.html` is the 6.71 release, byte for byte: the same version, so no new number. Not done yet, for when it becomes a milestone: the mock-up rows in the revision history are not made into one row; Search still lists How to sign in's old questions; the older checks that walk those questions are not updated; no real-Safari pictures. `check_iphone_sizes.py` on the trial: 1632 checks, 0 with problems.
 - Built from mock-up 6.70 by `scripts/make671.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - **How to sign in is one page.** David asked whether the page could stay as it is from step to step, with the video display still and only the words changing, smooth like a video. It can: each step's video starts on exactly the picture the step before ended on.
 - **The phone never moves, fades or reloads** from step 1 to step 7. At a change of step the next video fades in inside the same phone, so it looks like one video carrying on.
