@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.70 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.69 by `scripts/make670.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- David's screenshots of 6.69 from his own iPhone showed the "Watch step again" box in different places on different steps, and on step 4 it covered the last line of the instructions. His iPhone 11 shows the guide 375 wide (Display Zoom), not 414, and Safari breaks the instructions onto more lines than Chromium, so on his phone there is no room under the instructions.
+- **"Watch again" now sits on the video**, near the bottom of the phone picture, just above the Bigger tab. It is in the same place on every step and on every iPhone, and it cannot cover the instructions or the step line. It still appears only when the step's video has finished.
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_670.py`, 24 of 24. The video is the same size as in 6.69. Not yet seen in real Safari.
+
 ## 6.69 (mock-up, not on the trial) – 21 Dec 2026
 - Built from mock-up 6.68 by `scripts/make669.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - The step line above the small bars ("Step 1 of 7 · Open your Activation Link") now shows all the time. In 6.68 it went missing from the end of one step until the next video started.
