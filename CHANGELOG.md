@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.76 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.75 by `scripts/make676.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
+- David chose **Idea 6.76 A** from the pictures: the box at the end of a step as one box, in the left column.
+- **One box** (it was two boxes that looked alike):
+  - a head: **Step n done**, with a green tick;
+  - Up next, the next step's name, the bar, "Starts in a moment";
+  - two real buttons: **Watch again** · one more time, and **Watch slowly** · on repeat (they were plain words: "Repeat step n", "Repeat it slowly · again and again").
+- **It stays 8 seconds** (was 6): there are about 18 words to read and a choice to make.
+- **Added while building:** the box is the same height on every step, so its two buttons are in the same place on every step, playing or paused. Before, they sat up to 48 px higher or lower from step to step, because step names take one, two or three lines.
+- The buttons carry no signs: in the 142 px column of a 375 px iPhone "Watch slowly" with a sign needs 95 px and has 81. Every line of words in the box has at least 4% of room to spare (real Safari sets words a little wider).
+- With the video made Bigger the same one box sits on the large video.
+- Not changed: the banner while a step repeats ("Repeating slowly · Tap Next to move on"), the slow speed, the last step's "Up next: Finish".
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_676.py`, 46 of 46; `scripts/check_reopen_675.py`, 10 of 10; both looks looked at. The video is the same size as in 6.75. Not yet seen in real Safari, nor on the smallest iPhone.
+
 ## 6.75 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.74 by `scripts/make675.py`. One fix. The trial is 6.71 and live is 6.22.
 - David: "If you've already read the How to sign in section, if you try to navigate to that section again, it doesn't go to the How to sign in, 3 things to know."
