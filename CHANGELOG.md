@@ -2,6 +2,16 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.75 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.74 by `scripts/make675.py`. One fix. The trial is 6.71 and live is 6.22.
+- David: "If you've already read the How to sign in section, if you try to navigate to that section again, it doesn't go to the How to sign in, 3 things to know."
+- **Found:** once the last screen had been reached, coming to How to sign in again showed the last screen again ("That's how to sign in"), both in the same visit and after the guide had been closed and opened. The guide sent the presentation a message it does not know (`show`), and a saved place of "finished" opened the last screen at start-up.
+- **Fixed:** a finished How to sign in opens at its first screen, "How to sign in · 3 things to know", and its three points play again. The old place is forgotten. The Done tick on Let's sign in is kept.
+- **Not changed:** left part-way through, it still carries on where you were (same visit), or shows "Account sign in" with Start again and Carry on (after the guide was closed).
+- The trial (6.71) has the same fault; it is not changed.
+- Checked in Chromium: `scripts/check_reopen_675.py` 10 of 10 (on 6.74 it fails 4, as it should); `scripts/check_demo_674.py` on 6.75, 45 of 45; no script errors. Only How to sign in and the one line of the guide that opens it differ from 6.74.
+- Pictures of an improved box were sent to David as ideas (Idea 6.76 A: one box in the left column; Idea 6.76 B: one box across the page). Nothing is built from them yet.
+
 ## 6.74 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.73 by `scripts/make674.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
 - David on 6.73: the idea works; the box belongs at the end of the step it follows. "At the end of the current step, it then puts up the box on the current step", so that "Repeat step" is about the step whose title is on the page.
