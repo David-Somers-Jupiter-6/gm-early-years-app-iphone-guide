@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.72 (mock-up, not on the trial) – 22 Dec 2026
+- Built from 6.71 (the trial) by `scripts/make672.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
+- David: the "Watch again" label on the video is not noticed, watching again matters, and a step should be able to cycle. Agreed with him: one idea, **Repeat**.
+- **Repeat, always there**: a Repeat button at the right end of the step line, just above Next. It is in the same place on every step and is still there when the video is made Bigger. Tap it and the step plays again and again until you tap Next (or Repeat again). While it is on, the button is filled and the step line reads "Repeating · Tap Next to move on". Tapped after a step's video has ended, the step starts again at once.
+- **Repeat, when it is needed**: under each "Up next" card (steps 2 to 7) a button "Repeat step n", for the step just watched. It goes back to that step without its card, and the step then repeats until Next. On a card, the Repeat button above Next does the same.
+- The "Watch again" label on the video has gone.
+- A step that starts again dissolves from its last picture to its first; it does not jump.
+- Why not beside Pause, as first described: on a 375-wide iPhone there are 115 px between Back and Next. Two round buttons would leave 3 px each side, and Pause would have to move off the middle, where it is in every other presentation. Above Next there is room for the word "Repeat".
+- Timings: the "Up next" card stays about 5 s (was 3.5), so there is time to read it and tap; the wait after a video is 2.5 s (was 3.5). The time between two videos is about the same as before.
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_672.py`, 45 of 45. The video is the same size as in 6.71. Not yet seen in real Safari.
+
 ## 6.71 (mock-up; on the trial from 22 Dec 2026) – 22 Dec 2026
 - **22 Dec 2026: 6.71 is the trial**, as it is (David: "add 671 to the trial. It's not a milestone. Yet"). `preview/index.html` is the 6.71 release, byte for byte: the same version, so no new number. Not done yet, for when it becomes a milestone: the mock-up rows in the revision history are not made into one row; Search still lists How to sign in's old questions; the older checks that walk those questions are not updated; no real-Safari pictures. `check_iphone_sizes.py` on the trial: 1632 checks, 0 with problems.
 - Built from mock-up 6.70 by `scripts/make671.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
