@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.71 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.70 by `scripts/make671.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
+- **How to sign in is one page.** David asked whether the page could stay as it is from step to step, with the video display still and only the words changing, smooth like a video. It can: each step's video starts on exactly the picture the step before ended on.
+- **The phone never moves, fades or reloads** from step 1 to step 7. At a change of step the next video fades in inside the same phone, so it looks like one video carrying on.
+- **Only the words change.** The old instructions lift away one after another; the old title rolls up and the new one rolls in; the ring draws round the new step number; then the "Up next" card, as before. Nothing slides sideways any more.
+- The phone arrives once, at step 1 (the opening fades away under it).
+- The Bigger tab stays on the phone all the time, and a video made Bigger stays Bigger from step to step (it used to go back to small at every step).
+- The step line above the small bars changes with a short fade.
+- Timings are as 6.70: the card 3.5 s, the video, then 3.5 s.
+- Checked in Chromium at the iPhone 11's two sizes and at David's own size (375 x 676): `scripts/check_demo_671.py`, 34 of 34 (the one-page tests fail on 6.70, as they should). The video is the same size as in 6.70. Also looked at in the Dark cinema look and with Reduce Motion on (the change is then instant). Not yet seen in real Safari.
+
 ## 6.70 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.69 by `scripts/make670.py`. Only How to sign in changes. The trial is still 6.62 and live is still 6.22.
 - David's screenshots of 6.69 from his own iPhone showed the "Watch step again" box in different places on different steps, and on step 4 it covered the last line of the instructions. His iPhone 11 shows the guide 375 wide (Display Zoom), not 414, and Safari breaks the instructions onto more lines than Chromium, so on his phone there is no room under the instructions.
