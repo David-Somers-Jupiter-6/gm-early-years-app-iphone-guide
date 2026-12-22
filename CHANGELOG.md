@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.77 (mock-up, not on the trial) – 22 Dec 2026
+- Built from mock-up 6.76 by `scripts/make677.py`. One change. The trial is 6.71 and live is 6.22.
+- David asked whether How to sign in should remember where you were. Agreed: **for this visit only**, as the Done ticks on Let's sign in have been since 6.04.
+- **Same visit** (not changed): leave part-way and come back, and it carries on where you were.
+- **A new visit** (the guide closed and opened again): it opens at "How to sign in · 3 things to know". Before, a place left part-way was kept on the iPhone for good, and days later the carer met "Account sign in · Start again / Carry on".
+- A place kept on the iPhone by an earlier version is removed and not used.
+- Settings › Clear my answers also clears this visit's place.
+- Not changed: finished = the first screen again (6.75); the Done tick on Let's sign in; Check your NHS login and How to install the App, which still keep their answers between visits. The guide's line "The guide remembers the look you chose and which steps you have done, on this iPhone only" is still true of those two.
+- If the page is loaded again inside the same visit (a reload), "Account sign in · Start again / Carry on" still shows: that is still the same visit.
+- Checked in Chromium: `scripts/check_visit_677.py` 10 of 10 (on 6.76 it fails 5, as it should); `scripts/check_reopen_675.py` 10 of 10; `scripts/check_demo_676.py` on 6.77, 46 of 46. Only How to sign in and three lines of the guide differ from 6.76.
+
 ## 6.76 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.75 by `scripts/make676.py`. Only How to sign in changes. The trial is 6.71 and live is 6.22.
 - David chose **Idea 6.76 A** from the pictures: the box at the end of a step as one box, in the left column.

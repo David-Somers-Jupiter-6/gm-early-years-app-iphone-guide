@@ -20,7 +20,7 @@ async def main():
         c = await b.new_context(viewport={'width': 375, 'height': 676}); pg = await c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         async def fr(): return await (await pg.query_selector('#hsi-ov iframe')).content_frame()
         async def to(h, ms=3500): await pg.evaluate(f"location.hash='#{h}'"); await pg.wait_for_timeout(ms)
-        saved = lambda: pg.evaluate("localStorage.getItem('gmey-how-to-sign-in')")
+        saved = lambda: pg.evaluate("sessionStorage.getItem('gmey-how-to-sign-in')||localStorage.getItem('gmey-how-to-sign-in')")   # from 6.77 the place is kept for the visit only
         await pg.goto(URL + '#cover'); await pg.wait_for_timeout(900); await pg.evaluate("localStorage.clear();sessionStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(800)
         await to('s3'); f = await fr(); a = await f.evaluate(SCR)
         ok(a['b'] == 'ag' and a['opening'] and a['sub'].lower() == '3 things to know' and a['points'] == 3, f'the first time, How to sign in opens at How to sign in, 3 things to know ({a["b"]}, "{a["sub"]}")')
