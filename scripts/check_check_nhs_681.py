@@ -59,14 +59,15 @@ async def run(b, W, H):
     # ---------- 1. the first screen ----------
     o = await h.evaluate("({h:[...document.querySelectorAll('#pre .hh')].pop().textContent, s:document.querySelector('#pre .hs span').textContent, pts:[...document.querySelectorAll('#pre .pr-p')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.querySelector('.vh').textContent), kinds:PRES.B.map(x=>x.k).join(' ')})")
     ok(T + 'first screen: Check NHS login, 3 things to know, three points', o['h'].strip().lower() == 'check nhs login' and o['s'].lower() == '3 things to know' and len(o['pts']) == 3 and 'After each one, we ask if it worked' in o['pts'][1], o)
-    ok(T + 'six steps, each a card-less change of words then its video; no separate question pages', o['kinds'] == 'ag ' + ' '.join(['ti vd'] * 6) + ' end', o['kinds'])
+    NP = o['kinds'].count('vd')   # six steps to mock-up 6.83; five from 6.84 (the Contact details step is gone)
+    ok(T + 'five or six steps, each a card-less change of words then its video; no separate question pages', NP in (5, 6) and o['kinds'] == 'ag ' + ' '.join(['ti vd'] * NP) + ' end', o['kinds'])
     # ---------- 2. one page: the phone stays where it is from step to step ----------
     await click('#nn', 4500); a = await h.evaluate(SEEN); hv = None
     hs = await fr('hsi')
-    ok(T + 'step 1 is titled Open NHS login, Step 1 of 6', a['hh'] == 'Step 1: Open NHS login' and a['hs'] and a['hs'][0].lower() == 'step 1 of 6', [a['hh'], a['hs']])
+    ok(T + f'step 1 is titled Open NHS login, Step 1 of {NP}', a['hh'] == 'Step 1: Open NHS login' and a['hs'] and a['hs'][0].lower() == f'step 1 of {NP}', [a['hh'], a['hs']])
     # ---------- 3. each step's box ----------
     phn0 = a['phn']
-    for p, (q, rows) in enumerate(WANT):
+    for p, (q, rows) in enumerate(WANT[:NP]):
         await ask(p); s = await h.evaluate(SEEN); st = await at()
         ok(T + f'step {p+1}: the box says Your turn and asks “{q}”, and waits', s['turn'] == 'Your turn' and s['q'] == q and st['asking'] is True and s['next'] == 'Skip', [s['turn'], s['q'], st, s['next']])
         ok(T + f'step {p+1}: Yes and No are at least 44 px tall and side by side', len(s['yn']) == 2 and all(y['r'][3] - y['r'][1] >= 44 for y in s['yn']) and abs(s['yn'][0]['r'][1] - s['yn'][1]['r'][1]) < 1, s['yn'])
@@ -105,7 +106,7 @@ async def run(b, W, H):
     ok(T + 'Back on its first screen = NHS login problems; Back again = Troubleshooting (not Check your NHS login again)', a == ['s4-nhs', ''] and a2 == ['s4', ''], [a, a2])
     # a step answered No: the end's Next opens that step's list
     await tap("a[href='#s4-nhs']", 1500); await tap("a[href='#step-a']", 5000); await click('#nn', 3000)
-    for p in range(6):
+    for p in range(NP):
         await ask(p)
         if p == 2: await click(".a7[data-yn='0']", 1500); await click('#nn', 2500)
         else: await click(".a7[data-yn='1']", 1800)

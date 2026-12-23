@@ -52,11 +52,12 @@ async def run(b, W, H):
     ok(T + 'step 1: every choice is at least 44 px, keeps its second line, no words run under the arrow, and the list stands above the bar', all(r['h'] >= 44 and r['sub'] and not r['spill'] and r['tab'] == 0 for r in L['rows']) and L['bottom'] < L['bar'], L)
     await h.locator('a.wr7.ok7').locator('visible=true').first.click(); await pg.wait_for_timeout(2600); a = await h.evaluate(AT); pgn = await page()
     hd = await h.evaluate("(()=>{var ps=[...document.querySelectorAll('.ps')].filter(e=>getComputedStyle(e).visibility!=='hidden').pop(); return ps.querySelector('.hh .vh').textContent})()")
-    ok(T + 'tapping it goes on to step 5, Your details, with steps 1 to 4 done and the list closed; no page is opened', a['p'] == 4 and a['k'] in ('ti', 'vd') and a['list'] == -1 and a['res'] == ['ok', 'ok', 'ok', 'ok', '', ''] and hd == 'Step 5: Your details' and pgn == ['step-a', 'cnl'], [a, hd, pgn])
-    for p in (4, 5): await ask(p); await click(".a7[data-yn='1']")
+    ok(T + 'tapping it goes on to step 5, Your details, with steps 1 to 4 done and the list closed; no page is opened', a['p'] == 4 and a['k'] in ('ti', 'vd') and a['list'] == -1 and a['res'][:4] == ['ok'] * 4 and not any(a['res'][4:]) and hd == 'Step 5: Your details' and pgn == ['step-a', 'cnl'], [a, hd, pgn])
+    NP = await h.evaluate("PRES.B.filter(x=>x.k==='vd').length")   # six steps here; five from mock-up 6.84
+    for p in range(4, NP): await ask(p); await click(".a7[data-yn='1']")
     await pg.wait_for_timeout(4200)
     e = await h.evaluate("({k:PRES.B[PRES.state.b].k,h:(document.querySelector('#ag .ag-h')||{}).textContent,ticks:document.querySelectorAll('#ag .ag-i.ok, #ag .ag-i .ok').length})")
-    ok(T + 'then steps 5 and 6 answered Yes: the last screen says Your NHS login works', e['k'] == 'end' and e['h'] == 'Your NHS login works', e)
+    ok(T + 'then the steps left answered Yes: the last screen says Your NHS login works', e['k'] == 'end' and e['h'] == 'Your NHS login works', e)
 
     # ---------- 3. step 2: It shows Your NHS account ----------
     await click('.ag-e.e1 .go.ri', 2500) if await h.locator('.ag-e.e1 .go.ri').count() else None
