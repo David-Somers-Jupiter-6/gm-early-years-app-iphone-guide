@@ -2,6 +2,17 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.81 (mock-up, not on the trial) – 23 Dec 2026
+- David: "Review check your NHS login and update ... Use the new format and design where it's not separate pages." Built from mock-up 6.80 by `scripts/make681.py`. The trial is 6.79 and live is 6.22.
+- **Check your NHS login is made again from today's How to sign in**, so the two are one design: one page (the phone stays, the words change, the title rolls); at the end of each step the box says Your turn, asks, and waits; No opens one plain list, each row a help page that comes back to the step; Watch again and Watch slowly are in the box; the end goes back to the page you came from.
+- Step 1's box carries the button **Open NHS login** (it opens the NHS login website in Safari). Before, it sat under the instruction and the video waited for Next.
+- The questions were shortened to fit the box: "Does it show this screen?" (steps 1, 2, 4), "Did your security code work?" (step 3), "Are your details right?" (steps 5 and 6). The choices after No were written from the help pages they open; no menus as answers.
+- Not changed: the six videos, their instructions and tips. Classic pages keep their fixed pages.
+- Its place is now kept for this visit only, as in How to sign in.
+- Video size, measured: the same as before at 375x676, 414x715 and 414x848; on the iPhone SE in Safari 146 wide (was 157), the size How to sign in has there.
+- On the iPhone SE in Safari, step 1's box has no room for Watch slowly beside the button, so only Watch again is shown on that one step.
+- Checked in Chromium at 375x676, 414x715, 414x848 and 375x548: `check_check_nhs_681.py` 57 of 57 at each size (fails on 6.80, as it should); `check_back_next.py` 20 of 20; `check_troubleshooter_678.py` 57 of 57 (quick); `check_javascript.py` no failures; looked at in Professional and Dark cinema. Not checked in real Safari. The older `check_check_nhs.py` walks the old question pages and fails on it by design.
+
 ## 6.80 (mock-up, not on the trial) – 23 Dec 2026
 - David asked for a review of Back and Next, above all at the end of a How to sign in run and a troubleshooter run. Every route in trial 6.79 was walked (`scripts/check_back_next.py`). Built from the trial by `scripts/make680.py`. The trial is 6.79 and live is 6.22.
 - Found and put right: (1) Back out of How to sign in, Check your NHS login or Install the App was counted as a step forward, so the next Back took you into it again (Find your team and How to sign in swapped for ever; from a troubleshooter step, NHS login problems > Check your NHS login left no way back to the step). (2) Contents > How to sign in > Back went to Find your team. (3) The end of How to sign in always went to the cover: now a troubleshooter run ends on the Troubleshooter page (its Done tick shows); a run-through opened from Contents, Search or How can we help? goes back there; from Find your team it is still the cover. (4) A troubleshooter run with a step answered No: the large Get help and Next open that step's What happened? list (they went to the Troubleshooting menu). (5) The Troubleshooter page with everything done: Next reads Finish and goes to the cover (it started Before you sign in again).
