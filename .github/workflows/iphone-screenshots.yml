@@ -99,7 +99,7 @@ jobs:
         env:
           ONLY: ${{ matrix.dev }}
           # minutes for the device; when used up the script stops by itself and still writes its summary (23 Dec 2026)
-          BUDGET: 34
+          BUDGET: 28
         run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots
