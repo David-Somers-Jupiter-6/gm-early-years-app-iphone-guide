@@ -21,7 +21,7 @@ SHOWN = """function shown(e){ if(!e) return false; var r=e.getBoundingClientRect
 POS = "()=>{var s=PRES.state,x=PRES.B[s.b];return {k:x.k,p:x.p,t:+s.t.toFixed(2),play:!!s.play,rep:s.rep}}"
 PLAYING = "()=>[...document.querySelectorAll('video')].map((v,i)=>v.paused?-1:i).filter(i=>i>=0)"
 OPEN = "()=>{" + SHOWN + """ var pre=document.getElementById('pre'), c=pre.querySelector('.o7-card'), nn=document.getElementById('nn');
-  return {sub:pre.querySelector('.hs span').textContent.trim(), pts:[...pre.querySelectorAll('.pr-x .vh')].map(e=>e.textContent), marks:[...pre.querySelectorAll('.pr-p')].map(li=>li.querySelectorAll('.ty mark').length),
+  return {sub:pre.querySelector('.hs span').textContent.trim(), pts:[...pre.querySelectorAll('.pr-p')].filter(li=>getComputedStyle(li).display!=='none').map(li=>li.querySelector('.pr-x .vh').textContent), marks:[...pre.querySelectorAll('.pr-p')].filter(li=>getComputedStyle(li).display!=='none').map(li=>li.querySelectorAll('.ty mark').length),
           card:shown(c)?c.textContent.trim():null, line:shown(document.querySelector('#pg .pg-t')), ring:document.documentElement.classList.contains('cue'),
           room:Math.round(nn.getBoundingClientRect().top-c.getBoundingClientRect().bottom), wide:document.documentElement.scrollWidth-innerWidth}; }"""
 STEP = "(p)=>{" + SHOWN + """ var ps=document.querySelectorAll('.ps')[p], vd=ps.querySelector('.vd'), card=ps.querySelector('.in6 .up'), ph=ps.querySelector('.phn'), V=ps.querySelector('video'), wa=ps.querySelector('.wa7'), np=document.getElementById('np'), rcb=ps.querySelector('.rc7'), rsb=ps.querySelector('.rs7'), gp=ps.querySelector('.gp7'), lt=document.querySelector('#pg .pg-t'), rg=document.createRange(); rg.selectNodeContents(lt);

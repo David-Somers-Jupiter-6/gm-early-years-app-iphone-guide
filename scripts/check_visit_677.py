@@ -54,7 +54,7 @@ async def main():
         # ---- finished: the opening again (6.75), and the Done tick is kept
         await f.click('#nn'); await pg.wait_for_timeout(600); await f.evaluate("PRES.go(PRES.B.length-2,PRES.B[PRES.B.length-2].d-.6,null,true)"); await pg.wait_for_timeout(4500)
         await f.click('#ag .go.sign'); await pg.wait_for_timeout(1800); await to(pg, 's3', 4200); f = await fr(pg); a = await f.evaluate(SCR); done = await pg.evaluate("sessionStorage.getItem('gmey-stages')")
-        ok(a['b'] == 'ag' and a['opening'] and not a['other'] and done and '"hsi":"done"' in done, f'finished, then come to it again: the first screen, and the Done tick on Let’s sign in is kept ({a["b"]}, {done})')
+        ok(a['b'] == 'ag' and a['opening'] and not a['other'] and 'hsi' not in (done or ''), f'finished, then come to it again: the first screen; the run-through leaves no Done tick on the troubleshooter page (from 6.78) ({a["b"]}, {done})')
         ok(not errs, f'no script errors ({errs})'); await b.close()
     print(f'\n{N[0]} of {N[1]} passed'); sys.exit(0 if N[0] == N[1] else 1)
 asyncio.run(main())

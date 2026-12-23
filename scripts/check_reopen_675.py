@@ -11,7 +11,7 @@ def ok(c, m):
     N[1] += 1; N[0] += 1 if c else 0; print(('PASS ' if c else 'FAIL ') + m)
 SCR = """()=>{var s=PRES.state,x=PRES.B[s.b], v=function(e){return !!e&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none'&&+getComputedStyle(e).opacity>.5};
  var pre=document.getElementById('pre'), ag=document.getElementById('ag');
- return {b:x.k+(x.p==null?'':x.p), t:+s.t.toFixed(1), play:s.play, opening:v(pre), sub:v(pre)?pre.querySelector('.hs span').textContent.trim():'', points:v(pre)?pre.querySelectorAll('.pr-p').length:0,
+ return {b:x.k+(x.p==null?'':x.p), t:+s.t.toFixed(1), play:s.play, opening:v(pre), sub:v(pre)?pre.querySelector('.hs span').textContent.trim():'', points:v(pre)?[...pre.querySelectorAll('.pr-p')].filter(e=>getComputedStyle(e).display!=='none').length:0,
   other:v(ag)?(ag.querySelector('.ag-h')||{textContent:''}).textContent.trim():'', buttons:[...document.querySelectorAll('#ag .go')].filter(v).map(e=>e.textContent.trim()),
   ticks:[...document.querySelectorAll('#ag .ag-i .dn')].filter(e=>v(ag)&&parseFloat(e.style.opacity||0)>.9).length}}"""
 async def main():
@@ -42,7 +42,7 @@ async def main():
            f'Finish, then come to How to sign in again in the same visit: it opens at How to sign in, 3 things to know, not on the last screen ({a["b"]}, "{a["sub"]}", last screen "{a["other"]}")')
         ok(early['opening'] and early['t'] < 1.6 and a['t'] > early['t'] + 2 and a['points'] == 3 and sv is None, f'its three points play again from the start, and the old place is forgotten (the opening was {early["t"]} s in, then {a["t"]} s; saved place {sv})')
         done1 = await pg.evaluate("sessionStorage.getItem('gmey-stages')")
-        ok(done0 and '"hsi":"done"' in done0 and done1 and '"hsi":"done"' in done1, f'the Done tick for How to sign in on Let’s sign in is kept ({done1})')
+        ok('hsi' not in (done0 or '') and 'hsi' not in (done1 or ''), f'the run-through leaves no Done tick on the troubleshooter page (from 6.78 only the troubleshooter’s every step Yes does) ({done1})')
         await f.click('#nn'); await pg.wait_for_timeout(2800); st = await f.evaluate("(()=>{var s=PRES.state,x=PRES.B[s.b];return x.k+x.p+' '+[...document.querySelectorAll('video')].map((v,i)=>v.paused?'':i).join('')})()")
         ok(st == 'vd0 0', f'from there Next starts step 1 and its video plays ({st})')
         # ---- finished, the guide closed and opened again

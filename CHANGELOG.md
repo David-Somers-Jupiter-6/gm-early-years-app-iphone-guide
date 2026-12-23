@@ -2,6 +2,22 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.78 (mock-up, not on the trial) – 23 Dec 2026
+- Built from mock-up 6.77 by `scripts/make678.py`. **The Sign-in troubleshooter**, as agreed with David from three idea pictures. The trial is 6.71 and live is 6.22.
+- **Its first screen** (Troubleshooting › Sign-in troubleshooter) was titled "Let's sign in · You're ready to sign in", written for the main route. It is now **Troubleshooter · Sign-in, step by step**, with the spanner in Troubleshooting's colour: "Let's find what's stopping you. It takes two short parts." The full name is too long for the one title size every presentation shares (293 px in 236 at 375 wide), so the bar at the bottom carries it. The two boxes share one style.
+- **How to sign in now runs in two ways.** The main route (Find your team, Contents, the Welcome) is the clean run-through, not changed. Opened from the troubleshooter, the box at the end of each step **asks and waits**, with no timer: "Your turn. Do step n on your iPhone. Does it show this screen?" Yes / No, with Watch again and Watch slowly under them. The step's last picture is on the phone beside it, ringed.
+- **Yes**: that step is done, on to the next. **No**: "What happened?" as one plain list in place of the step; each row opens its own help page, and Done there comes back to the step's question. Back closes the list. Next reads Skip while a question waits, and there is no Pause.
+- **The questions were reviewed** against the guide's own help pages (table sent to David). One question on six steps ("Does it show this screen?"; step 4 keeps "Did your security code work?", because Trust this device is not always shown). Added: "I don't have an NHS login yet" at step 3 (the first step that needs one), and "None of these" where a step had no way out. "Something else", "It won't move on" and "App problems" are reworded. Step 7 has one row, Still need help?
+- **To check with David** (only he knows what carers see): step 2's second choice still opens the NHS login problems menu; step 5's "The App can't find my account" opens Details don't match.
+- The guide decides the way from the page you came from: the troubleshooter page = it asks; Find your team, Contents, the cover, the Welcome, Search, Settings = the run-through; a help page = as it was. A change of way starts at its first screen. Kept for the visit, so a reload carries on the same way.
+- Also changed, because the troubleshooter page would otherwise be wrong: How to sign in is ticked Done there only when the troubleshooter's every step was answered Yes. Since 6.67 watching the run-through to its end had ticked it, and the page then said "You're signed in. Well done."
+- The troubleshooter's results: every step Yes = "Well done. You're signed in to the App."; a step answered No shows Get help (that step's list); a skipped step shows Answer (that step's question).
+- A video made Bigger goes back to its place when the question comes; made Bigger while the question waits, it shows the picture alone, and Smaller brings the question back.
+- The fixed page under it (Classic pages) and its Search entry carry the new name.
+- Not changed: the video's size (measured both ways at four sizes against 6.77), the main route, Before you sign in, the help pages, the results screen's design.
+- Found, not changed: on the smallest iPhone the room above the bar is 38 px taller on a step than on the first screen, so anything that measures the page again part-way (turning the phone) gives the video another size. In 6.77 and on the trial too.
+- Checked in Chromium only: `scripts/check_troubleshooter_678.py` 144 of 144 at 375x676, 414x715, 414x848 and 375x548 (on 6.77 it fails, as it should); `check_demo_676.py` 46 of 46, `check_reopen_675.py` 10 of 10, `check_visit_677.py` 10 of 10 (three older checks updated: the opening keeps a fourth point for the troubleshooter, hidden on the main route; no Done tick from the run-through); `check_headings.py` at three sizes, no problems. Not checked: real Safari; the older checks that walk How to sign in's questions.
+
 ## 6.77 (mock-up, not on the trial) – 22 Dec 2026
 - Built from mock-up 6.76 by `scripts/make677.py`. One change. The trial is 6.71 and live is 6.22.
 - David asked whether How to sign in should remember where you were. Agreed: **for this visit only**, as the Done ticks on Let's sign in have been since 6.04.
