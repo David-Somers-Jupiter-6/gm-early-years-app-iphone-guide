@@ -51,10 +51,12 @@ on:
 permissions:
   contents: read
 
-# A push whose commit message contains [no shots] (a mock-up page only: the trial has not changed) does not start the
-# photographs and does not stop a set that is being taken.
+# From 23 Dec 2026 the photographs are taken only when asked for: a push whose commit message contains [shots]
+# (a milestone), or by hand from the Actions tab. David: photographs are for milestones, not for every trial while the
+# guide is still being developed. Every other push gets the quick WebKit pictures instead (webkit-pictures.yml), which
+# need no Mac. A push without [shots] does not start the photographs and does not stop a set that is being taken.
 concurrency:
-  group: iphone-screenshots${{ contains(github.event.workflow_run.head_commit.message || '', '[no shots]') && '-skipped' || '' }}
+  group: iphone-screenshots${{ !(github.event_name == 'workflow_dispatch' || contains(github.event.workflow_run.head_commit.message || '', '[shots]')) && '-skipped' || '' }}
   cancel-in-progress: true
 
 env:
@@ -66,9 +68,12 @@ env:
 
 jobs:
   first:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && !contains(github.event.workflow_run.head_commit.message || '', '[no shots]'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && contains(github.event.workflow_run.head_commit.message || '', '[shots]'))
     name: Photograph device ${{ matrix.dev }} (SE and iPhone 11 first)
-    runs-on: macos-latest
+    # 23 Dec 2026: the two iPhones that matter most go to GitHub's Intel Macs. Twice running, no Apple-chip Mac was
+    # found for them ("The job was not acquired by Runner"), while the Intel Mac was there at once both times.
+    # The other three try the Apple-chip Macs, with the Intel backup behind them. Two kinds of Mac = two chances.
+    runs-on: macos-15-intel
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -94,7 +99,7 @@ jobs:
         env:
           ONLY: ${{ matrix.dev }}
           # minutes for the device; when used up the script stops by itself and still writes its summary (23 Dec 2026)
-          BUDGET: 30
+          BUDGET: 34
         run: bash scripts/iphone_sim/run_all.sh
 
       - name: Save the screenshots

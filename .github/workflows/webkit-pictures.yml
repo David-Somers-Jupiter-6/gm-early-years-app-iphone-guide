@@ -1,0 +1,62 @@
+name: WebKit pictures (Safari's engine, on Linux)
+
+# After every successful deployment that changes the trial: every page of the trial guide in WebKit (the engine inside
+# Safari) at five iPhone sizes, on one of GitHub's Linux machines. About 10 minutes, and it needs no Mac, so it does
+# not depend on a free Mac being found (23 Dec 2026: the real-Safari photographs failed for that reason run after run).
+# It shows how Safari's engine breaks the lines and whether each fixed page fits. It does not show Safari's own bars:
+# for those, the real-Safari photographs (iphone-screenshots.yml) are taken at milestones ([shots] in the commit message).
+# The pictures go on the iphone-shots branch in the folder webkit-trial/.
+
+on:
+  workflow_run:
+    workflows: ["Deploy GM Early Years App iPhone Guide to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webkit-pictures${{ contains(github.event.workflow_run.head_commit.message || '', '[no shots]') && '-skipped' || '' }}
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && !contains(github.event.workflow_run.head_commit.message || '', '[no shots]'))
+    name: Every page in WebKit at five iPhone sizes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Get the scripts
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts
+      - name: Install WebKit
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps webkit
+      - name: Take the pictures
+        id: take
+        continue-on-error: true
+        run: python3 scripts/webkit_shots.py "https://david-somers-jupiter-6.github.io/gm-early-years-app-iphone-guide/preview/" raw --site webkit-trial | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: webkit-trial
+          path: raw/
+          retention-days: 14
+          if-no-files-found: warn
+          overwrite: true
+      - name: Put them on the iphone-shots branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls raw 2>/dev/null | grep -q . || { echo "No pictures to publish"; exit 0; }
+          bash scripts/iphone_sim/push_branch.sh webkit-trial raw
+      - name: Report a page that does not fit
+        if: steps.take.outcome == 'failure'
+        run: |
+          echo "::error::WebKit found a problem: see the list in this run's summary"
+          exit 1
