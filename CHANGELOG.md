@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.82 (mock-up, not on the trial) – 23 Dec 2026
+- David: "Update the following pages as a smooth presentation: Welcome, How to use this guide, Handy tip." Built from mock-up 6.81 by `scripts/make682.py`. The trial is 6.79 and live is 6.22.
+- **The Welcome is one smooth page** (Part 1 Welcome, Part 2 Using this guide, Part 3 A handy tip, and Part 4 How can we help?, which is the same presentation). Before, each change of part pushed the whole page sideways and faded it. Now nothing slides: the points that are leaving lift and fade, the title's letters roll out and the new ones roll in (the other way when going back), and the ring is drawn again round the new number in the new part's colour.
+- Not changed: the words, the order, how the points are typed, the lesson on the four buttons, the bar. With Reduce Motion nothing is animated, as before. The other presentations of the same design (Troubleshooter, the support pages, Find your team) still push.
+- Checked in Chromium: `check_welcome_smooth.py` 43 of 43 at 375x676, 414x715 and 375x548 (it cannot run on 6.81); `check_welcome_tour.py` 136 of 136; `check_how_can_we_help.py` 18 of 18; `check_back_next.py` 20 of 20; `check_javascript.py` no failures; the change looked at frame by frame. Not checked in real Safari.
+
 ## 6.81 (mock-up, not on the trial) – 23 Dec 2026
 - David: "Review check your NHS login and update ... Use the new format and design where it's not separate pages." Built from mock-up 6.80 by `scripts/make681.py`. The trial is 6.79 and live is 6.22.
 - **Check your NHS login is made again from today's How to sign in**, so the two are one design: one page (the phone stays, the words change, the title rolls); at the end of each step the box says Your turn, asks, and waits; No opens one plain list, each row a help page that comes back to the step; Watch again and Watch slowly are in the box; the end goes back to the page you came from.
