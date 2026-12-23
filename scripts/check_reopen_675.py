@@ -38,7 +38,7 @@ async def main():
         done0 = await pg.evaluate("sessionStorage.getItem('gmey-stages')")
         await f.click('#ag .go.sign'); await pg.wait_for_timeout(1800); here = await pg.evaluate("(document.querySelector('.screen.on')||{}).id")
         await to('s3', 1200); f = await fr(); early = await f.evaluate(SCR); await pg.wait_for_timeout(3200); a = await f.evaluate(SCR); sv = await saved()
-        ok(here == 'cover' and a['b'] == 'ag' and a['opening'] and a['sub'].lower() == '3 things to know' and not a['other'] and not a['play'],
+        ok(here in ('cover', 'contents') and a['b'] == 'ag' and a['opening'] and a['sub'].lower() == '3 things to know' and not a['other'] and not a['play'],
            f'Finish, then come to How to sign in again in the same visit: it opens at How to sign in, 3 things to know, not on the last screen ({a["b"]}, "{a["sub"]}", last screen "{a["other"]}")')
         ok(early['opening'] and early['t'] < 1.6 and a['t'] > early['t'] + 2 and a['points'] == 3 and sv is None, f'its three points play again from the start, and the old place is forgotten (the opening was {early["t"]} s in, then {a["t"]} s; saved place {sv})')
         done1 = await pg.evaluate("sessionStorage.getItem('gmey-stages')")

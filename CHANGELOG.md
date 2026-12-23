@@ -2,6 +2,12 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.80 (mock-up, not on the trial) – 23 Dec 2026
+- David asked for a review of Back and Next, above all at the end of a How to sign in run and a troubleshooter run. Every route in trial 6.79 was walked (`scripts/check_back_next.py`). Built from the trial by `scripts/make680.py`. The trial is 6.79 and live is 6.22.
+- Found and put right: (1) Back out of How to sign in, Check your NHS login or Install the App was counted as a step forward, so the next Back took you into it again (Find your team and How to sign in swapped for ever; from a troubleshooter step, NHS login problems > Check your NHS login left no way back to the step). (2) Contents > How to sign in > Back went to Find your team. (3) The end of How to sign in always went to the cover: now a troubleshooter run ends on the Troubleshooter page (its Done tick shows); a run-through opened from Contents, Search or How can we help? goes back there; from Find your team it is still the cover. (4) A troubleshooter run with a step answered No: the large Get help and Next open that step's What happened? list (they went to the Troubleshooting menu). (5) The Troubleshooter page with everything done: Next reads Finish and goes to the cover (it started Before you sign in again).
+- Found working as it should: Back and Done on every help page opened from a troubleshooter choice come back to that step's question (all 18 choices tried), also after a second page, Get help, or Find your team.
+- Checked in Chromium at 375x676: `check_back_next.py` 20 of 20 (13 of them fail on 6.79, as they should); `check_troubleshooter_678.py` 57 of 57 (quick); `check_demo_676.py` 46 of 46; `check_reopen_675.py` 10 of 10 (brought up to date: Finish may now land on Contents); `check_visit_677.py` 10 of 10; `check_javascript.py` no failures. Not checked in real Safari.
+
 ## 6.79 (trial, a milestone) – 23 Dec 2026
 - David: "take the trial with Mock-up 6.78. This is a milestone." Built from mock-up 6.78 by `scripts/make679.py`. **Live stays 6.22** (David: "Do not update live yet").
 - The trial now has everything agreed in mock-ups 6.63 to 6.78: How can we help? at the end of the Welcome; How to sign in as one smooth run-through with the box at the end of each step (Watch again, Watch slowly); the place kept for this visit only; the Sign-in troubleshooter with a question after each step.
