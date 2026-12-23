@@ -28,7 +28,7 @@ while IFS= read -r line; do
   out="shots/shots-$SITE-$slug"
   echo "::group::$slug"
   if python3 scripts/iphone_sim/shoot.py "$url" "$out" "$list" \
-       --pages "$PAGES" --appearance "$APPEARANCE" --expect-version "$VERSION"; then
+       --pages "$PAGES" --appearance "$APPEARANCE" --expect-version "$VERSION" --budget "${BUDGET:-30}"; then
     cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
   else
     failed="$failed $slug"

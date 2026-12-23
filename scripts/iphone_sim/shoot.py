@@ -25,6 +25,20 @@ open in Safari as well, each with the whole guide and its videos loaded. So now:
  - a screenshot that fails is tried again after reopening Safari, then after restarting the iPhone; if it still fails
    that one page is marked "not taken" and the rest carry on;
  - the summary is always written. The device only counts as failed if more than a third of its pages are missing.
+
+23 Dec 2026: on trial 6.79 still no device finished. Read from the one log there was (iPhone 17): the fixed pages take
+about 5 seconds each, but the two pages that open a presentation with moving words or videos (Before you sign in, How to
+sign in) cost 24 minutes between them: no picture after 45 seconds, Safari reopened, the iPhone restarted (5 minutes),
+still no picture, and after the restart the iPhone was left shut down, so the next three pages were lost too. The step
+ran out of its 42 minutes at page 29 of 57 and no summary was written, so the device did not count as done. So now:
+ - the fixed pages are photographed FIRST; the pages that open a presentation come last (PRES_PAGES), so the pictures
+   that matter are safe before anything can go wrong; the file numbers are still the page numbers;
+ - a presentation page gets two tries of 30 seconds and is then left: Safari is never reopened in a loop and the iPhone
+   is never restarted for one;
+ - after a restart the iPhone is checked, and started again if it is shut down;
+ - the device has a time budget (--budget minutes): when it is used up the pages left are marked "not taken (out of
+   time)" and the summary IS written, so what was taken is kept and published;
+ - the device counts as failed only if more than a third of its FIXED pages are missing.
 """
 import argparse, json, re, signal, subprocess, sys, time, os
 
@@ -34,9 +48,9 @@ def run(cmd, check=True, quiet=False):
     if not quiet:
         print('$', ' '.join(cmd), flush=True)
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
     except subprocess.TimeoutExpired:
-        if check: raise SystemExit(f'No answer after 10 minutes: {" ".join(cmd)}')
+        if check: raise SystemExit(f'No answer after 4 minutes: {" ".join(cmd)}')
         return ''
     if check and p.returncode != 0:
         print(p.stdout, p.stderr, file=sys.stderr)
@@ -94,13 +108,46 @@ def fresh_safari(udid, settle=4):
     time.sleep(settle)
 
 
+def is_booted(udid):
+    """Is this simulated iPhone switched on? (If the question itself fails, assume yes.)"""
+    try:
+        d = json.loads(subprocess.run(['xcrun', 'simctl', 'list', 'devices', '-j'], capture_output=True, text=True, timeout=60).stdout)
+    except Exception:
+        return True
+    for group in d.get('devices', {}).values():
+        for x in group:
+            if x.get('udid') == udid: return x.get('state') == 'Booted'
+    return False
+
+
 def restart_iphone(udid):
     print('  restarting this iPhone', flush=True)
-    sim(['shutdown', udid], 120); sim(['boot', udid], 120); sim(['bootstatus', udid, '-b'], 300)
+    sim(['shutdown', udid], 120); sim(['boot', udid], 180); sim(['bootstatus', udid, '-b'], 300)
+    if not is_booted(udid):   # 23 Dec 2026: a restart left the iPhone shut down, and every page after it was lost
+        print('  it did not start: starting it once more', flush=True)
+        sim(['boot', udid], 180); sim(['bootstatus', udid, '-b'], 300)
     sim(['launch', udid, 'com.apple.mobilesafari'], 60); time.sleep(20)
 
 
 RESTARTED = [False]   # the iPhone is restarted for a failed picture once per device only (it takes over a minute)
+
+
+# Pages that open a full-screen presentation (moving words, videos) as soon as they are shown. The Simulator on GitHub's
+# Macs often cannot photograph these, and trying hard cost most of a job's time. They are photographed last, lightly.
+# Lightest first. A page not in the guide being photographed (the Simple guide has none) is ignored.
+PRES_PAGES = ['intro', 'how', 'hv', 'signin', 's5-hv', 's5-gmdp', 's5-2', 'bys', 'step-a', 'inst', 's3']
+
+
+def screenshot_light(udid, path):
+    """A presentation page: two tries of 30 seconds, nothing else. Returns '' if taken, else why not."""
+    said = ''
+    for attempt in range(2):
+        if attempt: time.sleep(6)
+        if os.path.exists(path): os.remove(path)
+        ok, said = sim(['io', udid, 'screenshot', '--type=png', path], 30)
+        if ok and os.path.exists(path) and os.path.getsize(path) > 2000:
+            return ''
+    return said or 'no picture was written'
 
 
 def screenshot(udid, path, url, wait):
@@ -173,7 +220,9 @@ def main():
     ap.add_argument('--appearance', default='light', choices=['light', 'dark'])
     ap.add_argument('--expect-version', default='')
     ap.add_argument('--fresh-every', type=int, default=5)
+    ap.add_argument('--budget', type=float, default=30, help='minutes for this device; then the pages left are skipped and the summary is written')
     a = ap.parse_args()
+    deadline = time.time() + a.budget * 60
     os.makedirs(a.out, exist_ok=True)
 
     # 1. Read the site: which version is live, and which pages it has
@@ -224,16 +273,38 @@ def main():
     rows = []; missed = []
     note(f'{device}: Safari has the guide open, {len(ids)} pages to photograph')
     in_row = 0; restarted = False; gave_up = False; shot_fails = 0
-    for n, pid in enumerate(ids, 1):
+    # the fixed pages first, in their order; then the pages that open a presentation (only where the guide has them)
+    has_pres = '<script type="application/json" id="hsi-doc">' in html
+    heavy = [p for p in PRES_PAGES if p in ids] if has_pres else []
+    order = [(n, pid) for n, pid in enumerate(ids, 1) if pid not in heavy] + [(ids.index(p) + 1, p) for p in heavy]
+    plain_total = len(ids) - len(heavy); plain_missed = 0; rowd = {}
+    for k, (n, pid) in enumerate(order, 1):
         fname = f'{n:02d}-{pid}.png'
+        if time.time() > deadline and not gave_up:
+            print(f'  the {a.budget:g} minutes for this device are used up: the pages left are not taken', flush=True)
+            note(f'{device}: out of time after {k - 1} of {len(order)} pages'); gave_up = 'time'
         if gave_up:
-            missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (the Simulator stopped answering) |'); continue
-        if n > 1:
-            fresh = bool(a.fresh_every) and (n - 1) % a.fresh_every == 0
+            missed.append(pid); plain_missed += pid not in heavy
+            rowd[n] = f'| {n} | `{pid}` | not taken ({"out of time" if gave_up == "time" else "the Simulator stopped answering"}) |'; continue
+        if pid in heavy:
+            # a presentation page: a clean Safari, one look, two short tries, and on to the next
+            fresh_safari(udid)
+            if not is_booted(udid): restart_iphone(udid)
+            took = open_url(udid, a.url + '#' + pid, tries=2)
+            if took: time.sleep(a.wait + 8)
+            why = screenshot_light(udid, os.path.join(a.out, fname)) if took else 'Safari did not open it'
+            if why:
+                print(f'  {fname}: NOT TAKEN ({why}); it opens a presentation, so it is left', flush=True)
+                missed.append(pid); rowd[n] = f'| {n} | `{pid}` | not taken (opens a presentation: {why}) |'
+            else:
+                print(f'  {fname}', flush=True); rowd[n] = f'| {n} | `{pid}` | {fname} |'
+            continue
+        if k > 1:
+            fresh = bool(a.fresh_every) and (k - 1) % a.fresh_every == 0
             if fresh:
                 fresh_safari(udid)
             if not open_url(udid, a.url + '#' + pid, tries=3):
-                missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (Safari did not open it) |')
+                missed.append(pid); plain_missed += 1; rowd[n] = f'| {n} | `{pid}` | not taken (Safari did not open it) |'
                 in_row += 1
                 # 15 Dec 2026: on GitHub's Intel Mac a Simulator can stop answering, and every page after that waited
                 # about 2.5 minutes for nothing, until the whole job ran out of time and no screenshots were kept at all.
@@ -251,13 +322,14 @@ def main():
         why = screenshot(udid, os.path.join(a.out, fname), a.url + '#' + pid, a.wait)
         if why:
             print(f'  {fname}: NOT TAKEN ({why})', flush=True)
-            missed.append(pid); rows.append(f'| {n} | `{pid}` | not taken (the Simulator could not take the picture) |'); shot_fails += 1
-            if shot_fails >= 4 and shot_fails > n / 2:
+            missed.append(pid); plain_missed += 1; rowd[n] = f'| {n} | `{pid}` | not taken (the Simulator could not take the picture) |'; shot_fails += 1
+            if shot_fails >= 4 and shot_fails > k / 2:
                 print('  most pictures are failing: leaving this device', flush=True); gave_up = True
             continue
         print(f'  {fname}', flush=True)
-        rows.append(f'| {n} | `{pid}` | {fname} |')
-        if n % 10 == 0: note(f'{device}: page {n} of {len(ids)} done ({len(missed)} not taken)')
+        rowd[n] = f'| {n} | `{pid}` | {fname} |'
+        if k % 10 == 0: note(f'{device}: page {k} of {len(order)} done ({len(missed)} not taken)')
+    rows = [rowd[n] for n in sorted(rowd)]
 
     sim(['shutdown', udid], 120)
     sim(['delete', udid], 120)
@@ -271,8 +343,8 @@ def main():
         f.write('| # | Page id | Screenshot |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
     print('Done.', flush=True)
     note(f'{device}: finished, {len(ids) - len(missed)} of {len(ids)} pages photographed')
-    if len(missed) * 3 > len(ids):
-        raise SystemExit(f'{len(missed)} of {len(ids)} pages were not photographed on {device}')
+    if plain_missed * 3 > max(1, plain_total):
+        raise SystemExit(f'{plain_missed} of {plain_total} fixed pages were not photographed on {device}')
 
 
 if __name__ == '__main__':
