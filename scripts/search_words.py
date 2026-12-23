@@ -54,10 +54,22 @@ def walk(o, out):
             else: walk(v, out)
 def words_json(d):
     m = re.search(r'var W_\s*=\s*', d); o, _ = json.JSONDecoder().raw_decode(d[m.end():]); return o
+def ts_words(d):
+    """from 6.78: How to sign in's troubleshooter questions (TSQ): per step, the question, the line that leads, and each
+    choice with the line under it"""
+    i = d.index('var TSQ=['); j = d.index('\n];', i); body = d[i:j]
+    cuts = [m.start() for m in re.finditer(r"\n \{q:'", body)] + [len(body)]; out = []
+    for k in range(len(cuts) - 1):
+        e = body[cuts[k]:cuts[k + 1]]
+        w = [sentence(re.search(r"q:" + STR, e).group(1)), sentence(re.search(r"\bp:" + STR, e).group(1))]
+        for a, b in re.findall(r"\[" + STR + r"," + STR + r",'[\w-]+'\]", e): w += [sentence(a), sentence(b)]
+        out.append(' '.join(uniq(w)))
+    return out
 def steps(html, did):
-    out = []
-    for k, p in enumerate(parts_js(doc(html, did))):
-        t, w = js_part(p); out.append('Step %d: %s. %s' % (k + 1, t, w))
+    out = []; d = doc(html, did); ts = ts_words(d) if 'var TSQ=[' in d else None
+    for k, p in enumerate(parts_js(d)):
+        if ts: p = p[:p.index('qs:[')]          # the old questions are no longer shown: the troubleshooter's are
+        t, w = js_part(p); out.append('Step %d: %s. %s' % (k + 1, t, w + (' ' + ts[k] if ts else '')))
     return ' '.join(out)
 def team_words(html):
     d = doc(html, 'hvt-doc'); a = d.index('var W_={'); b = d.index('var ICONS=', a); w = d[a:b]

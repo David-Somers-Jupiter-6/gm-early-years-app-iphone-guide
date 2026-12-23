@@ -2,6 +2,14 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.79 (trial, a milestone) – 23 Dec 2026
+- David: "take the trial with Mock-up 6.78. This is a milestone." Built from mock-up 6.78 by `scripts/make679.py`. **Live stays 6.22** (David: "Do not update live yet").
+- The trial now has everything agreed in mock-ups 6.63 to 6.78: How can we help? at the end of the Welcome; How to sign in as one smooth run-through with the box at the end of each step (Watch again, Watch slowly); the place kept for this visit only; the Sign-in troubleshooter with a question after each step.
+- Done for the milestone: Search reads the presentations' words again (`scripts/search_words.py` now reads the troubleshooter's questions and leaves out How to sign in's old ones); the mock-up rows 6.63 to 6.78 in the revision history are one row.
+- Checked in Chromium: `validate_site.py` 25 of 25; `check_javascript.py` no failures; `check_iphone_sizes.py` 1632 checks, none with problems (fixed pages, 16 sizes); `check_troubleshooter_678.py` 144 of 144 at four sizes; `check_demo_676.py` 46 of 46; `check_reopen_675.py` 10 of 10; `check_visit_677.py` 10 of 10; Search tried by hand.
+- Real-Safari photographs start by themselves with this push.
+- Still to do: the five older checks that walk How to sign in's old questions (`check_643`, `check_signin_route`, `check_bar_bys_hsi`, `check_change_answer`, `check_next_back`) are not yet brought up to date. Still to check with David: the choices at steps 2 and 5 of the troubleshooter.
+
 ## 6.78 (mock-up, not on the trial) – 23 Dec 2026
 - Built from mock-up 6.77 by `scripts/make678.py`. **The Sign-in troubleshooter**, as agreed with David from three idea pictures. The trial is 6.71 and live is 6.22.
 - **Its first screen** (Troubleshooting › Sign-in troubleshooter) was titled "Let's sign in · You're ready to sign in", written for the main route. It is now **Troubleshooter · Sign-in, step by step**, with the spanner in Troubleshooting's colour: "Let's find what's stopping you. It takes two short parts." The full name is too long for the one title size every presentation shares (293 px in 236 at 375 wide), so the bar at the bottom carries it. The two boxes share one style.
