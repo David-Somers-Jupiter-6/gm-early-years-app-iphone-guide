@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.83 (mock-up, not on the trial) – 23 Dec 2026
+- David agreed the table for Check your NHS login (each step, its video, instruction, question, every choice after No and the page it opens; read from mock-up 6.81 and from the NHS login website on 23 Dec) and asked for a mock-up with its three additions. Built from mock-up 6.82 by `scripts/make683.py`. The trial is 6.79 and live is 6.22.
+- **Step 1** has a tip under its instruction: "See a box about cookies? Accept all cookies closes it." NHS login shows that box on a first visit; the video does not.
+- **Steps 1 and 2** have a new first choice after No: **It shows Your NHS account**, with a tick and a soft green band. It is for a carer who is still signed in, or whose iPhone NHS login already trusts (no security code is then asked for). Tapping it marks the steps it passes as done and goes on to step 5, Your details. It opens no page.
+- The list of choices is now fitted to the room down to the bar, not to the height of the video, so on the iPhone SE step 2's four choices keep their second lines. (How to sign in's lists are not changed.)
+- Not changed: the six steps, their videos, the other instructions, tips, questions and choices.
+- What the review found and left alone, for David's rework of the NHS login pages: step 6 shows the contact details on the NHS record, which NHS login says can differ from the email and mobile used to log in; the page Name has changed says to ask NHS login Support, the NHS website says to ask the GP surgery; step 3 covers a code by text only.
+- Checked in Chromium at 375x676, 375x548 and 414x715: `check_check_nhs_683.py` 20 of 20 at each size (it fails on 6.82, as it should), including Open NHS login (a new tab for settings.login.nhs.uk, the guide still on step 1's question behind it, and after a reload of the guide step 1 again); the video measured 183x400, 146x319 and 199x435, the same as in 6.82 and as How to sign in's; `check_check_nhs_681.py` 57 of 57 at 375x676 and 375x548 (it now leaves the new choice out of its count); `check_back_next.py` 20 of 20; `check_javascript.py` no failures; looked at in Professional and Dark cinema. Not checked: real Safari; the NHS login website past its sign-in page; whether an iPhone trusted during How to sign in is also trusted here.
+
 ## 6.82 (mock-up, not on the trial) – 23 Dec 2026
 - David: "Update the following pages as a smooth presentation: Welcome, How to use this guide, Handy tip." Built from mock-up 6.81 by `scripts/make682.py`. The trial is 6.79 and live is 6.22.
 - **The Welcome is one smooth page** (Part 1 Welcome, Part 2 Using this guide, Part 3 A handy tip, and Part 4 How can we help?, which is the same presentation). Before, each change of part pushed the whole page sideways and faded it. Now nothing slides: the points that are leaving lift and fade, the title's letters roll out and the new ones roll in (the other way when going back), and the ring is drawn again round the new number in the new part's colour.

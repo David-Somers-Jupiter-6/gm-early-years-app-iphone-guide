@@ -31,7 +31,7 @@ SEEN = '''()=>{ function R(e){var r=e.getBoundingClientRect(); return [r.left,r.
  o.watch=bx?[...bx.querySelectorAll('.gp7 button')].filter(shown).map(function(e){return {t:e.textContent,r:R(e)}}):[];
  o.lk=shown(lk)?{t:lk.textContent.trim(),href:lk.getAttribute('href'),target:lk.getAttribute('target'),r:R(lk),tab:lk.tabIndex}:null;
  o.over=bx&&shown(bx)?[...bx.querySelectorAll('.yt7 span,.q7a,.q7b,.a7,.lk7 span,.gp7 button span,.gp7 button small')].filter(shown).filter(function(e){ var c=e.closest('button,a,.yt7,.q7')||e, w=c.clientWidth-parseFloat(getComputedStyle(c).paddingLeft)-parseFloat(getComputedStyle(c).paddingRight); var rg=document.createRange(); rg.selectNodeContents(e); var m=0; [...rg.getClientRects()].forEach(function(x){m=Math.max(m,x.width)}); return m>w+.5; }).map(function(e){return e.textContent.slice(0,24)}):[];
- o.list=shown(wh)?{r:R(wh),h:wh.querySelector('h3').textContent,rows:[...wh.querySelectorAll('.wr7')].map(function(a){return {t:a.querySelector('b').textContent,href:a.getAttribute('href'),r:R(a)}})}:null;
+ o.list=shown(wh)?{r:R(wh),h:wh.querySelector('h3').textContent,rows:[...wh.querySelectorAll('.wr7:not(.ok7)')].map(function(a){return {t:a.querySelector('b').textContent,href:a.getAttribute('href'),r:R(a)}})}:null;
  o.next=document.querySelector('#nn span').textContent; o.hh=ps.querySelector('.hh .vh').textContent; o.hs=[...ps.querySelectorAll('.hs>span')].filter(shown).map(function(e){return e.textContent});
  return o; }'''
 
@@ -83,7 +83,7 @@ async def run(b, W, H):
         ok(T + f'step {p+1}: No opens What happened? with the agreed choices', s['list'] and s['list']['h'] == 'What happened?' and got == rows, got)
         ok(T + f'step {p+1}: the list stands above the bar, rows at least 44 px', bool(s['list']) and s['list']['r'][3] < s['tp'][1] and all(r['r'][3] - r['r'][1] >= 44 for r in s['list']['rows']), s['list'])
         if p in (1, 4):   # a row opens its help page; Done there comes back to this step's question
-            await h.locator('a.wr7').locator('visible=true').first.click(); await pg.wait_for_timeout(3200); here = await page()
+            await h.locator('a.wr7:not(.ok7)').locator('visible=true').first.click(); await pg.wait_for_timeout(3200); here = await page()
             try: await tap('nav.bnav a.nav-done')
             except Exception: await tap('nav.bnav a.nav-back')
             back = await page(); st = await at() if back[1] == 'cnl' else {}
