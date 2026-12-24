@@ -98,7 +98,7 @@ async def main():
         ok('run-through on the main route (from Find your team): Next at the end = the cover', a == 'cover', a); await g.c.close()
         g = await new(); await g.hash('#intro', 4500); f = await g.fr('wel'); await f.evaluate("PRES.show?0:0")
         try:
-            n = await f.evaluate("PRES.parts?PRES.parts.length:4"); await f.evaluate("PRES.show(3,0,0)"); await g.w(2500); await g.inside('wel', ".hc[data-go='s3']", 4500)
+            n = await f.evaluate("PRES.parts?PRES.parts.length:4"); await f.evaluate("PRES.show(3,0,0)"); await g.w(2500); await g.inside('wel', ".hc[data-go='s3'],.mnb[data-go='s3']", 4500)   # .mnb: the menu of mock-ups 6.85 to 6.87
             c = await g.cur(); await g.end(); a = await g.cur(); await g.next(); e = await g.cur(); q = await f.evaluate("PRES.asking()") if e[1] == 'wel' else None
             ok('run-through opened from How can we help?: Next at the end = that question again', c[0] == 's3' and e[0] in ('intro', 'how') and e[1] == 'wel' and q is True, [c, e, q])
         except Exception as x: ok('run-through opened from How can we help?: Next at the end = that question again', False, str(x)[:200])
