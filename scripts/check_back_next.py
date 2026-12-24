@@ -64,7 +64,7 @@ async def main():
         g = await new(); await g.hash('#s4', 1500); await g.tap("a[href='#s4-nhs']"); await g.tap("a[href='#step-a']", 4500)
         a = [await g.back(), await g.back()]
         ok('NHS login problems > Check your NHS login: Back, Back = the list, Troubleshooting', a == ['s4-nhs', 's4'], a); await g.c.close()
-        g = await new(); await g.hash('#contents', 1500); await g.tap("a[href='#s5']", 4500); await g.inside('sup', ".hc[data-go='s5-2']", 4500)
+        g = await new(); await g.hash('#contents', 1500); await g.tap("a[href='#s5']", 4500); await g.inside('sup', ".hc[data-go='s5-2'],.mnb[data-go='s5-2']", 4500)   # .mnb: Support Contacts in mock-ups 6.88 and 6.89
         a = [await g.back(), await g.back()]
         ok('Support Contacts > NHS login Support: Back, Back = Support Contacts, then on back (not NHS login Support again)', a[0] == 's5' and a[1] not in ('s5-2', 's5'), a); await g.c.close()
 
