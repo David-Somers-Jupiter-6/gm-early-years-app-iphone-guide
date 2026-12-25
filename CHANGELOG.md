@@ -2,6 +2,13 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.92 (trial, not a milestone) – 25 Dec 2026
+- David: "update the latest version to the trial. This is not a milestone." The trial is mock-up 6.90 as it is; the trial before was 6.79. Built by `scripts/make692.py`. Live stays 6.22.
+- 6.91 is the number on the picture of three ideas for the Welcome (A calm flat page, B one white panel, C shorter with Skip). Pictures only; nothing built; David has not chosen yet.
+- New on the trial since 6.79 (each has its own entry below): Back, Done, Finish and Contents lead to the right place from every way in, and the Contents page follows How can we help? (6.90); one menu design for How can we help?, Support Contacts, the troubleshooter, App Support, Troubleshooting and Getting set up, the 6.85 boxes design David chose (6.85, 6.88); the NHS login pages follow NHS login's own help, and Check your NHS login has five steps in How to sign in's design (6.81, 6.83, 6.84); the Welcome is one smooth page (6.82); Back and Next follow the trail of pages (6.80).
+- Revision history: the mock-up rows 6.80 to 6.90 are one row. Search words made again (no change).
+- Not a milestone, so no real-Safari photographs. The WebKit pictures (Safari's engine) run by themselves on a trial push.
+
 ## 6.90 (mock-up, from 6.88: the Contents page and where every button leads, not on the trial) – 25 Dec 2026
 - David chose the 6.85 design ("let's go with 685") and asked for the whole site to be reviewed: every link, where Back and the ends of How to sign in and the troubleshooter lead, the Contents page ("seems to be wrong now ... how you get there, links and returning to it isn't always quite clear"), and "starting things and going back". He suggested mapping the structure first. The map is `notes/structure-map.md`. Built by `scripts/make690.py` from mock-up 6.88 (the whole guide in the 6.85 boxes design). The trial is 6.79 and live is 6.22.
 - **How it was checked:** every route walked with real taps (Start the guide, the cards, Back, Next, Done, Contents), from the cover, How can we help?, Contents, Troubleshooting and pages opened by their address. Ten things landed wrong. All ten are put right, against four rules: Back goes one step back along the way you came; Done, Finish and Next at the end go back to the menu you chose it from; Contents opens from anywhere and Back on it puts you exactly where you were; the same name leads to the same place.
