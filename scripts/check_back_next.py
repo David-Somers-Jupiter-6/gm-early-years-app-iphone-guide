@@ -112,7 +112,7 @@ async def main():
         ok('every step Yes: Next at the end = the Troubleshooter page, with How to sign in ticked Done', a == 'signin' and s.get('done') is True, [fin, a, s])
         ok('there, Next reads Finish', s.get('nn') == 'Finish', s)
         e = await g.next() if a == 'signin' else ''
-        ok('and Finish = the cover (not Before you sign in again)', e == 'cover', e); await g.c.close()
+        ok('and Finish = Troubleshooting, where you chose it (the cover until 6.90; not Before you sign in again)', e in ('s4', 'cover'), e); await g.c.close()
         g = await new(); await trouble(g); await g.inside('sig', ".hc[data-go='s3']", 4500)
         for i in range(7):
             await g.ask(i)

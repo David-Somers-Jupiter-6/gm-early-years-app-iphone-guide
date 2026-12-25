@@ -26,7 +26,7 @@ CARDS = "()=>{" + LINES + """var sc=document.querySelector('.scr.on'); if(!sc) r
   cards:cs.map(c=>{var b=c.querySelector('.hc-t b'),s=c.querySelector('.hc-t small'),i=c.querySelector('.hc-i,.rd-n'),a=c.querySelector('.hc-a'),g=getComputedStyle(c),gi=i?getComputedStyle(i):null,ga=getComputedStyle(c,'::after');
    return {t:b?b.textContent:'',rec:c.classList.contains('rec'),h:c.getBoundingClientRect().height,tl:lines(b),tf:getComputedStyle(b).fontFamily,fw:getComputedStyle(b).fontWeight,
     bg:g.backgroundColor+' '+g.boxShadow, ic:gi?gi.backgroundImage+' '+gi.backgroundColor:'', aw:a?a.getBoundingClientRect().width:0, tag:ga.content!=='none'?ga.backgroundColor:''}})}}"""
-PAGE = "id=>{" + LINES + """var s=document.getElementById(id), sc=s.querySelector('.scroll'), nb=s.querySelector('nav.bnav').getBoundingClientRect().top, li=[...s.querySelectorAll('.list a.li')], cards=[...s.querySelectorAll('nav.card')];
+PAGE = "id=>{" + LINES + """var s=document.getElementById(id), sc=s.querySelector('.scroll'), nb=s.querySelector('nav.bnav').getBoundingClientRect().top, li=[...s.querySelectorAll('.list a.li')].filter(function(e){return e.getBoundingClientRect().height>0}), cards=[...s.querySelectorAll('nav.card')].filter(function(e){return e.getBoundingClientRect().height>0});   /* from 6.90 the Contents page holds two lists (one is the Classic pages' own, hidden) */
  var bgOf=e=>getComputedStyle(e).backgroundColor, clear=c=>/rgba\\(.*, 0\\)|transparent/.test(c);
  return {on:s.classList.contains('on'), over:sc.scrollHeight-sc.clientHeight, room:nb-Math.max.apply(null,li.map(e=>e.getBoundingClientRect().bottom)), n:li.length,
   boxed:li.filter(e=>!clear(bgOf(e))).length, blocks:cards.filter(e=>!clear(bgOf(e))).length, minh:Math.min.apply(null,li.map(e=>e.getBoundingClientRect().height)),
@@ -84,7 +84,7 @@ async def main():
         tf = await f.evaluate("getComputedStyle(document.querySelector('.scr.on .tile b')).fontFamily"); ok('Source Sans 3' in tf, 'the answer’s tiles are in the same letters')
         # ---------------------------------------------------------------- the fixed pages
         await go(pg, 'contents'); m = await pg.evaluate(PAGE, 'contents'); T = {t['href']: t for t in m['tiles']}
-        ok(T['#hv']['nhs'] and T['#s3']['app'] and not T['#s4']['nhs'] and not T['#s4']['app'], 'Contents: Your Health Visiting team has the NHS mark, How to sign in the App icon')
+        ok((T.get('#hv') or T['#s5-hv'])['nhs'] and T['#s3']['app'] and not T['#s4']['nhs'] and not T['#s4']['app'], 'Contents: Your Health Visiting team has the NHS mark, How to sign in the App icon')
         await go(pg, 's4-gm'); m = await pg.evaluate(PAGE, 's4-gm'); T = {t['href']: t for t in m['tiles']}
         ok(T['#s5-hv']['nhs'] and sum(t['nhs'] for t in m['tiles']) == 1, 'GM Early Years App: only its Your Health Visiting team row has the NHS mark')
         await go(pg, 's4'); m = await pg.evaluate(PAGE, 's4')
