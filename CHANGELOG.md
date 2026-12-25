@@ -2,6 +2,20 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.93 (mock-up, from the 6.92 trial: a fourth look, Calm, not on the trial) – 25 Dec 2026
+- David, after the three pictures of Welcome ideas (6.91): "Add a new setting which is calm with the changes that you've suggested, using A with C ... so that it doesn't automatically display the handy tip page ... add a button that's something along the lines of examples ... And I like that skip the introduction as well." Built by `scripts/make693.py` from the trial; writes `preview/mockup-6.93.html` only. The trial (6.92) and live (6.22) are not changed.
+- **Settings > Look has a fourth choice, Calm** ("Plain, with less movement"), between Professional and Classic pages. It is kept on the iPhone like the others (`gmey-skin` = `calm`). Calm is Professional plus a marker (`<html data-skin="pro" data-calm>` on the guide and on every presentation), so every Professional rule still applies and nothing changes size. The Settings page is a little tighter so four looks fit one screen on every iPhone.
+- **In Calm, everywhere:** one flat background, no coloured glow, behind the fixed pages and all ten presentations (colours only; in Dark Mode the fixed pages are one flat dark colour).
+- **In Calm, the Welcome** (idea A with idea C):
+  - three parts, not four: Welcome, Using this guide, How can we help? (the bar reads Part n of 3, three bars in the parts' own colours);
+  - the first screen has a third line, "If you can, read this guide on another screen and sign in on your iPhone.", with a **See examples** button under it. The button opens A handy tip as a page: all four lines at once, no Pause, it waits. Back goes to the Welcome with all its lines; Next goes on to Using this guide. The tip is never shown by itself;
+  - **Skip the introduction** (a box under the lines, there from the start) goes straight to How can we help?;
+  - each line appears whole in its place: no typing, no caret, no rise, and earlier lines are not dimmed. Bold in place of the yellow highlighter. Plain signs in one tint. A name is never split over two lines and no word is left alone on a last line (the App's name, "step by step", and the last two words of a line are kept together);
+  - between parts nothing slides, rolls or is drawn again: the title's words, its number and the body change with a fade; the ring, the line under the title and the bar stay.
+- **Not changed:** the other three looks (same words, parts and timings as the trial). In Calm, the other presentations (Find your team, Before you sign in, How to sign in and the rest) have the flat background only: their words are still typed with the highlighter. To be agreed with David, one presentation at a time.
+- Changing the look to or from Calm in Settings loads the Welcome again there and then, so it is ready before it is next opened.
+- Check: `scripts/check_calm_693.py URL [quick]`: 51 of 51 on 6.93 at 17 iPhone sizes (it fails on 6.92). Contrast of the words on the Calm Welcome: 8.2:1 to 14.8:1.
+
 ## 6.92 (trial, not a milestone) – 25 Dec 2026
 - David: "update the latest version to the trial. This is not a milestone." The trial is mock-up 6.90 as it is; the trial before was 6.79. Built by `scripts/make692.py`. Live stays 6.22.
 - 6.91 is the number on the picture of three ideas for the Welcome (A calm flat page, B one white panel, C shorter with Skip). Pictures only; nothing built; David has not chosen yet.
