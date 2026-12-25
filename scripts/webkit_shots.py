@@ -42,6 +42,11 @@ def main():
                     fit = pg.evaluate("""()=>{ var s=document.querySelector('.stage>.screen.on'); if(!s) return 'no page shown';
                       var open=[...document.querySelectorAll('[id$="-ov"]')].some(function(o){return o.classList.contains('on')||o.classList.contains('gm-shown')}); if(open) return '';
                       var sc=s.querySelector('.scroll,.v5m,.v5,main')||s, over=sc.scrollHeight-sc.clientHeight; return over>2?('content is '+over+' px taller than its room'):''; }""")
+                    # 25 Dec 2026: wait for the cover between presentations to lift. The iPhone SE's Contents picture came out as the
+                    # cover's flat colour: it was taken 1.1 s after leaving the Welcome, on the first (cold) device of the run.
+                    # A cover still down after 4 s is reported as a problem, on any page.
+                    try: pg.wait_for_function("()=>{var c=document.getElementById('gm-curtain'); return !c||(!c.classList.contains('on')&&parseFloat(getComputedStyle(c).opacity)<.02)}", timeout=4000)
+                    except Exception: bad.append(f'{name} {pid}: the cover between presentations had not lifted after 4 s')
                     pg.screenshot(path=os.path.join(out, fname))
                     if fit and pid not in PRES: bad.append(f'{name} {pid}: {fit}')
                     rows.append(f'| {n} | `{pid}` | {fname}{" – " + fit if fit and pid not in PRES else ""} |')
