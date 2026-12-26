@@ -43,7 +43,8 @@ async def main():
         ok(early['opening'] and early['t'] < 1.6 and a['t'] > early['t'] + 2 and a['points'] == 3 and sv is None, f'its three points play again from the start, and the old place is forgotten (the opening was {early["t"]} s in, then {a["t"]} s; saved place {sv})')
         done1 = await pg.evaluate("sessionStorage.getItem('gmey-stages')")
         ok('hsi' not in (done0 or '') and 'hsi' not in (done1 or ''), f'the run-through leaves no Done tick on the troubleshooter page (from 6.78 only the troubleshooter’s every step Yes does) ({done1})')
-        await f.click('#nn'); await pg.wait_for_timeout(2800); st = await f.evaluate("(()=>{var s=PRES.state,x=PRES.B[s.b];return x.k+x.p+' '+[...document.querySelectorAll('video')].map((v,i)=>v.paused?'':i).join('')})()")
+        await f.click('#nn'); await pg.wait_for_timeout(2800 + int(1000 * await f.evaluate("PRES.sg&&PRES.sg(0)?PRES.sg(0)[0].h1:0")))      # 6.95: a step may type its first instruction before its video starts
+        st = await f.evaluate("(()=>{var s=PRES.state,x=PRES.B[s.b];return x.k+x.p+' '+[...document.querySelectorAll('video')].map((v,i)=>v.paused?'':i).join('')})()")
         ok(st == 'vd0 0', f'from there Next starts step 1 and its video plays ({st})')
         # ---- finished, the guide closed and opened again
         await f.evaluate("PRES.go(PRES.B.length-2,PRES.B[PRES.B.length-2].d-.6,null,true)"); await pg.wait_for_timeout(4500); sv = await saved()

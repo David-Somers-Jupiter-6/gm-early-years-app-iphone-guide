@@ -39,7 +39,8 @@ async def main():
         await p2.goto(URL + '#cover'); await p2.wait_for_timeout(1200); await to(p2, 's3', 4000); f2 = await fr(p2); a = await f2.evaluate(SCR); k = await kept(p2)
         ok(a['b'] == 'ag' and a['opening'] and a['sub'].lower() == '3 things to know' and not a['other'] and k == [None, None],
            f'a new visit, after leaving part-way: it opens at How to sign in, 3 things to know; there is no Start again / Carry on screen ({a["b"]}, "{a["sub"]}", other screen "{a["other"]}", kept {k})')
-        await f2.click('#nn'); await p2.wait_for_timeout(2800); st = await f2.evaluate("(()=>{var s=PRES.state,x=PRES.B[s.b];return x.k+x.p+' '+[...document.querySelectorAll('video')].map((v,i)=>v.paused?'':i).join('')})()")
+        await f2.click('#nn'); await p2.wait_for_timeout(2800 + int(1000 * await f2.evaluate("PRES.sg&&PRES.sg(0)?PRES.sg(0)[0].h1:0")))      # 6.95: a step may type its first instruction before its video starts
+        st = await f2.evaluate("(()=>{var s=PRES.state,x=PRES.B[s.b];return x.k+x.p+' '+[...document.querySelectorAll('video')].map((v,i)=>v.paused?'':i).join('')})()")
         ok(st == 'vd0 0', f'from there Next starts step 1 and its video plays ({st})'); await p2.close()
         # ---- a place saved on the iPhone by an earlier version is removed, and not used
         c3 = await b.new_context(viewport={'width': 375, 'height': 676}); p3 = await c3.new_page(); p3.on('pageerror', lambda e: errs.append(str(e)))

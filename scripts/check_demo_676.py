@@ -82,7 +82,8 @@ async def main():
         ok(o['sub'].lower() == '3 things to know' and len(o['pts']) == 3 and o['marks'] == [1, 1, 1], f'the opening has three points with one highlight each ({o["sub"]}, {o["marks"]})')
         ok(o['card'] == 'When you’re ready, tap Next to start.' and not o['line'] and o['ring'], f'one card under the points says When you’re ready, tap Next to start; no line above the buttons; Next has its ring ({o["card"]}, line {o["line"]}, ring {o["ring"]})')
         # ---- step 1 starts with the step itself: no card first
-        await f.click('#nn'); await pg.wait_for_timeout(700); early = await f.evaluate(STEP, 0); await pg.wait_for_timeout(1900); st = await f.evaluate(POS); s = await f.evaluate(STEP, 0); pl = await f.evaluate(PLAYING)
+        tf0 = int(1000 * await f.evaluate("PRES.sg&&PRES.sg(0)?PRES.sg(0)[0].h1:0"))      # 6.95: a step may type its first instruction before its video starts
+        await f.click('#nn'); await pg.wait_for_timeout(700); early = await f.evaluate(STEP, 0); await pg.wait_for_timeout(1900 + tf0); st = await f.evaluate(POS); s = await f.evaluate(STEP, 0); pl = await f.evaluate(PLAYING)
         ok(st['k'] == 'vd' and st['p'] == 0 and not early['card'] and not s['card'] and pl == [0] and 0 < s['vt'] < 2.2 and s['rows'] == 3,
            f'Next on the opening: step 1 starts with the step itself, no card first: 2.6 s later its video is playing and its instructions are there ({st}, video at {s["vt"]} s, rows {s["rows"]}, card {s["card"]})')
         ok(s['bigger'] and s['label'] and s['words'].startswith('Step 1 of 7') and s['fill'] == 0 and s['mid'] == 'Pause' and s['next'] == 'Next' and not s['wa'] and s['pillGone'], f'while it plays: the Bigger tab and the step line are there, Next does not fill, the middle button is Pause, nothing else sits on the video ({s["bigger"]}, "{s["words"]}", {s["fill"]}, {s["mid"]})')

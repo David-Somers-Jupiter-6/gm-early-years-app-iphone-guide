@@ -2,6 +2,15 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 6.95 (mock-up, from mock-up 6.94: How to sign in, step 1, instruction first then video; not on the trial) – 26 Dec 2026
+- David: "it's writing the text and then playing the video. People have only got one focus, so it needs to write the text then play the video, not both. So they read the text and go, oh, I can understand that bit, and then look at the video and go, oh, I see what's going on." He agreed to a mock-up on one step. Built by `scripts/make695.py`; writes `preview/mockup-6.95.html` only. The trial (6.92) and live (6.22) are not changed.
+- **How to sign in, step 1 only (Open your Activation Link).** Each instruction is typed, and its highlight drawn, while the video waits on its picture. After a short beat (0.8 s) the video plays that instruction's part and the words hold still. Then a breath (0.3 s), the instruction is ticked, and the next one is typed. Never both at once. Steps 2 to 7 play as they did, so the two ways can be compared one after the other.
+- The video is the same 16.0 s recording. Step 1 now takes 21.3 s: the three waits add 8.5 s, and 3.2 s of still picture at the end of the first two parts is left out (the picture where each part stops and where the next begins are the same, compared frame against frame).
+- The last instruction is ticked when the video has ended (it was 0.45 s before the end).
+- Back, Next, Pause, Watch again, Watch slowly and the troubleshooter's question work as before: Next goes to the next instruction, typed and waiting, and then its part of the video plays.
+- Nothing changes size or place: the letters and the videos of all six presentations are where they were in 6.94.
+- Check: `scripts/check_text_first_695.py URL BEFORE_URL` plays step 1 for real and reads the two clocks every 45 ms: 28 of 28 (it fails on 6.94). Checked in Chrome's engine only.
+
 ## 6.94 (mock-up, from mock-up 6.93: the highlight in the Professional look, not on the trial) – 26 Dec 2026
 - David: "when configured in settings professional mode, the highlight, instead of just a bland yellow highlight, can you make it a box, an amber lined box, and then the center of the box ... the opacity dial down so it looks really modern ... make it look really cool ... Just the highlight first, and then we'll discuss how we're going to do the rest." Built by `scripts/make694.py`; writes `preview/mockup-6.94.html` only. The trial (6.92) and live (6.22) are not changed.
 - **In the Professional look every highlighted word or phrase is an amber-lined box with a see-through amber centre and rounded corners**, in the six presentations that have typed words: the Welcome, Find your team, Before you sign in, How to sign in, Check your NHS login and Install the App. In How to sign in the box round a button's name now echoes the gold box round that button in the video.
