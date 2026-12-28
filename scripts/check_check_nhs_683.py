@@ -40,9 +40,9 @@ async def run(b, W, H):
 
     # ---------- 1. step 1: the tip for the box about cookies ----------
     await click('#nn', 5600)
-    t = await h.evaluate("(()=>{var ps=[...document.querySelectorAll('.ps')].filter(e=>getComputedStyle(e).visibility!=='hidden').pop(); var p=ps.querySelector('.tsk .tp:not(.tp-arr)'); if(!p) return null; var c=getComputedStyle(p), r=p.getBoundingClientRect(), v=ps.querySelector('.phn').getBoundingClientRect(); return {t:p.textContent.trim(), b:(p.querySelector('b')||{}).textContent, shown:c.visibility!=='hidden'&&parseFloat(c.opacity)>.9, fs:parseFloat(getComputedStyle(p).fontSize), right:Math.round(r.right), phone:Math.round(v.left), bottom:Math.round(r.bottom), bar:Math.round(document.querySelector('#tp').getBoundingClientRect().top)}})()")
+    t = await h.evaluate("(()=>{var ps=[...document.querySelectorAll('.ps')].filter(e=>getComputedStyle(e).visibility!=='hidden').pop(); var p=ps.querySelector('.tsk .tp:not(.tp-arr)'); if(!p) return null; var c=getComputedStyle(p), r=p.getBoundingClientRect(), v=ps.querySelector('.phn').getBoundingClientRect(); return {t:p.textContent.trim(), b:(p.querySelector('b')||{}).textContent, shown:c.visibility!=='hidden'&&parseFloat(c.opacity)>.9, fs:parseFloat(getComputedStyle(p).fontSize), right:Math.round(r.right), phone:Math.round(v.left), ph:getComputedStyle(ps.querySelector('.phn')).visibility!=='hidden', bottom:Math.round(r.bottom), bar:Math.round(document.querySelector('#tp').getBoundingClientRect().top)}})()")
     ok(T + 'step 1: under the instruction, the tip “See a box about cookies? Accept all cookies closes it.”', bool(t) and t['t'] == 'See a box about cookies? Accept all cookies closes it.' and t['b'] == 'Accept all cookies' and t['shown'], t)
-    ok(T + 'step 1: the tip is 16 px, clear of the phone and above the bar', bool(t) and t['fs'] >= 16 and t['right'] <= t['phone'] and t['bottom'] < t['bar'], t)
+    ok(T + 'step 1: the tip is 16 px, clear of the phone and above the bar', bool(t) and t['fs'] >= 16 and (not t['ph'] or t['right'] <= t['phone']) and t['bottom'] < t['bar'], t)   # from mock-up 6.96 the phone is not there yet on step 1's first screen
     vid = await h.evaluate(VID)
 
     # ---------- 2. step 1: It shows Your NHS account ----------
@@ -77,9 +77,12 @@ async def run(b, W, H):
     ok(T + 'steps 3 and 4 have no such choice', oth == [False, False], oth)
 
     # ---------- 4. Open NHS login tried, and coming back to the same step ----------
-    await h.evaluate("PRES.go(PRES.B.findIndex(x=>x.k==='ti'&&x.p===0),0,null,true)"); await pg.wait_for_timeout(1300); await ask(0)
+    await h.evaluate("PRES.go(PRES.B.findIndex(x=>x.k==='ti'&&x.p===0),0,null,true)"); await pg.wait_for_timeout(1300)
+    DOF = await h.evaluate("!!document.querySelector('a.dk7')")   # from mock-up 6.96 the button is on step 1's first screen, not in the box
+    if DOF: await pg.wait_for_timeout(5500)
+    else: await ask(0)
     asked = []; c.on('request', lambda rq: asked.append(rq.url))
-    async with c.expect_page() as pi: await h.locator('a.lk7').locator('visible=true').click()
+    async with c.expect_page() as pi: await h.locator('a.dk7' if DOF else 'a.lk7').locator('visible=true').click()
     tab = await pi.value; await pg.wait_for_timeout(1500); a = await h.evaluate(AT); pgn = await page()
     ok(T + 'Open NHS login opens a new tab for https://settings.login.nhs.uk/', len(c.pages) == 2 and any(u.startswith('https://settings.login.nhs.uk/') for u in asked), [len(c.pages), asked[-3:]])
     ok(T + 'the guide stays where it was behind it: step 1, the question still waiting', a['p'] == 0 and a['k'] == 'vd' and a['asking'] is True and pgn == ['step-a', 'cnl'], [a, pgn])

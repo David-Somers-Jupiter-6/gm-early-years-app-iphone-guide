@@ -63,6 +63,8 @@ async def run(b, W, H):
     ok(T + 'five or six steps, each a card-less change of words then its video; no separate question pages', NP in (5, 6) and o['kinds'] == 'ag ' + ' '.join(['ti vd'] * NP) + ' end', o['kinds'])
     # ---------- 2. one page: the phone stays where it is from step to step ----------
     await click('#nn', 4500); a = await h.evaluate(SEEN); hv = None
+    DOF = await h.evaluate("!!document.querySelector('a.dk7')")   # from mock-up 6.96 step 1 starts with its line and its button, and the phone comes with the question
+    if DOF: await ask(0); a = await h.evaluate(SEEN)
     hs = await fr('hsi')
     ok(T + f'step 1 is titled Open NHS login, Step 1 of {NP}', a['hh'] == 'Step 1: Open NHS login' and a['hs'] and a['hs'][0].lower() == f'step 1 of {NP}', [a['hh'], a['hs']])
     # ---------- 3. each step's box ----------
@@ -73,7 +75,7 @@ async def run(b, W, H):
         ok(T + f'step {p+1}: Yes and No are at least 44 px tall and side by side', len(s['yn']) == 2 and all(y['r'][3] - y['r'][1] >= 44 for y in s['yn']) and abs(s['yn'][0]['r'][1] - s['yn'][1]['r'][1]) < 1, s['yn'])
         ok(T + f'step {p+1}: the box is no taller than the phone and stands above the bar; no words spill', s['box'] and s['box'][3] <= s['phn'][3] + 1 and s['box'][3] < s['tp'][1] and not s['over'], [s['box'], s['phn'], s['tp'], s['over']])
         ok(T + f'step {p+1}: the phone is where it was on step 1 (one page)', all(abs(s['phn'][k] - phn0[k]) < 1 for k in range(4)), [phn0, s['phn']])
-        if p == 0:
+        if p == 0 and not DOF:
             k = s['lk']
             ok(T + 'step 1: the box has the button Open NHS login (opens the NHS login website in Safari), at least 44 px tall', bool(k) and k['t'] == 'Open NHS login' and k['href'] == 'https://settings.login.nhs.uk/' and k['target'] == '_blank' and k['r'][3] - k['r'][1] >= 44 and k['tab'] == 0, k)
             ok(T + 'step 1: Watch again is there', any(w['t'].startswith('Watch again') for w in s['watch']), s['watch'])
