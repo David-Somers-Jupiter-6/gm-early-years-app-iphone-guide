@@ -249,15 +249,17 @@ async def main():
         det = await f.evaluate("""()=>{const s=document.querySelector('.scr.on'),li=s.querySelector('.pt');const L=[...li.querySelectorAll('.ty i:not(.k0)')];const m=li.querySelector('mark');
           return {typed:L.some(x=>getComputedStyle(x).opacity==='0'),w:+getComputedStyle(m).fontWeight,bg:getComputedStyle(document.getElementById('bg')).display,calm:document.documentElement.hasAttribute('data-calm'),
            ex:!!document.querySelector('.exb'),sk:!!document.querySelector('.skb')}}""")
-        ok('Professional: the Welcome is as it was (Part 1 of 4, four bars, typed, highlighter, glow; no See examples, no Skip box)',
-           s['bar'] == 'Part 1 of 4' and s['bars'] == 4 and not s['calm'] and det == {'typed': True, 'w': 500, 'bg': 'block', 'calm': False, 'ex': False, 'sk': False}, [s['bar'], s['bars'], det])
+        SAMEP = await f.evaluate("!!(PRES.same&&PRES.same())")      # from 7.00 the Professional look carries Calm's words (three parts, See examples, Skip), still typed
+        NP_ = 3 if SAMEP else 4
+        ok('Professional: the Welcome is still typed, with the highlighter and the glow (Part 1 of %d, %d bars%s)' % (NP_, NP_, '; Calm\'s words: See examples and the Skip box' if SAMEP else '; no See examples, no Skip box'),
+           s['bar'] == 'Part 1 of %d' % NP_ and s['bars'] == NP_ and not s['calm'] and det == {'typed': True, 'w': 500, 'bg': 'block', 'calm': False, 'ex': SAMEP, 'sk': SAMEP}, [s['bar'], s['bars'], det])
         seen = []
         for _ in range(40):
             s = await f.evaluate(STATE)
             if not seen or seen[-1] != s['title']: seen.append(s['title'])
             if s['asking']: break
             await f.click('#nn'); await pg.wait_for_timeout(450)
-        ok('Professional: Welcome, Using this guide, A handy tip, How can we help?', seen == ['Welcome', 'Using this guide', 'A handy tip', 'How can we help?'], seen)
+        ok('Professional: Welcome, Using this guide, %sHow can we help?' % ('' if SAMEP else 'A handy tip, '), seen == (['Welcome', 'Using this guide', 'How can we help?'] if SAMEP else ['Welcome', 'Using this guide', 'A handy tip', 'How can we help?']), seen)
 
         # the look changed in Settings: the Welcome is made again, and every presentation gets or loses the marker
         await go(pg, 's5-hv', 1800); hv = await frame(pg, 'hvt')
@@ -274,7 +276,7 @@ async def main():
             await go(pg, 'settings', 900); await pg.click('#settings .set-o[data-look="pro"]'); await pg.wait_for_timeout(1500)
             m2 = await hv.evaluate("[document.documentElement.hasAttribute('data-calm'),getComputedStyle(document.getElementById('bg')).display]")
             await go(pg, 'intro', 1500); f = await frame(pg); s = await f.evaluate(STATE)
-            ok('change back to Professional: the four-part Welcome again, and the glow', (not s['calm']) and s['bar'] == 'Part 1 of 4' and s['bars'] == 4 and m2 == [False, 'block'], [s, m2])
+            ok('change back to Professional: its own Welcome again (typed, %d parts), and the glow' % NP_, (not s['calm']) and s['bar'] == 'Part 1 of %d' % NP_ and s['bars'] == NP_ and m2 == [False, 'block'], [s, m2])
         else:
             ok('change to Calm in Settings', False, 'no Calm look')
         ok('no script errors in Professional', not pg.errs, pg.errs); await ctx.close()

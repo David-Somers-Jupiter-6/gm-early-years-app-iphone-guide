@@ -45,7 +45,7 @@ async def main():
         async def go(pg, h, ms=2600): await pg.evaluate("h=>{location.hash='#'+h}", h); await pg.wait_for_timeout(ms)
         async def page(pg): return await pg.evaluate("(document.querySelector('section.screen.on')||{}).id")
         c, pg = await start()
-        await go(pg, 'intro'); w = await fr(pg, 'wel'); await w.evaluate("PRES.show(3)"); await pg.wait_for_timeout(700)
+        await go(pg, 'intro'); w = await fr(pg, 'wel'); await w.evaluate("PRES.show((PRES.titles?PRES.titles().indexOf('How can we help?'):3))"); await pg.wait_for_timeout(700)
         idea = await w.evaluate("(document.querySelector('.scr.on').className.match(/mnv-([abc])/)||[])[1]")
         ok(idea in ('a', 'c'), f'How can we help? is in one of the two designs (boxes or one list): {idea}')
         BOX = idea == 'a'; name = 'boxes' if BOX else 'one list'

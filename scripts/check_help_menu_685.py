@@ -36,14 +36,14 @@ async def main():
             await pg.evaluate("location.hash='#intro'"); await pg.wait_for_timeout(2400)
             el = await pg.query_selector('#wel-ov iframe'); return c, pg, (await el.content_frame() if el else None)
         async def page(pg): return await pg.evaluate("(document.querySelector('section.screen.on')||{}).id")
-        async def at_menu(pg, f): return await pg.evaluate("!!document.querySelector('#wel-ov.on')") and await f.evaluate("PRES.at()") == 3
+        async def at_menu(pg, f): return await pg.evaluate("!!document.querySelector('#wel-ov.on')") and await f.evaluate("PRES.asking()")
         c, pg, f = await start()
         # the way in: from the last point of A handy tip, Next reaches the question
-        await f.evaluate("PRES.show(2)"); await f.wait_for_timeout(600)
+        await f.evaluate("PRES.show((PRES.titles?PRES.titles().indexOf('How can we help?'):3)-1)"); await f.wait_for_timeout(600)      # 7.00: the part before the menu, whichever it is
         for _ in range(8):
-            if await f.evaluate("PRES.at()") == 3: break
+            if await f.evaluate("PRES.asking()"): break
             await f.click('#nn'); await f.wait_for_timeout(900)
-        ok(await f.evaluate("PRES.at()") == 3 and await page(pg) in ('intro', 'how'), 'after A handy tip, Next shows How can we help?')
+        ok(await f.evaluate("PRES.asking()") and await page(pg) in ('intro', 'how'), 'after the part before it, Next shows How can we help?')
         await f.wait_for_timeout(900); m = await f.evaluate(READ); cs = m['cards'] if m else []
         ok(m and m['n'] == 4 and m['old'] == 0, f"the screen is the new menu: four choices, none of the old cards ({m and (m['n'], m['old'])})")
         if not (m and m['n'] == 4):
@@ -80,7 +80,7 @@ async def main():
         # every size: it all fits above the bar; nothing is too small to tap; every name on one line; room to spare on every line
         bad = []
         for s in SIZES:
-            c, pg, f = await start(s); await f.evaluate("PRES.show(3)"); await f.wait_for_timeout(900); m = await f.evaluate(READ); cs = m['cards']; why = []
+            c, pg, f = await start(s); await f.evaluate("PRES.show((PRES.titles?PRES.titles().indexOf('How can we help?'):3))"); await f.wait_for_timeout(900); m = await f.evaluate(READ); cs = m['cards']; why = []
             if m['tp'] - m['inB'] < 8: why.append('room %d' % (m['tp'] - m['inB']))
             if min(x['h'] for x in cs) < 44: why.append('a choice under 44 px')
             if any(x['tl'] > 1 for x in cs): why.append('a name on two lines')
@@ -94,7 +94,7 @@ async def main():
             await c.close()
         ok(not bad, f'at 16 iPhone sizes and at 375x676: everything fits above the bar, each choice is at least 44 px high, every name is on one line, the three lines show, 4% to spare on every line of words ({bad[:3]})')
         # the other looks: Dark cinema still shows the four choices; Classic pages are unchanged (the Introduction page shows)
-        c, pg, f = await start(skin='dark'); await f.evaluate("PRES.show(3)"); await f.wait_for_timeout(900); m = await f.evaluate(READ)
+        c, pg, f = await start(skin='dark'); await f.evaluate("PRES.show((PRES.titles?PRES.titles().indexOf('How can we help?'):3))"); await f.wait_for_timeout(900); m = await f.evaluate(READ)
         ok(m['n'] == 4 and m['tp'] - m['inB'] >= 8 and not pg.errs, 'Dark cinema: the four choices show and fit'); await c.close()
         c, pg, f = await start(skin='classic')
         ok(not await pg.evaluate("!!document.querySelector('#wel-ov.on')"), 'Classic pages: unchanged, the Introduction page shows'); await c.close()

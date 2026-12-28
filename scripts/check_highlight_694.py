@@ -97,7 +97,7 @@ async def main():
                 n += sum(len(t['L']) for t in x['ty'] if t)
                 d = cmp_geo(x, y)
                 if d: bad.append(((w, h), ov, d[:2]))
-        ok('nothing changed size or place: %d letters and every video, in six presentations at %d iPhone sizes, are where they were' % (n, len(SIZES)), not bad, bad[:4])
+        ok('nothing changed size or place: %d letters and every video, in six presentations at %d iPhone sizes, are where they were' % (n, len(SIZES)), not bad, ['differs in: %s' % sorted(set(x[1] for x in bad)), bad[:4]])
 
         # ---------------------------------------------------------------- 2. the box itself (Professional), every highlight of every presentation
         ctx, pg = await new(b, 375, 676, 'pro'); await pg.goto(URL + '#cover'); await pg.wait_for_timeout(500); allm, odd = [], []

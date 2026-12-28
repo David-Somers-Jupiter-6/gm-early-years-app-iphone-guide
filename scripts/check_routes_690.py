@@ -53,7 +53,7 @@ class G:
         else: await s.tap('header .eyt-cnt, nav.bnav a.menu-btn', ms)
         return await s.cur()
     async def menu(s):   # cover > Start the guide > the Welcome's last part, How can we help?
-        await s.tap('nav.bnav a.nav-next', 3200); f = await s.fr('wel'); await f.evaluate("PRES.go(3)"); await s.w(2700)
+        await s.tap('nav.bnav a.nav-next', 3200); f = await s.fr('wel'); await f.evaluate("PRES.go((PRES.titles?PRES.titles().indexOf('How can we help?'):3))"); await s.w(2700)
     async def team(s):   # Find your team: through to a team's card
         for _ in range(8):
             c = await s.cur()

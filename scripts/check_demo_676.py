@@ -20,6 +20,12 @@ SHOWN = """function shown(e){ if(!e) return false; var r=e.getBoundingClientRect
   function rc(e){ var r=e.getBoundingClientRect(); return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]; }"""
 POS = "()=>{var s=PRES.state,x=PRES.B[s.b];return {k:x.k,p:x.p,t:+s.t.toFixed(2),play:!!s.play,rep:s.rep}}"
 PLAYING = "()=>[...document.querySelectorAll('video')].map((v,i)=>v.paused?-1:i).filter(i=>i>=0)"
+# 6.99: every step may type an instruction first while its video waits. "Going" = the step's video is playing, or the step is in
+# one of its waits with the video resting on the picture that wait starts from; and no other video is playing.
+GOING = """(p)=>{const vs=[...document.querySelectorAll('video')]; if(vs.some((v,i)=>i!==p&&!v.paused)) return false; if(!vs[p].paused) return true;
+ const sg=PRES.sg&&PRES.sg(p); if(!sg) return false; const t=PRES.state.t-PRES.VL, c=vs[p].currentTime;
+ for(let k=0;k<sg.length;k++){ const g=sg[k]; if(t>=g.h0-.35&&t<g.h1+.35) return Math.abs(c-g.c0)<.35||(k>0&&Math.abs(c-sg[k-1].c1)<.35)||(k===0&&c<g.c0+.35); }
+ return false}"""
 OPEN = "()=>{" + SHOWN + """ var pre=document.getElementById('pre'), c=pre.querySelector('.o7-card'), nn=document.getElementById('nn');
   return {sub:pre.querySelector('.hs span').textContent.trim(), pts:[...pre.querySelectorAll('.pr-p')].filter(li=>getComputedStyle(li).display!=='none').map(li=>li.querySelector('.pr-x .vh').textContent), marks:[...pre.querySelectorAll('.pr-p')].filter(li=>getComputedStyle(li).display!=='none').map(li=>li.querySelectorAll('.ty mark').length),
           card:shown(c)?c.textContent.trim():null, line:shown(document.querySelector('#pg .pg-t')), ring:document.documentElement.classList.contains('cue'),
@@ -97,7 +103,7 @@ async def main():
             if st['k'] == 'vd' and st['p'] == 0 and E0 + .25 < st['t'] < C0 - .1 and done is None: done = await f.evaluate(STEP, 0)
             if st['k'] == 'vd' and st['p'] == 0 and C0 + 2 < st['t'] < C0 + 4 and card is None: card = await f.evaluate(STEP, 0)
             if st['k'] == 'vd' and st['p'] == 1 and st['t'] > VL + 1.2: nxt = await f.evaluate(STEP, 1); break
-        pl = await f.evaluate(PLAYING); order = [k for i, k in enumerate(seen) if i == 0 or seen[i - 1] != k]
+        pl = await f.evaluate(PLAYING); go1 = await f.evaluate(GOING, 1); order = [k for i, k in enumerate(seen) if i == 0 or seen[i - 1] != k]
         ok(done and done['ticks'] == 3 and not done['card'] and done['rows'] == 3, f'when step 1\'s video ends its three instructions are ticked, and for a moment nothing else changes ({done and (done["ticks"], done["rows"], done["card"])})')
         ok(card and card['card'] and card['card']['label'] == 'Up next' and card['card']['title'] == TITLES[1] and card['card']['line'] == 'Starts in a moment' and 0 < card['card']['fill'] < 1 and card['rows'] == 0
            and card['head'].startswith('Step 1:') and card['words'].startswith('Step 1 of 7') and card['phone'] == r0 and card['box'][1] == r0[1] and card['done'] == 'Step 1 done',
@@ -109,7 +115,7 @@ async def main():
         clear = ('rgba(0, 0, 0, 0)', 'transparent')
         ok(card and card['one'][0] not in clear and card['one'][1] in clear and card['one'][2] in clear and inside(card['card']['r']), f'it is one box: the box has the background; Up next and the buttons have none of their own ({card and card["one"]})')
         ok(card and 0 < card['fill'] < 1 and card['bigger'] and not card['wa'] and card['pillGone'] and not card['cyc'], f'while the card shows, Next fills with the card\'s bar; nothing new is on the video or above Next (Next {card and card["fill"]})')
-        ok(order in (['vd0', 'ti1', 'vd1'], ['vd0', 'vd1']) and pl == [1] and nxt and not nxt['card'] and nxt['head'].startswith('Step 2:') and nxt['rows'] >= 1,
+        ok(order in (['vd0', 'ti1', 'vd1'], ['vd0', 'vd1']) and go1 and nxt and not nxt['card'] and nxt['head'].startswith('Step 2:') and nxt['rows'] >= 1,
            f'then step 2 starts by itself, with its own video and instructions and no card ({order}, playing {pl})')
         # ---- one page: the change from step 1 to step 2, held still
         vids = await f.evaluate("[...document.querySelectorAll('.ps video')].map(v=>v.getAttribute('src').replace(/^.*\\//,'').replace(/\\.mp4.*$/,''))")
@@ -150,32 +156,35 @@ async def main():
         await f.evaluate(f"PRES.go({v2},{C2}+2,null,true)"); await pg.wait_for_timeout(300)
         await f.click('#np'); await pg.wait_for_timeout(300); a = await f.evaluate(POS); await pg.wait_for_timeout(2200); b2 = await f.evaluate(POS); s = await f.evaluate(STEP, 2)
         ok(abs(a['t'] - b2['t']) < .05 and s['card'] and s['card']['title'] == TITLES[3] and s['card']['line'] == 'Tap Next to start step 4', f'Pause holds the card, and it says what to tap ({a["t"]} then {b2["t"]}, "{s["card"] and s["card"]["line"]}")')
-        await f.click('#nn'); await pg.wait_for_timeout(2300); st = await f.evaluate(POS); pl = await f.evaluate(PLAYING); s = await f.evaluate(STEP, 3)
-        ok(st['k'] == 'vd' and st['p'] == 3 and pl == [3] and s['vt'] < 2.2 and not s['card'] and s['head'].startswith('Step 4:'), f'Next on the card starts step 4 from the beginning of its video, with no card first ({st}, video at {s["vt"]} s)')
+        await f.click('#nn'); await pg.wait_for_timeout(2300); st = await f.evaluate(POS); pl = await f.evaluate(GOING, 3); s = await f.evaluate(STEP, 3)
+        ok(st['k'] == 'vd' and st['p'] == 3 and pl and s['vt'] < 2.2 and not s['card'] and s['head'].startswith('Step 4:'), f'Next on the card starts step 4 from the beginning of its video, with no card first ({st}, video at {s["vt"]} s)')
         # ---- Repeat step 3: once more, on the same page, then on
         await f.evaluate(f"PRES.go({v2},{C2}+2,null,true)"); await pg.wait_for_timeout(350); s = await f.evaluate(STEP, 2)
-        await f.click('.ps .rc7 >> visible=true'); await pg.wait_for_timeout(200); mid = await f.evaluate(ONE); m2 = await f.evaluate(STEP, 2); await pg.wait_for_timeout(1700); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(PLAYING)
-        ok(s['done'] == 'Step 3 done' and s['rc'] and s['rc']['t'] == 'Watch again / one more time' and st['k'] == 'vd' and st['p'] == 2 and st['rep'] == -1 and VL - .4 < st['t'] < VL + 2.2 and pl == [2] and z['vt'] < 2 and z['rate'] == 1 and not z['card'] and not z['cyc'] and z['head'].startswith('Step 3:'),
+        await f.click('.ps .rc7 >> visible=true'); await pg.wait_for_timeout(200); mid = await f.evaluate(ONE); m2 = await f.evaluate(STEP, 2); await pg.wait_for_timeout(1700); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(GOING, 2)
+        ok(s['done'] == 'Step 3 done' and s['rc'] and s['rc']['t'] == 'Watch again / one more time' and st['k'] == 'vd' and st['p'] == 2 and st['rep'] == -1 and VL - .4 < st['t'] < VL + 2.2 and pl and z['vt'] < 2 and z['rate'] == 1 and not z['card'] and not z['cyc'] and z['head'].startswith('Step 3:'),
            f'on step 3\'s box, Watch again plays step 3 again from the start at its usual speed, with no box and no banner ({s["rc"]}, {st}, video at {z["vt"]} s, speed {z["rate"]})')
         ok(mid['k'] == 'vd' and mid['p'] == 2 and mid['vis'] == [2] and mid['stage'] == ['none', '1'] and mid['phones'][0]['r'] == r0 and 0 < m2['cover'] <= 1 and mid['card'][0] < 1,
            f'it does not leave the page: the card goes and the video dissolves back to its first picture; the phone and the title stay ({mid["k"]}{mid["p"]}, drawn {mid["vis"]}, first picture {m2["cover"]}, card {mid["card"]})')
         await f.evaluate(f"PRES.go({v2},{E2}-.4,null,true)"); await pg.wait_for_timeout(int((.4 + TK + 2) * 1000)); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2)
         ok(st['k'] == 'vd' and st['p'] == 2 and st['rep'] == -1 and z['card'] and z['card']['title'] == TITLES[3] and z['gp'], f'after that one more look the card comes again, with the two choices ({st}, {z["card"] and z["card"]["title"]})')
         # ---- Repeat it slowly, again and again
-        await f.click('.ps .rs7 >> visible=true'); await pg.wait_for_timeout(2100); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(PLAYING)
-        ok(st['k'] == 'vd' and st['p'] == 2 and st['rep'] == 2 and pl == [2] and not z['card'] and z['cyc'] and z['words'] == 'Repeating slowlyTap Next to move on' and z['fill'] == 0 and z['head'].startswith('Step 3:'),
+        await f.click('.ps .rs7 >> visible=true'); await pg.wait_for_timeout(2100); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(GOING, 2)
+        ok(st['k'] == 'vd' and st['p'] == 2 and st['rep'] == 2 and pl and not z['card'] and z['cyc'] and z['words'] == 'Repeating slowlyTap Next to move on' and z['fill'] == 0 and z['head'].startswith('Step 3:'),
            f'Watch slowly plays step 3 again; a banner reads Repeating slowly, Tap Next to move on; Next does not fill ({st}, "{z["words"]}", banner {z["cyc"]}, {z["fill"]})')
-        a = z['vt']; await pg.wait_for_timeout(2000); z2 = await f.evaluate(STEP, 2); moved = z2['vt'] - a
+        for _ in range(120):      # 6.99: its first instruction is typed first (slowly too); measure once the video is moving
+            if await f.evaluate(PLAYING) == [2]: break
+            await pg.wait_for_timeout(100)
+        await pg.wait_for_timeout(300); a = (await f.evaluate(STEP, 2))['vt']; await pg.wait_for_timeout(2000); z2 = await f.evaluate(STEP, 2); moved = z2['vt'] - a
         ok(z2['rate'] == SLOW and SLOW * 2 - .35 < moved < SLOW * 2 + .35, f'it plays slowly: at {z2["rate"]} of its speed, the video moved {moved:.2f} s in 2 s')
         await f.evaluate(f"PRES.go({v2},{E2}-.3,null,true)"); await pg.wait_for_timeout(int((.3 / SLOW + 2.2) * 1000)); rest = await f.evaluate(STEP, 2); rs = await f.evaluate(POS)
-        await pg.wait_for_timeout(int((LOOP - 2.2 + 2.2) * 1000)); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(PLAYING)
+        await pg.wait_for_timeout(int((LOOP - 2.2 + 2.2) * 1000)); st = await f.evaluate(POS); z = await f.evaluate(STEP, 2); pl = await f.evaluate(GOING, 2)
         ok(rs['rep'] == 2 and rs['t'] > E2 + 1.5 and not rest['card'] and rest['ticks'] == 3 and rest['cyc'], f'when its video ends there is no card: the ticked instructions rest for {LOOP} s under the banner ({rs}, card {rest["card"]}, ticks {rest["ticks"]})')
-        ok(st['k'] == 'vd' and st['p'] == 2 and st['rep'] == 2 and st['t'] < VL + 2.8 and pl == [2] and z['vt'] < 2.5 and z['cyc'], f'then the step starts again by itself and does not move on ({st}, video at {z["vt"]} s)')
+        ok(st['k'] == 'vd' and st['p'] == 2 and st['rep'] == 2 and st['t'] < VL + 2.8 and pl and z['vt'] < 2.5 and z['cyc'], f'then the step starts again by itself and does not move on ({st}, video at {z["vt"]} s)')
         await f.evaluate(f"PRES.go({v2},{E2}+{LOOP}-.22,null,false)"); await pg.wait_for_timeout(300); z = await f.evaluate(STEP, 2)
         ok(0 < z['cover'] < 1 and max(z['rowsOp']) < 1, f'starting again is a dissolve, not a jump: the video\'s first picture is fading in over its last, and the instructions are lifting away (picture {z["cover"]}, instructions {z["rowsOp"]})')
         # Next during the rest between rounds
-        await f.evaluate(f"PRES.go({v2},{E2}+2.2,null,true)"); await pg.wait_for_timeout(300); await f.click('#nn'); await pg.wait_for_timeout(120); lv = await f.evaluate(ONE); await pg.wait_for_timeout(2200); st = await f.evaluate(POS); z = await f.evaluate(STEP, 3); pl = await f.evaluate(PLAYING)
-        ok(st['p'] == 3 and st['k'] == 'vd' and st['rep'] == -1 and not z['cyc'] and z['words'].startswith('Step 4 of 7') and not z['card'] and pl == [3] and z['rate'] == 1 and lv['k'] == 'ti' and len(lv['card']) == 2 and max(lv['card']) == 0,
+        await f.evaluate(f"PRES.go({v2},{E2}+2.2,null,true)"); await pg.wait_for_timeout(300); await f.click('#nn'); await pg.wait_for_timeout(120); lv = await f.evaluate(ONE); await pg.wait_for_timeout(2200); st = await f.evaluate(POS); z = await f.evaluate(STEP, 3); pl = await f.evaluate(GOING, 3)
+        ok(st['p'] == 3 and st['k'] == 'vd' and st['rep'] == -1 and not z['cyc'] and z['words'].startswith('Step 4 of 7') and not z['card'] and pl and z['rate'] == 1 and lv['k'] == 'ti' and len(lv['card']) == 2 and max(lv['card']) == 0,
            f'Next while repeating moves on to step 4, at its usual speed; the banner goes and no card flashes up on the way ({st}, "{z["words"]}", speed {z["rate"]}, card on the way {lv["card"]})')
         await f.evaluate(f"PRES.go({v2},{VL}+2,null,true)"); await pg.wait_for_timeout(700); z3 = await f.evaluate(STEP, 2)
         ok(z3['rate'] == 1, f'step 3 plays at its usual speed when it is next played (speed {z3["rate"]})')
@@ -207,8 +216,8 @@ async def main():
         f = await (await pg.query_selector('#hsi-ov iframe')).content_frame(); await pg.wait_for_timeout(2500)
         r = await f.evaluate("()=>({head:document.querySelector('#ag .ag-h').textContent.trim(), ticks:[...document.querySelectorAll('#ag .ag-i .dn')].filter(e=>parseFloat(e.style.opacity||0)>.9).length, cont:getComputedStyle(document.querySelector('.go.cont')).visibility})")
         if r['cont'] == 'visible': await f.click('#ag .go.cont'); await pg.wait_for_timeout(2600)
-        st = await f.evaluate(POS); s = await f.evaluate(STEP, 2); pl = await f.evaluate(PLAYING)
-        ok(r['head'].lower() == 'account sign in' and r['ticks'] == 2 and st['p'] == 2 and st['k'] == 'vd' and st['t'] < 4 and not s['card'] and pl == [2] and s['vt'] < 2.5, f'after closing and reopening: steps 1 and 2 are ticked and Carry on starts step 3 from its beginning ({r}, {st}, video at {s["vt"]} s)')
+        st = await f.evaluate(POS); s = await f.evaluate(STEP, 2); pl = await f.evaluate(GOING, 2)
+        ok(r['head'].lower() == 'account sign in' and r['ticks'] == 2 and st['p'] == 2 and st['k'] == 'vd' and st['t'] < 4 and not s['card'] and pl and s['vt'] < 2.5, f'after closing and reopening: steps 1 and 2 are ticked and Carry on starts step 3 from its beginning ({r}, {st}, video at {s["vt"]} s)')
         ok(not errs, f'no script errors after reopening ({errs})'); await c.close()
         # ---- it fits; the video has not changed size
         for nm, w, h in SIZES:
