@@ -16,6 +16,7 @@ def doc(html, i):
 def clean(s):
     s = s.replace("\\'", "'").replace('\\n', ' ')
     s = re.sub(r'\{[a-z]+\}', '', s)                       # {pause} {back} signs in the Welcome
+    s = re.sub(r'\[\[([^\]]+)\]\]\s*', lambda m: m.group(1) + (' ' if m.group(1)[-1] in '.?!:' else '. '), s)   # 7.02: [[the fact]] the rest
     s = s.replace('[', '').replace(']', '')                # [highlighted words]
     return re.sub(r'\s+', ' ', s).strip()
 def sentence(s):
@@ -93,6 +94,8 @@ def entries(html):
     W = words_json(doc(html, 'wel-doc')); intro, how = [], []
     for part in W['parts']:
         o = []; walk(part, o); (how if part['title'] == 'Using this guide' else intro).extend(o)
+    L = W.get('lead')                                      # 7.02: the Professional look's own words for the Welcome and A handy tip
+    if L: intro.extend(sentence(x[1]) for x in L['pts'] + [L['line']] + L['tip'])
     E.append(dict(id='intro', title='Welcome', sec='Start here', text=' '.join(uniq(intro))))
     E.append(dict(id='how', title='Using this guide', sec='Start here', text=' '.join(uniq(how))))
     tw = team_words(html)

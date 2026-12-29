@@ -14,6 +14,10 @@ if QUICK: SIZES = [(375, 548), (375, 676), (390, 664), (414, 715), (440, 896)]
 LINE3 = 'If you can, read this guide on another screen and sign in on your iPhone.'
 TIP = ['If you can, read this guide on another screen.', 'For example, a family member’s phone, a computer or a printed copy.',
        'Then sign in on your own iPhone, one step at a time.', 'Only have your iPhone? That’s fine. Read each step, then do it.']
+# from 7.02 the Professional Welcome's points start with their fact (PRES.lead()): the same three lines and the same tip, in new words
+LINE3_702 = 'Use another screen if you can. Read this guide there, and sign in on your iPhone.'
+TIP_702 = ['Use another screen. If you can, read this guide there.', 'Any screen will do. A family member’s phone, a computer or a printed copy.',
+           'Sign in on your own iPhone. Follow one step at a time.', 'Only have your iPhone? That’s fine. Read each step, then do it.']
 RES = []
 
 
@@ -91,7 +95,8 @@ async def main():
         await f.evaluate('PRES.go(0)')
         s = await until(pg, f, lambda s: s['at'] == 0 and s['rows'] and 5 < s['rows'][0][0] < s['rows'][0][1])
         ok('Professional: the Welcome has three parts, not four (Part 1 of 3, three bars)', bool(s) and s['bars'] == 3 and s['bar'] == 'Part 1 of 3Welcome', s and [s['bars'], s['bar']])
-        ok('it has three lines, and the third is Calm\'s line about another screen', bool(s) and len(s['lines']) == 3 and s['lines'][2] == LINE3, s and s['lines'])
+        LEAD = await f.evaluate("!!(PRES.lead&&PRES.lead())")
+        ok('it has three lines, and the third is %s line about another screen' % ('the fact-first' if LEAD else 'Calm\'s'), bool(s) and len(s['lines']) == 3 and s['lines'][2] == (LINE3_702 if LEAD else LINE3), s and s['lines'])
         if not (s and s['bars'] == 3 and len(s['lines']) == 3):
             print('\nstopping: this page is not the 7.00 design'); await b.close()
             print('\n%d of %d passed' % (len([r for r in RES if r[1]]), len(RES))); sys.exit(1)
@@ -116,7 +121,7 @@ async def main():
         await f.click('.scr.on .exb')
         s = await until(pg, f, lambda s: s['side'] and s['at'] != 'title' and s['rows'] and 4 < s['rows'][0][0] < s['rows'][0][1], 8000)
         ok('See examples opens A handy tip, and it is typed like every Professional screen, with Pause', bool(s) and s['title'] == 'A handy tip' and s['pause'] and s['watch'] and s['rows'][1][0] == 0, s and [s['title'], s['rows'], s['pause']])
-        ok('it has the tip\'s four lines and still counts as Part 1 of 3', bool(s) and s['lines'] == TIP and s['bar'] == 'Part 1 of 3A handy tip' and s['bars'] == 3, s and [s['lines'], s['bar']])
+        ok('it has the tip\'s four lines and still counts as Part 1 of 3', bool(s) and s['lines'] == (TIP_702 if LEAD else TIP) and s['bar'] == 'Part 1 of 3A handy tip' and s['bars'] == 3, s and [s['lines'], s['bar']])
         await f.click('#nn'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)
         ok('Next on it: its first line whole (it stays on the tip)', s['side'] and s['rows'][0][0] == s['rows'][0][1] and s['title'] == 'A handy tip', [s['side'], s['rows']])
         await f.click('#nn'); await pg.wait_for_timeout(350); await f.click('#nb'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)

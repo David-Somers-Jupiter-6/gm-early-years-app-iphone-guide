@@ -77,7 +77,7 @@ async def run(b, W, H):
     fs = await h.evaluate("parseFloat(getComputedStyle([...document.querySelectorAll('#pre .hh')].pop()).fontSize)")
     ok(T + 'the title is the same size as How to sign in’s', abs(fs - s1['fs']) < .15, [fs, s1['fs']])
     pts = await h.evaluate("[...document.querySelectorAll('#pre .pr-p')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.querySelector('.vh').textContent)")
-    ok(T + 'its opening says it asks after each step (three points)', len(pts) == 3 and pts[1] == 'After each step, we ask if it worked. Tap Yes or No.', pts)
+    ok(T + 'its opening says it asks after each step (three points)', len(pts) == 3 and pts[1] in ('After each step, we ask if it worked. Tap Yes or No.', 'We ask if each step worked. Tap Yes or No.'), pts)   # the second: 7.02, the fact first
     await pg.wait_for_timeout(1500); await h.click('#nn'); await pg.wait_for_timeout(500)
     await ask(h, 0)
     a = await h.evaluate("[PRES.asking(), PRES.state.b, PRES.state.t]"); m = await h.evaluate(SEEN)

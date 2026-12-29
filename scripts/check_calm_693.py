@@ -251,8 +251,9 @@ async def main():
            ex:!!document.querySelector('.exb'),sk:!!document.querySelector('.skb')}}""")
         SAMEP = await f.evaluate("!!(PRES.same&&PRES.same())")      # from 7.00 the Professional look carries Calm's words (three parts, See examples, Skip), still typed
         NP_ = 3 if SAMEP else 4
-        ok('Professional: the Welcome is still typed, with the highlighter and the glow (Part 1 of %d, %d bars%s)' % (NP_, NP_, '; Calm\'s words: See examples and the Skip box' if SAMEP else '; no See examples, no Skip box'),
-           s['bar'] == 'Part 1 of %d' % NP_ and s['bars'] == NP_ and not s['calm'] and det == {'typed': True, 'w': 500, 'bg': 'block', 'calm': False, 'ex': SAMEP, 'sk': SAMEP}, [s['bar'], s['bars'], det])
+        LEADP = await f.evaluate("!!(PRES.lead&&PRES.lead())")      # from 7.02 its key words are bold (700), with no highlighter, and each point starts with its fact
+        ok('Professional: the Welcome is still typed, with %s and the glow (Part 1 of %d, %d bars%s)' % ('bold key words' if LEADP else 'the highlighter', NP_, NP_, '; Calm\'s words: See examples and the Skip box' if SAMEP else '; no See examples, no Skip box'),
+           s['bar'] == 'Part 1 of %d' % NP_ and s['bars'] == NP_ and not s['calm'] and det == {'typed': True, 'w': 700 if LEADP else 500, 'bg': 'block', 'calm': False, 'ex': SAMEP, 'sk': SAMEP}, [s['bar'], s['bars'], det])
         seen = []
         for _ in range(40):
             s = await f.evaluate(STATE)

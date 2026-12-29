@@ -85,7 +85,9 @@ async def main():
         ok('q' not in kinds and 'hv' not in kinds and kinds.count('vd') == 7 and kinds.count('ti') == 7 and kinds[-1] == 'end', f'the running order is seven steps and the last screen: no question, no separate "Step done" screen ({len(kinds)} blocks)')
         # ---- the opening
         w0 = await f.evaluate("PRES.B[0].w"); await f.evaluate(f"PRES.go(0,{w0}+1,null,true)"); await pg.wait_for_timeout(700); o = await f.evaluate(OPEN)
-        ok(o['sub'].lower() == '3 things to know' and len(o['pts']) == 3 and o['marks'] == [1, 1, 1], f'the opening has three points with one highlight each ({o["sub"]}, {o["marks"]})')
+        leads = await f.evaluate("document.querySelectorAll('#pre .pr-p mark.ld').length")       # from 7.02 each point starts with its fact (mark.ld), and other key words are bold
+        ok(o['sub'].lower() == '3 things to know' and len(o['pts']) == 3 and (leads >= 3 if leads else o['marks'] == [1, 1, 1]),
+           (f'the opening has three points, each starting with its fact ({o["sub"]}, {leads} facts)' if leads else f'the opening has three points with one highlight each ({o["sub"]}, {o["marks"]})'))
         ok(o['card'] == 'When you’re ready, tap Next to start.' and not o['line'] and o['ring'], f'one card under the points says When you’re ready, tap Next to start; no line above the buttons; Next has its ring ({o["card"]}, line {o["line"]}, ring {o["ring"]})')
         # ---- step 1 starts with the step itself: no card first
         tf0 = int(1000 * await f.evaluate("PRES.sg&&PRES.sg(0)?PRES.sg(0)[0].h1:0"))      # 6.95: a step may type its first instruction before its video starts
