@@ -122,20 +122,26 @@ async def main():
         s = await until(pg, f, lambda s: s['side'] and s['at'] != 'title' and s['rows'] and 4 < s['rows'][0][0] < s['rows'][0][1], 8000)
         ok('See examples opens A handy tip, and it is typed like every Professional screen, with Pause', bool(s) and s['title'] == 'A handy tip' and s['pause'] and s['watch'] and s['rows'][1][0] == 0, s and [s['title'], s['rows'], s['pause']])
         ok('it has the tip\'s four lines and still counts as Part 1 of 3', bool(s) and s['lines'] == (TIP_702 if LEAD else TIP) and s['bar'] == 'Part 1 of 3A handy tip' and s['bars'] == 3, s and [s['lines'], s['bar']])
-        await f.click('#nn'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)
-        ok('Next on it: its first line whole (it stays on the tip)', s['side'] and s['rows'][0][0] == s['rows'][0][1] and s['title'] == 'A handy tip', [s['side'], s['rows']])
-        await f.click('#nn'); await pg.wait_for_timeout(350); await f.click('#nb'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)
-        ok('Next, then Back: the line before (still on the tip)', s['side'] and s['title'] == 'A handy tip', [s['side'], s['title'], s['rows']])
+        SD = await f.evaluate("document.documentElement.classList.contains('sd7')")     # from 7.04 the tip is a side step: Back only (scripts/check_tip_back_only_704.py tests it in full)
+        if SD:
+            nv = await f.evaluate("getComputedStyle(document.getElementById('nn')).visibility")
+            ok('from 7.04: the tip has no Next (a side step: Back only)', nv == 'hidden' and s['side'], nv)
+        else:
+            await f.click('#nn'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)
+            ok('Next on it: its first line whole (it stays on the tip)', s['side'] and s['rows'][0][0] == s['rows'][0][1] and s['title'] == 'A handy tip', [s['side'], s['rows']])
+            await f.click('#nn'); await pg.wait_for_timeout(350); await f.click('#nb'); await pg.wait_for_timeout(350); s = await f.evaluate(ST)
+            ok('Next, then Back: the line before (still on the tip)', s['side'] and s['title'] == 'A handy tip', [s['side'], s['title'], s['rows']])
         await f.evaluate('PRES.go(0)'); await until(pg, f, lambda s: s['at'] == 0 and s['exb'] and s['exb']['vis'] == 'visible' and s['exb']['op'] > .97, 25000)
         await f.click('.scr.on .exb'); await until(pg, f, lambda s: s['side'] and s['at'] != 'title' and s['rows'] and 2 < s['rows'][0][0], 8000)
         await f.click('#nb'); s = await until(pg, f, lambda s: s['at'] == 0 and not s['side'] and s['rows'] and all(a == n for a, n in s['rows']), 6000)
         ok('Back at the tip\'s first line: the Welcome again, whole, with See examples', bool(s) and len(s['rows']) == 3 and s['exb'] and s['exb']['vis'] == 'visible', s and [s['at'], s['rows'], s['exb']])
         await f.click('.scr.on .exb'); seen = []
-        for _ in range(700):
+        for _ in range(700 if not SD else 420):
             s = await f.evaluate(ST); seen.append(s['at'])
             if s['at'] == 1: break
             await pg.wait_for_timeout(60)
-        ok('left alone, the tip is written to its end and then goes on to Using this guide by itself', seen[-1] == 1 and 3 in seen, seen[-3:])
+        if SD: ok('from 7.04: left alone, the tip is written to its end and then waits there', s['side'] and all(a == n for a, n in s['rows']) and 1 not in seen, [seen[-3:], s['rows']])
+        else: ok('left alone, the tip is written to its end and then goes on to Using this guide by itself', seen[-1] == 1 and 3 in seen, seen[-3:])
 
         # ---- Skip the introduction
         await f.evaluate('PRES.go(0)'); await until(pg, f, lambda s: s['at'] == 0 and s['skb'], 8000); await pg.wait_for_timeout(400)

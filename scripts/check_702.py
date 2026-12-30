@@ -84,6 +84,18 @@ async def wel_end(pg, f, part=0):
     await pg.wait_for_timeout(450); return await f.evaluate(WELJS)
 
 
+async def tip_end(pg, f):
+    # to the end of A handy tip. From 7.04 the tip has no Next (Back only), so it is left to write itself to its end.
+    if await f.evaluate("document.documentElement.classList.contains('sd7')"):
+        for _ in range(450):
+            if await f.evaluate('PRES.point()') == 'end': return
+            await pg.wait_for_timeout(100)
+        return
+    for _ in range(10):
+        if await f.evaluate('PRES.point()') == 'end': return
+        await f.click('#nn'); await pg.wait_for_timeout(260)
+
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); errs = []
@@ -170,9 +182,7 @@ async def main():
             if await f.evaluate('PRES.side()') and await f.evaluate('PRES.at()') != 'title': break
             await pg.wait_for_timeout(100)
         await pg.wait_for_timeout(600)
-        for _ in range(10):
-            if await f.evaluate('PRES.point()') == 'end': break
-            await f.click('#nn'); await pg.wait_for_timeout(260)
+        await tip_end(pg, f)
         await pg.wait_for_timeout(400); t = await f.evaluate(WELJS)
         ok('A handy tip, from See examples: its four points start with their facts', t['side'] and [x['lead'] for x in t['pts']] == TIP and t['room'] >= 0, ([x['lead'] for x in t['pts']], t['room']))
         u = await wel_end(pg, f, 1)
@@ -189,9 +199,7 @@ async def main():
                 if await f.evaluate('PRES.side()') and await f.evaluate('PRES.at()') != 'title': break
                 await pg.wait_for_timeout(100)
             await pg.wait_for_timeout(500)
-            for _ in range(10):
-                if await f.evaluate('PRES.point()') == 'end': break
-                await f.click('#nn'); await pg.wait_for_timeout(240)
+            await tip_end(pg, f)
             await pg.wait_for_timeout(300); t = await f.evaluate(WELJS)
             if not t['side'] or t['room'] < 0: why.append('the tip is %.1f px too tall' % -t['room'])
             if any(x['restFs'] != 17 or x['leadFs'] < 17 for x in t['pts']): why.append('tip text size')

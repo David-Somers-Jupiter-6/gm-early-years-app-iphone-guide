@@ -2,6 +2,48 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 7.06 (trial = mock-up 7.05 as it is: Back and Next in Before you sign in, and A handy tip with Back only; not a milestone) – 30 Dec 2026
+
+David, 30 Dec: "Add the updates to the trial."
+
+- **Before you sign in** follows the rules for Back and Next inside a section (7.05 below): after Back the guide waits; Back goes to the last thing you saw; an example always plays from its start; Back from a reply goes to its question; Next reads Skip on a question with no answer.
+- **A handy tip**, opened from See examples, has Back only (7.04 below).
+- Nothing else changes. Against the 7.03 trial, only Before you sign in and the Welcome differ; the other eight presentations and the guide's own pages are the same but for the version number and the history row (checked).
+- The two mock-up rows of the revision history (7.04, 7.05) are one 7.06 row. Search words made again (the same words).
+
+Built by `scripts/make706.py` from `preview/mockup-7.05.html`. Writes `preview/index.html` and `releases/GM_Early_Years_App_iPhone_v7.06.html`. Live stays 6.22.
+
+Checks on the 7.06 trial file (Chrome's engine): `check_back_next_rules.py` 32 of 32; `check_routes_690.py` in full 23 of 23; `check_back_next.py` 20 of 20; `check_choose_again_703.py` 20 of 20; `check_tip_back_only_704.py` 33 of 33; `check_700.py` 40 of 40; `check_calm_693.py` 51 of 51; `check_welcome_smooth.py` 43 of 43; `check_welcome_tour.py` 136 of 136; `check_help_menu_685.py` 31 of 31; `check_702.py quick` 29 of 29; `check_troubleshooter_678.py` 144 of 144; `check_iphone_sizes.py` 1,632 screens, 0 problems, every value the same as mock-up 7.05; `check_javascript.py` 38 pass; `validate_site.py` 25 of 25; `webkit_shots.py --browser chromium` (the rehearsal of the WebKit pictures) 57 pages at five iPhone sizes, no problems. The checks of How to sign in, Check your NHS login and Install the App were not run again: those presentations are the 7.03 trial's, byte for byte but for the version number.
+
+**Back and Next still to fix (measured 29 and 30 Dec, see `claude/PLAN_back_next_and_text_sizes.md` in the Project):** How to sign in and Check your NHS login (Back from a step's first instruction goes to the start of the step before; after Back the end-of-step box moves on again); Install the App (older design, to be rebuilt from How to sign in); the Welcome, A handy tip and Find your team (after Back the next line types again, or the screen moves on); **GM Early Years App Support's menu: Next goes to Accessibility** (found 30 Dec, by both ways in; a menu should have Back only). Text sizes: measured, a scale proposed, nothing changed yet.
+
+## 7.05 (mock-up, from mock-up 7.04: Back and Next in Before you sign in, to the new rules; not on the trial) – 30 Dec 2026
+
+David, 29 Dec: "Back and next buttons need to be fixed ... this is not an individual issue ... create a plan first." The plan (`claude/PLAN_back_next_and_text_sizes.md` in the Project) measured every section by tapping the real buttons and set out five rules. 30 Dec: "Create a mock-up, show me." This is stage 2 of the plan: Before you sign in, the pattern for the other sections.
+
+- **After Back the guide waits.** What you went back to is shown finished and stays until you tap Next: no countdown on Next, no Pause, no typing cursor. (Before: in 26 of 30 places the guide moved on again by itself after 2 to 6 seconds.)
+- **Back goes to the last thing you saw.** From the first screen of a part it goes to the last question of the part before, as you left it (your answer and its reply). (Before: the start of the part before, which played again.)
+- **An example always plays from its start.** Next from the points starts it from the beginning, so the half where the details differ is no longer jumped over. Back from the question after it plays it once more, both halves, then it waits where it finishes.
+- **Back from a reply goes to its question,** ready to answer again. (Before: it went past the question.)
+- **Next reads Skip on a question with no answer** (How to sign in's style). It reads Next again once you answer.
+- Going forward by waiting is as it was: every block lasts what it did; a right answer still moves on after 3.5 seconds.
+
+Only `#bys-doc` changes. The other nine presentations and the guide's own pages are 7.04's but for the version number (checked).
+
+New: `scripts/check_back_next_rules.py URL [BEFORE_URL]` (the rules by real taps; 32 of 32 on 7.05; 8 of 30 on 7.04, where it must fail). `scripts/audit/` (the programs that measured every section for the plan) and `scripts/map/` (the map of the trial, parked).
+
+Checks on 7.05 (Chrome's engine): `check_back_next_rules.py` 32 of 32; `check_routes_690.py` in full 23 of 23; `check_back_next.py` 20 of 20; `check_choose_again_703.py` 20 of 20; `check_tip_back_only_704.py` 33 of 33; `check_702.py quick` 29 of 29; `check_iphone_sizes.py` 1,632 screens, 0 problems, every value the same as 7.04; `check_javascript.py` 38 pass; the scripts inside the presentations pass `node --check`; `validate_site.py` 25 of 25. Every question, reply and points screen of Before you sign in compared with 7.04 at four iPhone sizes (375 by 676, 375 by 548, 414 by 715, 440 by 763): 2,156 positions and sizes, none moved; every button at least 44. Not seen in Safari's engine.
+
+Not published. Built and shown to David in the chat on 30 Dec 2026 with the pre-publish report, two pictures and a film of Back before and after; waiting for his answer. Mock-up 7.04 is also still waiting.
+
+## 7.04 (mock-up, from the 7.03 trial: A handy tip has Back only; not on the trial) – 29 Dec 2026
+- David (29 Dec): "if I go from the welcome page to see examples, that should only be allowed to go back. It shouldn't go forward, because it's going back to the previous page. It isn't consecutive." Built by `scripts/make704.py` from the 7.03 trial; only the Welcome (`#wel-doc`) changes, in the Professional look.
+- **A handy tip is a side step from the Welcome, so the only way out is back**: there is no Next on it (its place is kept, empty; not greyed out), from the tip's title onwards; Back always returns to the Welcome (it used to step back through the tip's lines first); when the tip has been typed it waits (it used to carry on to Using this guide), and Pause goes, as on every waiting screen. A tap on the page still shows the whole tip at once.
+- Calm is not changed (its tip is shown whole and has Next).
+- **Asked, and left as it is**: on Using this guide, should the small pictures of the buttons in the lines be ringed as well as the real buttons? Advice given and accepted: no. One ring, on the real button: a second ring gives the eye two places to go, and a ringed picture looks as if it can be tapped.
+- Checks, in Chromium: `scripts/check_tip_back_only_704.py URL` 33 of 33 on 7.04, at four iPhone sizes and in Calm (21 of 33 on the 7.03 trial, where it must fail). Also on 7.04: `check_700.py` 40 of 40 and `check_702.py quick` (against 7.00) 29 of 29, both changed for the tip with no Next (they test that there is none, and leave the tip to write itself to its end); `check_calm_693.py` 51 of 51; `check_welcome_smooth.py` 43 of 43; `check_welcome_tour.py` 136 of 136; `check_help_menu_685.py` 31 of 31; `check_choose_again_703.py` 20 of 20; `check_back_next.py` 20 of 20; `check_routes_690.py quick` 23 of 23; `check_iphone_sizes.py` 1,632 screens, 0 problems, every value the same as 7.03; `check_javascript.py` 38 pass; the 64 scripts inside the presentations pass `node --check`; `validate_site.py` 25 of 25. Not seen in Safari's engine (it cannot be installed in a cloud session).
+- **Not published. Built and shown to David in the chat on 29 Dec 2026 with the pre-publish report; waiting for his answer.**
+
 ## 7.03 (trial = mock-up 7.02 with one fix: a choice you have come back from can be chosen again; not a milestone) – 29 Dec 2026
 - David (29 Dec): "Make 702 the trial. I've also found a problem ... if you get to how can we help, if you select your Health Visiting team, and then before anything happens you go back ... If you then decide to select your Health Visiting team, then it freezes, you don't get the option. But you can select how to sign in. If you go back on that, and it does the same with how to sign in. So troubleshooting ... all three of them ... you can fix that when you add it to the trial. That'll be 7.03." Built by `scripts/make703.py` from mock-up 7.02. Live stays 6.22.
 - **The fault, reproduced**: on How can we help?, choose a box, go Back, choose the same box again: nothing happens, and the box stays lit. Another box still works; come back from that and it is dead too. It happens when the guide is opened as a file (as David opened mock-up 7.02 from the chat), not on the website in Safari.
