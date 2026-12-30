@@ -68,7 +68,7 @@ COVER
 | Welcome, parts 1 to 3 | the part before; part 1: the cover | the next part | the same part |
 | How can we help? | A handy tip | Next = the first choice (Your Health Visiting team) | How can we help? |
 | Your Health Visiting team | where you chose it | Done: where you chose it. Next with nothing chosen: stays, the choices ask to be tapped | the screen you left (the card, say) |
-| How to sign in (run-through) | where you chose it | Finish: the nearest menu you came through (How can we help?, Contents, Search, Getting set up ...); none: the cover | the step you left |
+| How to sign in (run-through) | where you chose it | Finish: the nearest menu you came through (How can we help?, Contents, Search, Getting set up ...); none: the cover. Still can't sign in? Get help: the Sign-in troubleshooter (from 7.07; it was Troubleshooting) | the step you left |
 | Troubleshooting | where you chose it | (a menu: Back only) | Troubleshooting |
 | Sign-in troubleshooter | Troubleshooting | Next = the part marked Start here / Up next; both done: Finish = Troubleshooting | the troubleshooter |
 | Before you sign in | the troubleshooter | its end: the troubleshooter, with its tick | the part you left |
@@ -79,7 +79,7 @@ COVER
 | Check your NHS login, How to install the App | their list | end: their list (Install: Sign in ► How to sign in) | the step you left |
 | Support Contacts | where you chose it | Next = the first choice | Support Contacts |
 | NHS login Support | where you chose it | Done: where you chose it | NHS login Support |
-| GM Early Years App Support | where you chose it | Done (on an answer): where you chose it | the answer you left |
+| GM Early Years App Support | where you chose it | Its menus: Back only (from 7.07; Next used to open Accessibility). Done (on an answer): where you chose it | the answer you left |
 | Contents | where you were | (Back only) | |
 | Search | where you were | a result's Back: Search | Search |
 

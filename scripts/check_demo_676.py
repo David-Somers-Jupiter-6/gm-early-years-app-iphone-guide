@@ -146,7 +146,7 @@ async def main():
            f'running from step 3 into step 4: the phone is in one place the whole time, there is always one whole phone on the page, and the page never moves ({len(rects)} place, {len(both)} looks during the change, page {sorted(stages)})')
         # ---- Back at the start of a step: the step before, the same way
         v1 = await vd(1); await f.evaluate(f"PRES.go({v1},{VL}+1,null,true)"); await pg.wait_for_timeout(300); await f.click('#nb'); await pg.wait_for_timeout(180); bk = await f.evaluate(ONE)
-        ok(bk['k'] == 'ti' and bk['p'] == 0 and bk['vis'] == [0, 1] and all(q['r'] == r0 for q in bk['phones']) and bk['stage'] == ['none', '1'], f'Back at the start of step 2 goes to step 1 the same way: the phone stays, the page does not move ({bk["k"]}{bk["p"]}, {[q["r"] for q in bk["phones"]]})')
+        ok(bk['k'] == 'vd' and bk['p'] == 0 and bk['vis'] == [0] and all(q['r'] == r0 for q in bk['phones']) and bk['stage'] == ['none', '1'], f'Back at the start of step 2 goes to the END of step 1 (from 7.07; it was its start): the phone stays, the page does not move ({bk["k"]}{bk["p"]}, {[q["r"] for q in bk["phones"]]})')
         # ---- a video made Bigger stays Bigger from step to step
         await f.evaluate(f"PRES.go({vb},{VL}+2,null,true)"); await pg.wait_for_timeout(400); await f.click('.ps .bgb >> visible=true'); await pg.wait_for_timeout(300); g0 = await f.evaluate(ONE)
         await f.evaluate(f"PRES.go({vb},{d}-.4,null,true)"); await pg.wait_for_timeout(700); g1 = await f.evaluate(ONE); await pg.wait_for_timeout(900); g2 = await f.evaluate(ONE)
@@ -207,7 +207,7 @@ async def main():
         await pg.wait_for_timeout(3600); e = await f.evaluate(END)
         ok(e['head'] == 'That’s how to sign in' and e['sub'] == 'All 7 steps' and e['ticks'] == 7 and e['buttons'] == ['Watch again', 'Finish', 'Still can’t sign in? Get help'], f'the last screen: That’s how to sign in, seven ticks, Watch again, Finish, Still can’t sign in? Get help ({e})')
         await f.click('#ag .go.help6'); await pg.wait_for_timeout(1500); cur = await pg.evaluate("(document.querySelector('.screen.on')||{}).id")
-        ok(cur == 's4', f'Still can’t sign in? Get help opens Troubleshooting ({cur})')
+        ok(cur == 'signin', f'Still can’t sign in? Get help opens the Sign-in troubleshooter (from 7.07; it was Troubleshooting) ({cur})')
         ok(not errs, f'no script errors ({errs})'); await c.close()
         # ---- coming back later
         c, pg, f, errs = await open_guide(b, 414, 715)

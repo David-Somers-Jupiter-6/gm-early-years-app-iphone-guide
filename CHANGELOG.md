@@ -2,6 +2,24 @@
 
 Changes to the published website. The guide's own revision history is on its last page.
 
+## 7.07 (mock-up, from the 7.06 trial: Back and Next in every other section; Install the App in How to sign in's design) – 30 Dec 2026
+
+David, 30 Dec: "yes please fix" (How to sign in and Check your NHS login), then "In the pending trial 706 and plan back next and text sizes, address and fix all the identified issues", and, of the button at the end of How to sign in: "can you change it so that it goes directly to the sign in troubleshooter?".
+
+The rules are the ones Before you sign in got in 7.05 (`claude/PLAN_back_next_and_text_sizes.md` in the Project): Back goes to the last thing you saw; after Back the guide waits; a demonstration you go back to plays once more, then waits; Back from a list of choices goes to its question; Next reads Skip on a question with no answer.
+
+- **How to sign in** (both ways of running) **and Check your NHS login**: Back from a step's first instruction (or its title) goes to the END of the step before, shown and waiting (it went to that step's start and played it again). After Back onto the box at the end of a step the guide waits (it moved on about 7 seconds later); the box reads "Tap Next to start step n". Back to an earlier instruction plays that instruction's part of the video once more, then waits before the next instruction (it played on). Back from the last screen goes to the end of the last step. A Back tapped while the video was still starting no longer leaves the video in the wrong place.
+- **At the end of How to sign in**, "Still can't sign in? Get help" opens the Sign-in troubleshooter (it opened the Troubleshooting list). In the troubleshooter's own results it is not changed.
+- **The Welcome, A handy tip and Find your team**: Back to an earlier line shows it finished and the guide waits (the next line typed again about 4 seconds later). Back on a finished screen shows the line before (it was a press that showed nothing, and 5 seconds later the guide moved on). Back from a part's first line, during a title, or on a question goes to the part before, whole and waiting (it played that part again). Back from A handy tip shows the Welcome whole, waiting (it moved on to Using this guide). A part you go back to is no longer "paused": it waits, with no Pause or Play button.
+- **GM Early Years App Support**: its menu has Back only (Next opened Accessibility). The place of Next is kept, empty.
+- **Install the App** is made again from How to sign in, as Check your NHS login was at 6.81: one page per step, the box at the end of each step asks if it worked, No shows what to try and a way to GM Early Years App Support, and it follows the same Back and Next rules. Its four videos, instructions and tips are not changed. Its last screen's large button is still Sign in, and still opens How to sign in. On the smaller iPhones its videos stay exactly the size they were (the steps are measured with the bar as it is on a step). **The words of its first screen and of its box are drafts.**
+- Walked and right as they were: the Sign-in troubleshooter's first screen, NHS login Support, the later screens of Find your team (area, team, card), and Next then Back on every fixed page.
+- Going forward by waiting is not changed in How to sign in or Check your NHS login: every block lasts what it did, and every step video is the size and in the place it was.
+
+Text sizes are not changed in this build. Pictures of ten screens as they are and at Apple's sizes were made for David to judge first (`/home/claude/work` only; not in the repository).
+
+Built by `scripts/make707.py` from `preview/index.html` (the 7.06 trial). Writes `preview/mockup-7.07.html` only. **On the website as a mock-up page from 30 Dec 2026, after David's yes to the pre-publish report ("Yes please"), so the step videos can be tried. The trial stays 7.06, live 6.22.** Checks: `scripts/check_back_next_steps.py` and `scripts/check_back_next_parts.py` (both fail on 7.06). `check_install_app.py` (the old question pages) fails on it by design.
+
 ## 7.06 (trial = mock-up 7.05 as it is: Back and Next in Before you sign in, and A handy tip with Back only; not a milestone) – 30 Dec 2026
 
 David, 30 Dec: "Add the updates to the trial."

@@ -92,8 +92,11 @@ async def walk(b, W, H):
         st = await h.evaluate(AT)
         if st['p'] == 0: break
         await click('#nb', 500)
+    await pg.wait_for_timeout(1500); s9 = await h.evaluate(AT)
+    if not s9['doing']:   # from 7.07: Back from step 2 goes to the END of step 1 (its question, waiting); Back again is its line and button
+        ok(T + 'Back from step 2: the end of step 1, its question, waiting', s9['p'] == 0 and s9['asking'], s9); await click('#nb', 500)
     await pg.wait_for_timeout(6000); s10 = await h.evaluate(AT); a10 = await h.evaluate(A)
-    ok(T + 'Back from step 2: step 1’s line and button again', s10['p'] == 0 and s10['doing'] and a10['btn'] and a10['btn']['vis'] and not a10['phone'], [s10, a10['btn'], a10['phone']])
+    ok(T + 'then step 1’s line and button again', s10['p'] == 0 and s10['doing'] and a10['btn'] and a10['btn']['vis'] and not a10['phone'], [s10, a10['btn'], a10['phone']])
     ok(T + 'no script errors', not errs, errs[:3])
     await c.close()
 

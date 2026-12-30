@@ -50,13 +50,17 @@ async def main():
                 # Back moves the ring back
                 await f.click('#nb'); await f.wait_for_timeout(500); st=await f.evaluate(ST)
                 ok([x['id'] for x in st['btn'] if x['spot']]==['nn'] and [t['txt'] for t in st['tags'] if t['on']]==['Next'], f'{L}: Back moves the ring back to Next')
+                # from 7.07: after Back the guide waits (no Pause) until Next; Next carries on with the next line
+                hold=await f.evaluate("!!(PRES.hold&&PRES.hold())")
+                if hold: await f.click('#nn'); await f.wait_for_timeout(500)
                 # Pause hides the names, Play brings them back
                 await f.click('#np'); await f.wait_for_timeout(450); st=await f.evaluate(ST)
                 ok(all(t['op']<.05 for t in st['tags']), f'{L}: paused, the names make room for Paused')
                 await f.click('#np'); await f.wait_for_timeout(450); st=await f.evaluate(ST)
                 ok(any(t['op']>.95 for t in st['tags']), f'{L}: playing again, the name comes back')
                 # to the end: all four names, nothing dimmed, no two names overlapping
-                await f.click('#nn'); await f.wait_for_timeout(500); await f.click('#nn'); await f.wait_for_timeout(900); st=await f.evaluate(ST)
+                if not hold: await f.click('#nn'); await f.wait_for_timeout(500)
+                await f.click('#nn'); await f.wait_for_timeout(900); st=await f.evaluate(ST)
                 T=[t for t in st['tags'] if t['on']]
                 over=any(not(a['r']<=c['l'] or c['r']<=a['l'] or a['b']<=c['t'] or c['b']<=a['t']) for i,a in enumerate(T) for c in T[i+1:])
                 ok(st['all'] and sorted(t['txt'] for t in T)==sorted(NAMES) and all(x['op']>.95 for x in st['btn']) and not over, f'{L}: at the end all four names show, no button stepped back, no names overlap')
